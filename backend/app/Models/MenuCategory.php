@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * @property-read string|null $name
+ * @property-read string $name
  * @property-read string|null $description
  */
 #[Appends([
@@ -71,7 +71,7 @@ class MenuCategory extends Model
     protected function name(): Attribute
     {
         return Attribute::make(
-            get: fn (): ?string => $this->translated('name'),
+            get: fn (): string => $this->translated('name') ?? '',
         );
     }
 
