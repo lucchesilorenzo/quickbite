@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Enums\Locale;
 use App\Enums\RestaurantRole;
 use App\Enums\UserRole;
 use App\Models\Category;
@@ -32,7 +33,6 @@ class RestaurantFactory extends Factory
             'id' => Str::orderedUuid(),
             'name' => fake()->company(),
             'slug' => fn (array $attributes) => Str::slug($attributes['name'] . '-' . $attributes['id']),
-            'description' => fake()->sentence(),
             'street_address' => 'Via Santa Maria',
             'building_number' => '2',
             'postcode' => '56126',
@@ -60,6 +60,11 @@ class RestaurantFactory extends Factory
     public function configure(): self
     {
         return $this->afterCreating(function (Restaurant $restaurant): void {
+            $restaurant->translations()->create([
+                'locale' => Locale::default()->value,
+                'description' => fake()->sentence(),
+            ]);
+
             $this->assignOffersToRestaurant($restaurant);
             $this->assignCategoriesToRestaurant($restaurant);
             $this->assignPartnersToRestaurant($restaurant);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Attributes\Appends;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -16,14 +17,16 @@ use Illuminate\Support\Facades\Storage;
 
 /**
  * @property-read string|null $image_url
+ * @property-read string|null $name
+ * @property-read string|null $description
  */
 #[Appends([
     'image_url',
+    'name',
+    'description',
 ])]
 #[Fillable([
     'menu_category_id',
-    'name',
-    'description',
     'price',
     'image',
     'is_available',
@@ -32,7 +35,21 @@ use Illuminate\Support\Facades\Storage;
 class MenuItem extends Model
 {
     use HasFactory;
+
+    /** @use HasTranslations<MenuItemTranslation> */
+    use HasTranslations;
+
     use HasUuids;
+
+    /**
+     * Get the translations for the menu item.
+     *
+     * @return HasMany<MenuItemTranslation, $this>
+     */
+    public function translations(): HasMany
+    {
+        return $this->hasMany(MenuItemTranslation::class);
+    }
 
     /**
      * Get the menu category that owns the menu item.
@@ -62,6 +79,26 @@ class MenuItem extends Model
     public function orderItems(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    /**
+     * Get the translated name attribute.
+     */
+    protected function name(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): ?string => $this->translated('name'),
+        );
+    }
+
+    /**
+     * Get the translated description attribute.
+     */
+    protected function description(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): ?string => $this->translated('description'),
+        );
     }
 
     /**

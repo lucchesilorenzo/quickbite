@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\Locale;
 use App\Enums\RestaurantRole;
 use App\Enums\VehicleType;
 use Illuminate\Auth\Passwords\CanResetPassword;
@@ -198,6 +199,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'has_password' => 'boolean',
             'vehicle_type' => VehicleType::class,
             'trial_ends_at' => 'datetime',
+            'locale' => Locale::class,
         ];
     }
 

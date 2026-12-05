@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Enums\Locale;
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\Sequence;
+use Illuminate\Support\Str;
 
 /**
  * @extends Factory<Category>
@@ -21,7 +23,6 @@ class CategoryFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->words(2, true),
             'slug' => fake()->slug(),
             'image' => '',
             'is_default' => fake()->boolean(),
@@ -35,53 +36,50 @@ class CategoryFactory extends Factory
     {
         return $this->state(new Sequence(
             [
-                'name' => 'Pizza',
                 'slug' => 'pizza',
                 'image' => 'category-filters/default/pizza.jpg',
                 'is_default' => true,
             ],
             [
-                'name' => 'Hamburger',
                 'slug' => 'hamburger',
                 'image' => 'category-filters/default/hamburger.jpg',
                 'is_default' => true,
             ],
             [
-                'name' => 'Sushi',
                 'slug' => 'sushi',
                 'image' => 'category-filters/default/sushi.jpg',
                 'is_default' => true,
             ],
             [
-                'name' => 'Chinese',
                 'slug' => 'chinese',
                 'image' => 'category-filters/default/chinese.jpg',
                 'is_default' => true,
             ],
             [
-                'name' => 'Desserts',
                 'slug' => 'desserts',
                 'image' => 'category-filters/default/desserts.jpg',
                 'is_default' => true,
             ],
             [
-                'name' => 'Drinks',
                 'slug' => 'drinks',
                 'image' => 'category-filters/default/drinks.jpg',
                 'is_default' => true,
             ],
             [
-                'name' => 'Thai',
                 'slug' => 'thai',
                 'image' => 'category-filters/default/thai.jpg',
                 'is_default' => true,
             ],
             [
-                'name' => 'Mexican',
                 'slug' => 'mexican',
                 'image' => 'category-filters/default/mexican.jpg',
                 'is_default' => false,
             ]
-        ));
+        ))->afterCreating(function (Category $category): void {
+            $category->translations()->create([
+                'locale' => Locale::default()->value,
+                'name' => Str::headline($category->slug),
+            ]);
+        });
     }
 }

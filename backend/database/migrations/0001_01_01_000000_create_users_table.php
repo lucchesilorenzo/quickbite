@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Locale;
 use App\Enums\VehicleType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -32,6 +33,7 @@ return new class extends Migration
             $table->string('country')->nullable()->default('Italy');
             $table->enum('vehicle_type', VehicleType::values())->nullable();
             $table->string('drivers_license')->nullable()->unique();
+            $table->enum('locale', Locale::values())->default(Locale::current());
             $table->rememberToken();
             $table->timestamps();
         });

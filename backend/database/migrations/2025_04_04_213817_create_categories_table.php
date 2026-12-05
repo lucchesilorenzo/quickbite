@@ -15,7 +15,6 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table): void {
             $table->uuid('id')->primary();
-            $table->string('name')->unique();
             $table->string('slug')->unique();
             $table->string('image');
             $table->boolean('is_default')->default(false);

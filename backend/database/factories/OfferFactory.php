@@ -21,7 +21,7 @@ class OfferFactory extends Factory
     {
         $discountRates = [
             '0.05' => 30,
-            '0.1' => 50,
+            '0.10' => 50,
             '0.15' => 70,
         ];
 

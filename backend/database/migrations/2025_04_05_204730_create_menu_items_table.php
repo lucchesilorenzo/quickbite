@@ -16,15 +16,11 @@ return new class extends Migration
         Schema::create('menu_items', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->foreignUuid('menu_category_id')->constrained()->cascadeOnDelete();
-            $table->string('name');
-            $table->text('description')->nullable();
             $table->decimal('price');
             $table->string('image')->nullable();
             $table->boolean('is_available')->default(true);
             $table->integer('order')->default(0);
             $table->timestamps();
-
-            $table->unique(['menu_category_id', 'name']);
         });
     }
 

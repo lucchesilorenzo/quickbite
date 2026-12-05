@@ -16,12 +16,8 @@ return new class extends Migration
         Schema::create('menu_categories', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->foreignUuid('restaurant_id')->constrained()->cascadeOnDelete();
-            $table->string('name');
-            $table->text('description')->nullable();
             $table->integer('order')->default(0);
             $table->timestamps();
-
-            $table->unique(['restaurant_id', 'name']);
         });
     }
 

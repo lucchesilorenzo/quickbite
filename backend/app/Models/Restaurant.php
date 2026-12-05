@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\RestaurantRole;
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Attributes\Appends;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -20,17 +21,18 @@ use Illuminate\Support\Facades\Storage;
  * @property-read bool $is_open
  * @property-read string|null $logo_url
  * @property-read string|null $cover_url
+ * @property-read string|null $description
  */
 #[Appends([
     'full_address',
     'is_open',
     'logo_url',
     'cover_url',
+    'description',
 ])]
 #[Fillable([
     'name',
     'slug',
-    'description',
     'street_address',
     'building_number',
     'postcode',
@@ -54,6 +56,10 @@ use Illuminate\Support\Facades\Storage;
 class Restaurant extends Model
 {
     use HasFactory;
+
+    /** @use HasTranslations<RestaurantTranslation> */
+    use HasTranslations;
+
     use HasUuids;
 
     /**
@@ -65,6 +71,16 @@ class Restaurant extends Model
             ->wherePivot('role', RestaurantRole::RIDER->value)
             ->wherePivot('is_active', true)
             ->first();
+    }
+
+    /**
+     * Get the translations for the restaurant.
+     *
+     * @return HasMany<RestaurantTranslation, $this>
+     */
+    public function translations(): HasMany
+    {
+        return $this->hasMany(RestaurantTranslation::class);
     }
 
     /**
@@ -188,6 +204,16 @@ class Restaurant extends Model
     public function jobPosts(): HasMany
     {
         return $this->hasMany(JobPost::class);
+    }
+
+    /**
+     * Get the translated description attribute.
+     */
+    protected function description(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): ?string => $this->translated('description'),
+        );
     }
 
     /**
