@@ -4,6 +4,7 @@
  * QuickBite
  * OpenAPI spec version: 0.0.1
  */
+import type { Locale } from "./locale";
 
 export interface CustomerRegisterRequest {
   /**
@@ -18,5 +19,6 @@ export interface CustomerRegisterRequest {
   last_name: string;
   email: string;
   password: string;
+  locale: Locale;
   password_confirmation: string;
 }

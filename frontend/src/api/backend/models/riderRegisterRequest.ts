@@ -4,6 +4,7 @@
  * QuickBite
  * OpenAPI spec version: 0.0.1
  */
+import type { Locale } from "./locale";
 import type { VehicleType } from "./vehicleType";
 
 export interface RiderRegisterRequest {
@@ -26,5 +27,6 @@ export interface RiderRegisterRequest {
   state: string;
   vehicle_type: VehicleType;
   password: string;
+  locale: Locale;
   password_confirmation: string;
 }

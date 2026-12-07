@@ -13,6 +13,7 @@ export const registerForm: TRegisterFormSchema = {
   vehicle_type: "scooter",
   password: "JohnDoe1111!",
   password_confirmation: "JohnDoe1111!",
+  locale: "en",
 };
 
 export const registerFormWithoutPasswordAndConfirmation: Omit<
@@ -29,4 +30,5 @@ export const registerFormWithoutPasswordAndConfirmation: Omit<
   city: "Roma",
   state: "Lazio",
   vehicle_type: "scooter",
+  locale: "en",
 };

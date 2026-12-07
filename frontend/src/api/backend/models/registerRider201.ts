@@ -4,8 +4,10 @@
  * QuickBite
  * OpenAPI spec version: 0.0.1
  */
+import type { UserResource } from "./userResource";
 
 export type RegisterRider201 = {
+  data: UserResource;
   success: boolean;
   message: "Rider registered successfully.";
   access_token: string;

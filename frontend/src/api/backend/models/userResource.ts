@@ -4,6 +4,7 @@
  * QuickBite
  * OpenAPI spec version: 0.0.1
  */
+import type { Locale } from "./locale";
 import type { NotificationPreferenceResource } from "./notificationPreferenceResource";
 import type { RoleResource } from "./roleResource";
 import type { UserResourcePivot } from "./userResourcePivot";
@@ -50,6 +51,7 @@ export interface UserResource {
   /** @nullable */
   trial_ends_at: string | null;
   has_password: boolean;
+  locale: Locale;
   notification_preferences?: NotificationPreferenceResource[];
   roles?: RoleResource[];
   pivot?: UserResourcePivot;

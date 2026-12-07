@@ -4,8 +4,10 @@
  * QuickBite
  * OpenAPI spec version: 0.0.1
  */
+import type { UserResource } from "./userResource";
 
 export type RegisterPartner201 = {
+  data: UserResource;
   success: boolean;
   message: "Partner registered successfully.";
   access_token: string;

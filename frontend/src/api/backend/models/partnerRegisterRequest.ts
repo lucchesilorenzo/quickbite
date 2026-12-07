@@ -4,6 +4,7 @@
  * QuickBite
  * OpenAPI spec version: 0.0.1
  */
+import type { Locale } from "./locale";
 
 export interface PartnerRegisterRequest {
   /** @maxLength 50 */
@@ -27,5 +28,6 @@ export interface PartnerRegisterRequest {
   phone_number: string;
   date_of_birth: string;
   password: string;
+  locale: Locale;
   password_confirmation: string;
 }

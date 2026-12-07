@@ -100,6 +100,7 @@ export const order: OrderResource = {
           vehicle_type: null,
           drivers_license: null,
           has_password: true,
+          locale: "en",
           stripe_id: null,
           pm_type: null,
           pm_last_four: null,

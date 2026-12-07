@@ -19,6 +19,7 @@ export * from "./partner-reviews/partner-reviews";
 export * from "./partner-staff/partner-staff";
 export * from "./partner-stats/partner-stats";
 export * from "./private-auth/private-auth";
+export * from "./private-me/private-me";
 export * from "./public-auth/public-auth";
 export * from "./public-categories/public-categories";
 export * from "./public-menu/public-menu";

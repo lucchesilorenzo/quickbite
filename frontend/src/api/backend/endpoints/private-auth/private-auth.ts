@@ -8,7 +8,6 @@ import * as axios from "axios";
 import type { AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios";
 
 import type {
-  GetAuthenticatedUser200,
   RefreshRequest,
   RefreshToken200,
   ResendEmailVerification200,
@@ -17,26 +16,6 @@ import type {
 export const getPrivateAuth = (
   axiosInstance: AxiosInstance = axios.default,
 ) => {
-  /**
-   * Get the currently authenticated user with roles and notification preferences.
-   * @summary Get authenticated user
-   */
-  const getAuthenticatedUser = (
-    options?: AxiosRequestConfig,
-  ): Promise<AxiosResponse<GetAuthenticatedUser200>> => {
-    return axiosInstance.get(`/v1/auth/me`, options);
-  };
-  const getGetAuthenticatedUserUrl = () => {
-    return axiosInstance
-      .create({
-        baseURL: "",
-        params: null,
-      })
-      .getUri({
-        url: `/v1/auth/me`,
-        baseURL: "",
-      });
-  };
   /**
    * Refresh access token using a refresh token.
    * @summary Refresh token
@@ -83,15 +62,12 @@ export const getPrivateAuth = (
       });
   };
   return {
-    getAuthenticatedUser,
     refreshToken,
     resendEmailVerification,
-    getGetAuthenticatedUserUrl,
     getRefreshTokenUrl,
     getResendEmailVerificationUrl,
   };
 };
-export type GetAuthenticatedUserResult = AxiosResponse<GetAuthenticatedUser200>;
 export type RefreshTokenResult = AxiosResponse<RefreshToken200>;
 export type ResendEmailVerificationResult =
   AxiosResponse<ResendEmailVerification200>;

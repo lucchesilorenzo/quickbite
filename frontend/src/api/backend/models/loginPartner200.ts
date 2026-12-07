@@ -4,8 +4,10 @@
  * QuickBite
  * OpenAPI spec version: 0.0.1
  */
+import type { UserResource } from "./userResource";
 
 export type LoginPartner200 = {
+  data: UserResource;
   success: boolean;
   message: "Partner logged in successfully.";
   access_token: string;
