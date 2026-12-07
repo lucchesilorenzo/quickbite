@@ -11,6 +11,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\Private\Rider\Auth\LoginRequest;
 use App\Http\Requests\Api\V1\Private\Rider\Auth\LogoutRequest;
 use App\Http\Requests\Api\V1\Private\Rider\Auth\RegisterRequest;
+use App\Http\Resources\Api\V1\UserResource;
 use App\Services\Private\Rider\AuthService;
 use Dedoc\Scramble\Attributes\Endpoint;
 use Dedoc\Scramble\Attributes\Group;
@@ -57,16 +58,19 @@ class AuthController extends Controller
     public function register(RegisterRequest $request): JsonResponse
     {
         try {
-            $tokens = $this->authService->register(
+            $data = $this->authService->register(
                 $request->validated()
             );
 
-            return response()->json([
-                'success' => true,
-                'message' => __('messages.rider.auth.registered'),
-                'access_token' => $tokens['access_token'],
-                'refresh_token' => $tokens['refresh_token'],
-            ], 201);
+            return UserResource::make($data['user'])
+                ->additional([
+                    'success' => true,
+                    'message' => __('messages.rider.auth.registered'),
+                    'access_token' => $data['access_token'],
+                    'refresh_token' => $data['refresh_token'],
+                ])
+                ->response()
+                ->setStatusCode(201);
         } catch (LocationNotFoundException $e) {
             return response()->json([
                 'success' => false,
@@ -109,16 +113,18 @@ class AuthController extends Controller
     public function login(LoginRequest $request): JsonResponse
     {
         try {
-            $tokens = $this->authService->login(
+            $data = $this->authService->login(
                 $request->validated()
             );
 
-            return response()->json([
-                'success' => true,
-                'message' => __('messages.rider.auth.logged_in'),
-                'access_token' => $tokens['access_token'],
-                'refresh_token' => $tokens['refresh_token'],
-            ], 200);
+            return UserResource::make($data['user'])
+                ->additional([
+                    'success' => true,
+                    'message' => __('messages.rider.auth.logged_in'),
+                    'access_token' => $data['access_token'],
+                    'refresh_token' => $data['refresh_token'],
+                ])
+                ->response();
         } catch (InvalidCredentialsException $e) {
             return response()->json([
                 'success' => false,

@@ -5,15 +5,9 @@ declare(strict_types=1);
 namespace App\Services\Private;
 
 use App\Models\PersonalRefreshToken;
-use App\Models\User;
 
 class AuthService
 {
-    public function me(User $user): User
-    {
-        return $user->load('notificationPreferences', 'roles');
-    }
-
     public function refresh(array $data): array
     {
         $tokenHash = hash('sha256', (string) $data['refresh_token']);

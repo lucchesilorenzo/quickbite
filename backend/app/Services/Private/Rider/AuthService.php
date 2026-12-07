@@ -32,7 +32,12 @@ class AuthService
                 throw new LocationNotFoundException;
             }
 
-            return $this->tokenService->generateTokens($rider);
+            $tokens = $this->tokenService->generateTokens($rider);
+
+            return [
+                ...$tokens,
+                'user' => $rider,
+            ];
         });
     }
 
@@ -50,7 +55,12 @@ class AuthService
             throw new UnauthorizedException;
         }
 
-        return $this->tokenService->generateTokens($rider);
+        $tokens = $this->tokenService->generateTokens($rider);
+
+        return [
+            ...$tokens,
+            'user' => $rider,
+        ];
     }
 
     public function logout(User $rider, array $data): void

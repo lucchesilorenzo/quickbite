@@ -40,7 +40,12 @@ class AuthService
 
         event(new Registered($customer));
 
-        return $this->tokenService->generateTokens($customer);
+        $tokens = $this->tokenService->generateTokens($customer);
+
+        return [
+            ...$tokens,
+            'user' => $customer,
+        ];
     }
 
     public function login(array $data): array
@@ -65,7 +70,12 @@ class AuthService
             throw new UnauthorizedException;
         }
 
-        return $this->tokenService->generateTokens($customer);
+        $tokens = $this->tokenService->generateTokens($customer);
+
+        return [
+            ...$tokens,
+            'user' => $customer,
+        ];
     }
 
     public function logout(User $customer, array $data): void
