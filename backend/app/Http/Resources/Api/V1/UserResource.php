@@ -47,6 +47,7 @@ class UserResource extends JsonResource
             'pm_last_four' => $this->pm_last_four,
             'trial_ends_at' => $this->trial_ends_at,
             'has_password' => $this->has_password,
+            'locale' => $this->locale,
             'notification_preferences' => NotificationPreferenceResource::collection(
                 $this->whenLoaded('notificationPreferences')
             ),

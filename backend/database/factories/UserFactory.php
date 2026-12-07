@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Enums\Locale;
 use App\Enums\UserRole;
 use App\Enums\VehicleType;
 use App\Models\User;
@@ -46,6 +47,7 @@ class UserFactory extends Factory
             'vehicle_type' => null,
             'drivers_license' => null,
             'remember_token' => Str::random(10),
+            'locale' => Locale::EN,
         ];
     }
 

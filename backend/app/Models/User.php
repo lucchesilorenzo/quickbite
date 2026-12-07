@@ -45,6 +45,7 @@ use Spatie\Permission\Traits\HasRoles;
     'country',
     'vehicle_type',
     'drivers_license',
+    'locale',
 ])]
 #[Hidden([
     'password',

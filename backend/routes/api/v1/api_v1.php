@@ -10,6 +10,7 @@ Route::prefix('v1')->group(function (): void {
     require __DIR__ . '/public/auth.php';
 
     // === Private routes ===
+    require __DIR__ . '/private/me.php';
     require __DIR__ . '/private/auth.php';
     require __DIR__ . '/private/customers.php';
     require __DIR__ . '/private/partners.php';

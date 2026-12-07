@@ -33,7 +33,7 @@ return new class extends Migration
             $table->string('country')->nullable()->default('Italy');
             $table->enum('vehicle_type', VehicleType::values())->nullable();
             $table->string('drivers_license')->nullable()->unique();
-            $table->enum('locale', Locale::values())->default(Locale::current());
+            $table->enum('locale', Locale::values());
             $table->rememberToken();
             $table->timestamps();
         });

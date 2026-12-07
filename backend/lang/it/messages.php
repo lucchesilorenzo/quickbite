@@ -19,8 +19,6 @@ return [
     ],
     'time_at' => 'alle',
     'auth' => [
-        'user_retrieved' => 'Utente recuperato con successo.',
-        'could_not_get_user' => 'Impossibile recuperare l\'utente.',
         'tokens_refreshed' => 'Token aggiornati con successo.',
         'invalid_refresh_token' => 'Token di refresh non valido.',
         'could_not_refresh_tokens' => 'Impossibile aggiornare i token.',
@@ -28,6 +26,12 @@ return [
         'verification_link_resent' => 'Link di verifica inviato di nuovo.',
         'email_already_exists' => 'Email già esistente.',
         'invalid_verification_hash' => 'Hash di verifica non valido.',
+    ],
+    'me' => [
+        'user_retrieved' => 'Utente recuperato con successo.',
+        'could_not_get_user' => 'Impossibile recuperare l\'utente.',
+        'locale_updated' => 'Lingua aggiornata con successo.',
+        'could_not_update_locale' => 'Impossibile aggiornare la lingua.',
     ],
     'customer' => [
         'auth' => [

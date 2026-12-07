@@ -19,8 +19,6 @@ return [
     ],
     'time_at' => 'at',
     'auth' => [
-        'user_retrieved' => 'User retrieved successfully.',
-        'could_not_get_user' => 'Could not get user.',
         'tokens_refreshed' => 'Tokens refreshed successfully.',
         'invalid_refresh_token' => 'Invalid refresh token.',
         'could_not_refresh_tokens' => 'Could not refresh tokens.',
@@ -28,6 +26,12 @@ return [
         'verification_link_resent' => 'Verification link resent.',
         'email_already_exists' => 'Email already exists.',
         'invalid_verification_hash' => 'Invalid verification hash.',
+    ],
+    'me' => [
+        'user_retrieved' => 'User retrieved successfully.',
+        'could_not_get_user' => 'Could not get user.',
+        'locale_updated' => 'Locale updated successfully.',
+        'could_not_update_locale' => 'Could not update locale.',
     ],
     'customer' => [
         'auth' => [

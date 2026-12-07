@@ -43,7 +43,12 @@ class AuthService
                 'role' => RestaurantRole::OWNER,
             ]);
 
-            return $this->tokenService->generateTokens($partner);
+            $tokens = $this->tokenService->generateTokens($partner);
+
+            return [
+                ...$tokens,
+                'user' => $partner,
+            ];
         });
     }
 
@@ -61,7 +66,12 @@ class AuthService
             throw new UnauthorizedException;
         }
 
-        return $this->tokenService->generateTokens($partner);
+        $tokens = $this->tokenService->generateTokens($partner);
+
+        return [
+            ...$tokens,
+            'user' => $partner,
+        ];
     }
 
     public function logout(User $partner, array $data): void
@@ -79,6 +89,7 @@ class AuthService
             'phone_number' => $data['phone_number'],
             'date_of_birth' => $data['date_of_birth'],
             'password' => bcrypt($data['password']),
+            'locale' => $data['locale'],
         ]);
 
         $partner->assignRole(UserRole::PARTNER);

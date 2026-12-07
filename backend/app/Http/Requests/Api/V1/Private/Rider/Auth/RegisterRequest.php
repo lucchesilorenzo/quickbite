@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Api\V1\Private\Rider\Auth;
 
+use App\Enums\Locale;
 use App\Enums\VehicleType;
 use App\Rules\ValidPhoneNumber;
 use Dedoc\Scramble\Attributes\SchemaName;
@@ -56,6 +57,7 @@ class RegisterRequest extends FormRequest
                     ->symbols(),
                 'confirmed',
             ],
+            'locale' => ['required', Rule::enum(Locale::class)],
         ];
     }
 }

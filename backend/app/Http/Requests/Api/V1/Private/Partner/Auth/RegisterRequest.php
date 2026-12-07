@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Api\V1\Private\Partner\Auth;
 
+use App\Enums\Locale;
 use App\Rules\IsAdult;
 use App\Rules\ValidPhoneNumber;
 use Dedoc\Scramble\Attributes\SchemaName;
@@ -57,6 +58,7 @@ class RegisterRequest extends FormRequest
                     ->symbols(),
                 'confirmed',
             ],
+            'locale' => ['required', Rule::enum(Locale::class)],
         ];
     }
 }

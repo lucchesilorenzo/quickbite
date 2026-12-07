@@ -6,7 +6,6 @@ namespace App\Http\Controllers\Api\V1\Private;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\Private\Auth\RefreshRequest;
-use App\Http\Resources\Api\V1\UserResource;
 use App\Services\Private\AuthService;
 use Dedoc\Scramble\Attributes\Endpoint;
 use Dedoc\Scramble\Attributes\Group;
@@ -21,44 +20,6 @@ class AuthController extends Controller
     public function __construct(
         private readonly AuthService $authService
     ) {}
-
-    /**
-     * Get the authenticated user.
-     */
-    #[Endpoint(
-        operationId: 'getAuthenticatedUser',
-        title: 'Get authenticated user',
-        description: 'Get the currently authenticated user with roles and notification preferences.',
-        method: 'GET'
-    )]
-    #[Response(
-        status: 200,
-        description: 'User retrieved successfully.',
-    )]
-    #[Response(
-        status: 500,
-        description: 'An unexpected error occurred while retrieving the user.',
-    )]
-    public function me(): JsonResponse
-    {
-        try {
-            $user = $this->authService->me(
-                auth()->user()
-            );
-
-            return UserResource::make($user)
-                ->additional([
-                    'success' => true,
-                    'message' => __('messages.auth.user_retrieved'),
-                ])
-                ->response();
-        } catch (Throwable) {
-            return response()->json([
-                'success' => false,
-                'message' => __('messages.auth.could_not_get_user'),
-            ], 500);
-        }
-    }
 
     /**
      * Refresh a token.
