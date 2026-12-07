@@ -20,6 +20,7 @@ import "react-leaflet-markercluster/styles";
 // @ts-ignore
 import "swiper/css/bundle";
 
+import "./lib/i18n";
 import { ignoreFocusVisibleWarning } from "./lib/utils/warnings.utils";
 import AppRoutes from "./pages/AppRoutes";
 import { createMuiTheme } from "./styles/theme";

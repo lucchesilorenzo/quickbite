@@ -23,7 +23,7 @@ api.interceptors.request.use((config) => {
     config.headers.Authorization = `Bearer ${accessToken}`;
   }
 
-  config.headers["Accept-Language"] = i18n.language ?? "en";
+  config.headers["Accept-Language"] = i18n.resolvedLanguage;
 
   return config;
 });

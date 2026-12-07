@@ -5,6 +5,8 @@ import { initReactI18next } from "react-i18next";
 import enTranslation from "./i18n/translations/en.json";
 import itTranslation from "./i18n/translations/it.json";
 
+import { Locale } from "@/api/backend/models";
+
 const resources = {
   it: {
     translation: itTranslation,
@@ -14,7 +16,7 @@ const resources = {
   },
 };
 
-export function changeAppLanguage(language: string) {
+export function changeAppLanguage(language: Locale | string) {
   i18n.changeLanguage(language);
 }
 
@@ -25,10 +27,9 @@ i18n
     resources,
     fallbackLng: "en",
     detection: {
-      order: ["htmlTag", "localStorage", "sessionStorage", "navigator"],
-      caches: ["localStorage", "sessionStorage"],
+      order: ["localStorage"],
+      caches: ["localStorage"],
       lookupLocalStorage: "i18nextLng",
-      lookupSessionStorage: "i18nextLng",
     },
     interpolation: {
       escapeValue: false,
