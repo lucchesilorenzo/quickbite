@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { getPrivateAuth } from "@/api/backend/endpoints/private-auth/private-auth";
+import { getPrivateMe } from "@/api/backend/endpoints";
 import {
   GetAuthenticatedUser200,
   GetAuthenticatedUser500,
@@ -8,11 +8,11 @@ import {
 import api from "@/lib/api-client";
 import { ApiError } from "@/lib/api-error";
 
-export function useAuthMe() {
+export function useGetCurrentAuthenticatedUser() {
   return useQuery<GetAuthenticatedUser200, ApiError<GetAuthenticatedUser500>>({
     queryKey: ["auth"],
     queryFn: async () => {
-      const response = await getPrivateAuth(api).getAuthenticatedUser();
+      const response = await getPrivateMe(api).getAuthenticatedUser();
 
       return response.data;
     },

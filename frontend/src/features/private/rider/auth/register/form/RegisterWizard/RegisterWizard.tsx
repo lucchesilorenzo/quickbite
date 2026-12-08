@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Container } from "@mui/material";
@@ -9,11 +9,14 @@ import {
   registerFormSchema,
 } from "@rider/schemas/auth.schema";
 import { FormProvider, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import Stepper from "../Stepper";
 import MobileStepper from "../mobile/MobileStepper";
 
 export default function RegisterWizard() {
+  const { i18n } = useTranslation();
+
   const { mutate: registerRider, isPending: isRegistering } = useRegister();
 
   const [defaultValues] = useState<
@@ -36,11 +39,12 @@ export default function RegisterWizard() {
           vehicle_type: undefined,
           password: "",
           password_confirmation: "",
+          locale: registerFormSchema.shape.locale.parse(i18n.resolvedLanguage),
         };
   });
   const [activeStep, setActiveStep] = useState(0);
 
-  const methods = useForm({
+  const methods = useForm<TRegisterFormSchema>({
     resolver: zodResolver(registerFormSchema),
     mode: "onChange",
     defaultValues: {
@@ -49,6 +53,16 @@ export default function RegisterWizard() {
       password_confirmation: "",
     },
   });
+
+  useEffect(() => {
+    const result = registerFormSchema.shape.locale.safeParse(
+      i18n.resolvedLanguage,
+    );
+
+    if (result.success) {
+      methods.setValue("locale", result.data);
+    }
+  }, [i18n.resolvedLanguage, methods]);
 
   function onSubmit(data: TRegisterFormSchema) {
     registerRider(data);

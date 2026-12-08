@@ -12,6 +12,7 @@ import {
 } from "@/api/backend/models";
 import api from "@/lib/api-client";
 import { ApiError } from "@/lib/api-error";
+import { changeAppLanguage } from "@/lib/i18n";
 
 export function useRegister() {
   const queryClient = useQueryClient();
@@ -28,8 +29,11 @@ export function useRegister() {
 
       return response.data;
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["auth"] });
+    onSuccess: ({ data }) => {
+      changeAppLanguage(data.locale);
+
+      queryClient.resetQueries();
+
       navigate("/auth/verify-email");
     },
     onError: (error) => {

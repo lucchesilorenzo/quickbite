@@ -18,6 +18,8 @@ import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import { Link } from "react-router-dom";
 
+import LanguageSwitchPicker from "../LanguageSwitchPicker";
+
 import { headerDialogOptions } from "@/lib/data/navigation.data";
 
 export default function HeaderDialog() {
@@ -27,13 +29,17 @@ export default function HeaderDialog() {
 
   return (
     <>
-      <IconButton
-        color="inherit"
-        aria-label="menu"
-        onClick={() => setOpenHeaderDialog(true)}
-      >
-        <MenuIcon />
-      </IconButton>
+      <Stack direction="row" sx={{ gap: 1 }}>
+        <LanguageSwitchPicker />
+
+        <IconButton
+          color="inherit"
+          aria-label="menu"
+          onClick={() => setOpenHeaderDialog(true)}
+        >
+          <MenuIcon />
+        </IconButton>
+      </Stack>
 
       <Dialog
         open={openHeaderDialog}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useRegister } from "@customer/hooks/auth/useRegister";
 import { useCreateOrUpdateCarts } from "@customer/hooks/carts/useCreateOrUpdateCarts";
@@ -17,6 +17,7 @@ import {
   TextField,
 } from "@mui/material";
 import { Controller, useForm, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import PasswordStrengthIndicator from "@/components/common/PasswordStrengthIndicator";
@@ -24,6 +25,7 @@ import { useMultiCart } from "@/contexts/MultiCartProvider";
 import { calculatePasswordStrength } from "@/lib/utils/validation.utils";
 
 export default function RegisterForm() {
+  const { i18n } = useTranslation();
   const { getCarts } = useMultiCart();
 
   const { mutateAsync: registerCustomer, isPending: isRegistering } =
@@ -33,9 +35,10 @@ export default function RegisterForm() {
 
   const {
     handleSubmit,
+    setValue,
     control,
     formState: { isSubmitting, errors },
-  } = useForm({
+  } = useForm<TRegisterFormSchema>({
     resolver: zodResolver(registerFormSchema),
     defaultValues: {
       first_name: "",
@@ -43,6 +46,7 @@ export default function RegisterForm() {
       email: "",
       password: "",
       password_confirmation: "",
+      locale: registerFormSchema.shape.locale.parse(i18n.resolvedLanguage),
     },
   });
 
@@ -52,6 +56,16 @@ export default function RegisterForm() {
 
   const password = useWatch({ control, name: "password" });
   const strength = calculatePasswordStrength(password);
+
+  useEffect(() => {
+    const result = registerFormSchema.shape.locale.safeParse(
+      i18n.resolvedLanguage,
+    );
+
+    if (result.success) {
+      setValue("locale", result.data);
+    }
+  }, [i18n.resolvedLanguage, setValue]);
 
   async function onSubmit(data: TRegisterFormSchema) {
     const guestCarts = getCarts().filter((cart) => cart.items.length > 0);

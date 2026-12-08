@@ -1,6 +1,7 @@
 import { matchIsValidTel } from "mui-tel-input";
 import z from "zod";
 
+import { Locale } from "@/api/backend/models";
 import { isAdult } from "@/lib/utils/validation.utils";
 
 export const registerFormSchema = z
@@ -146,6 +147,7 @@ export const registerFormSchema = z
           });
         }
       }),
+    locale: z.enum(Object.values(Locale)),
   })
   .refine((data) => data.password === data.password_confirmation, {
     error: "Passwords do not match.",

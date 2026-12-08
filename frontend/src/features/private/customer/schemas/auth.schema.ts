@@ -1,5 +1,7 @@
 import z from "zod";
 
+import { Locale } from "@/api/backend/models";
+
 export const registerFormSchema = z
   .object({
     first_name: z
@@ -95,6 +97,7 @@ export const registerFormSchema = z
           });
         }
       }),
+    locale: z.enum(Object.values(Locale)),
   })
   .refine((data) => data.password === data.password_confirmation, {
     error: "Passwords do not match.",

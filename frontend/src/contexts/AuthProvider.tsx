@@ -1,10 +1,10 @@
 import { createContext, useContext, useEffect } from "react";
 
-import { useAuthMe } from "@private/shared/hooks/auth/useAuthMe";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { UserResource } from "@/api/backend/models";
 import FullPageSpinner from "@/components/common/FullPageSpinner";
+import { useGetCurrentAuthenticatedUser } from "@/features/private/shared/hooks/me/useGetCurrentAuthenticatedUser";
 
 type AuthProviderProps = {
   children: React.ReactNode;
@@ -36,7 +36,11 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     }
   }, [searchParams, navigate]);
 
-  const { data: user, isLoading: isLoadingUser, isError } = useAuthMe();
+  const {
+    data: user,
+    isLoading: isLoadingUser,
+    isError,
+  } = useGetCurrentAuthenticatedUser();
 
   if (isLoadingUser) {
     return <FullPageSpinner />;

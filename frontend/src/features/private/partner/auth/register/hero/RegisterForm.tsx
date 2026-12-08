@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import PersonIcon from "@mui/icons-material/Person";
@@ -22,19 +22,23 @@ import {
 import { format, parseISO } from "date-fns";
 import { MuiTelInput } from "mui-tel-input";
 import { Controller, useForm, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import PasswordStrengthIndicator from "@/components/common/PasswordStrengthIndicator";
 import { calculatePasswordStrength } from "@/lib/utils/validation.utils";
 
 export default function RegisterForm() {
+  const { i18n } = useTranslation();
+
   const { mutate: registerPartner, isPending: isRegistering } = useRegister();
 
   const {
     handleSubmit,
+    setValue,
     control,
     formState: { isSubmitting, errors },
-  } = useForm({
+  } = useForm<TRegisterFormSchema>({
     resolver: zodResolver(registerFormSchema),
     defaultValues: {
       business_name: "",
@@ -50,6 +54,7 @@ export default function RegisterForm() {
       date_of_birth: "",
       password: "",
       password_confirmation: "",
+      locale: registerFormSchema.shape.locale.parse(i18n.resolvedLanguage),
     },
   });
 
@@ -59,6 +64,16 @@ export default function RegisterForm() {
 
   const password = useWatch({ control, name: "password" });
   const strength = calculatePasswordStrength(password);
+
+  useEffect(() => {
+    const result = registerFormSchema.shape.locale.safeParse(
+      i18n.resolvedLanguage,
+    );
+
+    if (result.success) {
+      setValue("locale", result.data);
+    }
+  }, [i18n.resolvedLanguage, setValue]);
 
   function onSubmit(data: TRegisterFormSchema) {
     registerPartner(data);

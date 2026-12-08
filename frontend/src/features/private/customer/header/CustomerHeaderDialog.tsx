@@ -24,6 +24,7 @@ import { useSearchParams } from "react-router-dom";
 import PersonalInfoDialog from "./PersonalInfoDialog";
 import OrdersDialog from "./orders/OrdersDialog";
 
+import LanguageSwitchPicker from "@/components/common/LanguageSwitchPicker";
 import { useAuth } from "@/contexts/AuthProvider";
 import { useMultiCart } from "@/contexts/MultiCartProvider";
 
@@ -79,9 +80,17 @@ export default function CustomerHeaderDialog() {
 
   return (
     <>
-      <IconButton color="inherit" aria-label="menu" onClick={handleMainDialog}>
-        <MenuIcon />
-      </IconButton>
+      <Stack direction="row" sx={{ gap: 1 }}>
+        <LanguageSwitchPicker />
+
+        <IconButton
+          color="inherit"
+          aria-label="menu"
+          onClick={handleMainDialog}
+        >
+          <MenuIcon />
+        </IconButton>
+      </Stack>
 
       <Dialog
         open={openHeaderDialog}
