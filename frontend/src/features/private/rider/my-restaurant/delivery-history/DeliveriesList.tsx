@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { Box, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { useGetDeliveryHistory } from "../../hooks/restaurant/deliveries/useGetDeliveryHistory";
 import DeliveryItem from "./DeliveryItem";
@@ -10,6 +11,8 @@ import FullPageErrorMessage from "@/components/common/FullPageErrorMessage";
 import Spinner from "@/components/common/Spinner";
 
 export default function DeliveriesList() {
+  const { t } = useTranslation();
+
   const [page, setPage] = useState(1);
 
   const {
@@ -30,7 +33,7 @@ export default function DeliveriesList() {
     <Stack spacing={2} sx={{ my: 3 }}>
       {!deliveryHistoryData?.data.length ? (
         <Typography variant="body1" sx={{ textAlign: "center" }}>
-          No deliveries found yet.
+          {t("rider.myRestaurant.noDeliveriesFound")}
         </Typography>
       ) : (
         <Stack spacing={2}>

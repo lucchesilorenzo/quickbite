@@ -12,6 +12,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import MenuItemAddButton from "../components/MenuItemAddButton";
 import MenuItemDialog from "../menu-category-navigation/MenuItemDialog";
@@ -29,6 +30,7 @@ type MenuItemRowProps = {
 };
 
 export default function MenuItemRow({ menuItem, isLast }: MenuItemRowProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const { inCart } = useMultiCart();
 
@@ -104,7 +106,7 @@ export default function MenuItemRow({ menuItem, isLast }: MenuItemRowProps) {
                 >
                   {menuItem.is_available
                     ? formatCurrency(menuItem.price)
-                    : "Unavailable"}
+                    : t("restaurant.unavailable")}
                 </Typography>
 
                 {menuItem.description && (

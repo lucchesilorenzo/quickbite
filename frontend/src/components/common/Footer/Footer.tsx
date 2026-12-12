@@ -7,6 +7,7 @@ import {
   Typography,
 } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import { useAuth } from "@/contexts/AuthProvider";
@@ -14,6 +15,7 @@ import { footerLinks } from "@/lib/data/navigation.data";
 import { isCustomer } from "@/lib/utils/auth.utils";
 
 export default function Footer() {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   return (
@@ -50,7 +52,7 @@ export default function Footer() {
               >
                 <ListItemText
                   primary={
-                    <Typography variant="body2">{link.label}</Typography>
+                    <Typography variant="body2">{t(link.label)}</Typography>
                   }
                 />
               </ListItem>
@@ -62,7 +64,7 @@ export default function Footer() {
           sx={{ textAlign: { md: "center" } }}
           gutterBottom
         >
-          &copy; {new Date().getFullYear()} QuickBite
+          {t("footer.copyright", { year: new Date().getFullYear() })}
         </Typography>
       </Container>
     </Stack>

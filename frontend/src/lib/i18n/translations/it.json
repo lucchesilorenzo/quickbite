@@ -1,6 +1,19 @@
 {
   "common": {
     "save": "Salva",
+    "saving": "Salvataggio in corso...",
+    "year": "Anno",
+    "checkout": "Cassa",
+    "subtotal": "Subtotale",
+    "deliveryFee": "Spedizione",
+    "free": "Gratis",
+    "serviceFee": "Commissione servizio",
+    "total": "Totale",
+    "orderAndPay": "Ordina e paga",
+    "placingOrder": "Inserimento ordine...",
+    "privacyPolicy": "la privacy policy",
+    "termsOfUse": "termini d'uso",
+    "items": "articoli",
     "cancel": "Annulla",
     "delete": "Elimina",
     "close": "Chiudi",
@@ -15,7 +28,103 @@
     "error": "Errore",
     "success": "Successo",
     "loading": "Caricamento in corso",
-    "notFound": "Risorsa non trovata"
+    "notFound": "Risorsa non trovata",
+    "done": "Fatto",
+    "processing": "Elaborazione...",
+    "updating": "Aggiornamento...",
+    "editing": "Modifica...",
+    "reset": "Resetta",
+    "submit": "Invia",
+    "houseNumber": "Numero civico",
+    "confirming": "Conferma in corso...",
+    "confirmAddress": "Conferma indirizzo",
+    "completeAddress": "Indirizzo completo",
+    "currentPosition": "Posizione attuale",
+    "errorFetchingAddresses": "Si è verificato un errore durante il caricamento degli indirizzi.",
+    "errorFetchingLocation": "Si è verificato un errore durante il caricamento della tua posizione.",
+    "missingRequiredFields": "Compila tutti i campi obbligatori.",
+    "sending": "Invio in corso...",
+    "adding": "Aggiunta in corso...",
+    "deleting": "Eliminazione in corso...",
+    "submitting": "Invio in corso...",
+    "saveToPdf": "Salva in PDF",
+    "errorSavingPdf": "Si è verificato un errore durante il salvataggio del PDF",
+    "download": "Scarica",
+    "orderSummary": "Riepilogo ordine",
+    "preview": "Anteprima",
+    "uploadFile": "Carica file",
+    "uploadNewFile": "Carica un nuovo file",
+    "exampleStreetAddress": "es. Via del Corso",
+    "exampleBuildingNumber": "es. 1",
+    "examplePostcode": "es. 00100",
+    "exampleCity": "es. Roma",
+    "exampleState": "es. Lazio",
+    "exampleFirstName": "es. Mario",
+    "exampleLastName": "es. Rossi",
+    "examplePhoneNumber": "es. 1234567890",
+    "exampleEmail": "es. mario.rossi@gmail.com",
+    "exampleEmailAddress": "mariorossi@example.com",
+    "examplePhoneNumberPlain": "321 454 2328",
+    "exampleRestaurantName": "es. McDonald's",
+    "enterTitle": "Inserisci titolo",
+    "enterSalary": "Inserisci stipendio",
+    "saveChanges": "Salva modifiche",
+    "savePreferences": "Salva preferenze",
+    "notificationPreferences": "Preferenze di notifica",
+    "menu": "Menu",
+    "notifications": "Notifiche",
+    "scrollBackToTop": "Torna su",
+    "remove": "Rimuovi",
+    "add": "Aggiungi",
+    "expand": "Espandi",
+    "info": "Informazioni",
+    "clear": "Cancella",
+    "breadcrumb": "Percorso di navigazione",
+    "loadingTabs": "Caricamento schede",
+    "viewProfile": "Visualizza profilo",
+    "googleIcon": "Google icon",
+    "noResults": "Nessun risultato",
+    "myAccount": "Il mio account",
+    "serviceFeeDescription": "La commissione di servizio mira a migliorare la nostra offerta complessiva aumentando la scelta di partner e garantendo un supporto clienti costante.",
+    "home": "Home",
+    "filters": "Filtri",
+    "cart": "Carrello",
+    "about": "Informazioni",
+    "clearFilters": "Cancella tutti i filtri",
+    "helpUsFindYou": "Aiutaci a trovarti",
+    "editLocationDescription": "Per ottenere risultati di ricerca, tempi e costi di consegna più accurati, aggiungi maggiori dettagli al tuo indirizzo: <bold>\"{{address}}\"</bold>.",
+    "returnToList": "Torna alla lista",
+    "closed": "Chiuso",
+    "somethingWentWrong": "Qualcosa è andato storto.",
+    "passwordStrength": "Robustezza della password",
+    "tooWeak": "Troppo debole",
+    "medium": "Media",
+    "strong": "Forte",
+    "all": "Tutti",
+    "pageNotFound": "Pagina non trovata",
+    "address": "Indirizzo",
+    "open": "Aperto",
+    "categories": "Categorie",
+    "temporarilyClosed": "Temporaneamente chiuso",
+    "fromTime": "Dalle {{time}}",
+    "requestError": "Si è verificato un errore durante la richiesta.",
+    "unexpectedError": "Si è verificato un errore imprevisto.",
+    "edit": "Modifica",
+    "dateAt": "{{date}} alle {{time}}",
+    "notAvailable": "N/D",
+    "changeLanguage": "Cambia lingua",
+    "minutesShort": "min",
+    "itemCount_one": "{{count}} articolo",
+    "itemCount_other": "{{count}} articoli",
+    "days": {
+      "monday": "Lunedì",
+      "tuesday": "Martedì",
+      "wednesday": "Mercoledì",
+      "thursday": "Giovedì",
+      "friday": "Venerdì",
+      "saturday": "Sabato",
+      "sunday": "Domenica"
+    }
   },
   "auth": {
     "login": "Accedi",
@@ -28,7 +137,17 @@
     "password": "Password",
     "name": "Nome",
     "lastName": "Cognome",
-    "confirmPassword": "Conferma password"
+    "confirmPassword": "Conferma password",
+    "createAccount": "Crea account",
+    "creatingAccount": "Creazione account in corso...",
+    "loggingIn": "Accesso in corso...",
+    "forgotPasswordQuestion": "Hai dimenticato la password?",
+    "or": "Oppure",
+    "continueWithGoogle": "Continua con Google",
+    "partnerLogin": "Accesso partner",
+    "becomeAPartner": "Diventa partner",
+    "riderLogin": "Accesso rider",
+    "becomeARider": "Diventa rider"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -37,6 +156,1171 @@
     "offers": "Offerte",
     "reviews": "Recensioni",
     "notifications": "Notifiche",
-    "profile": "Profilo"
+    "profile": "Profilo",
+    "becomeARider": "Diventa rider",
+    "becomeAPartner": "Diventa partner",
+    "jobs": "Lavora con noi",
+    "signUpARestaurant": "Registra un ristorante",
+    "termsOfService": "Termini di servizio",
+    "privacyStatement": "Informativa sulla privacy",
+    "privacyPolicy": "Informativa sulla privacy",
+    "termsAndConditions": "Termini e condizioni"
+  },
+  "homepage": {
+    "title": "Ordina cibo e altro",
+    "subtitle": "Ristoranti e negozi di alimentari che consegnano vicino a te",
+    "heroImageAlt": "Consegna di cibo QuickBite",
+    "searchPlaceholder": "Cerchi locali, prodotti o categorie?",
+    "howToOrder": "Come ordinare",
+    "howToOrderSubtitle": "È così facile.",
+    "whyChooseUsSubtitle": "Il tuo tempo.",
+    "appStore": "App Store",
+    "googlePlay": "Google Play",
+    "downloadAppImage": "Scarica l'app",
+    "downloadAppTitle": "Scarica l'app",
+    "downloadAppSubtitle": "Clicca, rilassati e goditi il pasto.",
+    "orderSteps": {
+      "step1": {
+        "title": "Dicci dove sei",
+        "subtitle": "Ti mostreremo negozi e ristoranti vicini da cui ordinare."
+      },
+      "step2": {
+        "title": "Trova ciò che vuoi",
+        "subtitle": "Cerca piatti, attività o cucine."
+      },
+      "step3": {
+        "title": "Ordina per consegna o asporto",
+        "subtitle": "Ti aggiorneremo sullo stato del tuo ordine."
+      }
+    },
+    "whyChooseUsFeatures": {
+      "loyalty": {
+        "title": "Programmi fedeltà",
+        "details": {
+          "0": "Ricevi bollini, promozioni, sconti, novità e altro ancora tramite le nostre newsletter e i canali social"
+        }
+      },
+      "promise": {
+        "title": "La nostra promessa",
+        "details": {
+          "0": "Servizio eccellente",
+          "1": "Recensioni autentiche degli utenti"
+        }
+      },
+      "benefits": {
+        "title": "I tuoi vantaggi",
+        "details": {
+          "0": "Oltre 80.000 locali tra cui scegliere",
+          "1": "Paga online o in contanti",
+          "2": "Ordina in qualsiasi momento, ovunque e da qualsiasi dispositivo"
+        }
+      }
+    },
+    "documentTitle": "Ordina cibo dai tuoi ristoranti locali preferiti | QuickBite",
+    "metaDescription": "QuickBite ti permette di ordinare cibo online dai tuoi ristoranti locali preferiti, con consegna veloce e senza complicazioni."
+  },
+  "header": {
+    "logIn": "Accedi"
+  },
+  "footer": {
+    "copyright": "© {{year}} QuickBite"
+  },
+  "area": {
+    "searchLocation": "Cerca località",
+    "noResults": "Nessun risultato trovato",
+    "seeAllOptions": "Vedi tutte le opzioni per '{{query}}'",
+    "lookingForPlaces": "Cerchi locali, prodotti o categorie?",
+    "sortBy": "Ordina per",
+    "bestMatch": "Migliore corrispondenza",
+    "reviewsShort": "Recensioni",
+    "distance": "Distanza",
+    "minimumOrderAmount": "Importo minimo ordine",
+    "minimumOrderTooltip": "È l'importo minimo che devi spendere per effettuare un ordine. Le spese non sono incluse.",
+    "showAll": "Mostra tutto",
+    "priceOrLess": "{{amount}} o meno",
+    "estimatedDeliveryTime": "Tempo di consegna stimato",
+    "deliveryCosts": "Costi di consegna",
+    "showMore": "Mostra altro",
+    "allCategories": "Tutte le categorie",
+    "searchCategory": "Cerca una categoria",
+    "enterLocation": "Inserisci la tua posizione",
+    "offers": "Offerte",
+    "filterByOffers": "Filtra per Offerte per trovare un affare delizioso.",
+    "deals": "Offerte",
+    "rating": "Valutazione",
+    "openNow": "Aperto ora",
+    "newBadge": "Nuovo",
+    "freeDelivery": "Consegna gratuita",
+    "delivery": "Consegna",
+    "minOrder": "Ordine min. {{amount}}",
+    "noMinOrder": "Nessun ordine minimo",
+    "orderFrom_one": "Ordina da {{count}} ristorante",
+    "orderFrom_other": "Ordina da {{count}} ristoranti",
+    "ourSearchResults": "I nostri risultati di ricerca",
+    "searchResultsDescription": "I risultati di ricerca si basano su diversi fattori per offrirti la migliore esperienza. Vuoi sapere come funziona?",
+    "findOutMore": "Scopri di più",
+    "documentTitle": "Ristoranti e takeaway a {{location}}",
+    "yourArea": "la tua zona",
+    "adjustFilters": "Prova a modificare i filtri o a cercare una località diversa.",
+    "noRestaurantsFound": "Nessun ristorante trovato in questa zona",
+    "searchType": {
+      "restaurant": "Ristorante",
+      "category": "Categoria",
+      "item": "Piatto"
+    },
+    "places_one": "{{count}} locale",
+    "places_other": "{{count}} locali",
+    "map": {
+      "touch": "Usa due dita per spostare la mappa",
+      "scroll": "Usa Ctrl + rotella per ingrandire la mappa",
+      "scrollMac": "Usa ⌘ + rotella per ingrandire la mappa",
+      "zoomIn": "Ingrandisci",
+      "zoomOut": "Riduci"
+    }
+  },
+  "restaurant": {
+    "delivery": "Consegna",
+    "freeDelivery": "Consegna gratuita",
+    "minOrder": "Ordine min. {{amount}}",
+    "noMinOrder": "Nessun ordine minimo",
+    "new": "Nuovo",
+    "about": {
+      "reviews": "Recensioni",
+      "info": "Info",
+      "offers": "Offerte",
+      "ariaLabel": "Schede ristorante"
+    },
+    "menuCategories": "Categorie menu",
+    "details": "Dettagli ristorante",
+    "markerTooltip": "Segnaposto sulla mappa: {{name}}.",
+    "closedTemporarily": "{{name}} è temporaneamente chiuso",
+    "startsDeliveringAt": "{{name}} inizia le consegne alle {{time}}",
+    "closedForDeliveryTitle": "{{name}} è chiuso per le consegne",
+    "temporarilyUnavailable": "Questo ristorante è temporaneamente non disponibile",
+    "deliveryFrom": "Consegna dalle {{time}}",
+    "closedForDelivery": "Chiuso per le consegne",
+    "seeOtherPlaces": "Vedi altri locali",
+    "itemInfo": "Informazioni articolo",
+    "foodAllergyQuestion": "Hai un'allergia alimentare?",
+    "allergyWarning": "Se hai un'allergia o un'intolleranza alimentare (o ce l'ha chi riceve l'ordine), chiama il ristorante al numero <phone>{{phone}}</phone>. Non ordinare se non riesci a ottenere le informazioni sulle allergie di cui hai bisogno.",
+    "overallScore": "Punteggio complessivo",
+    "reviewsDisclaimer": "Tutte le recensioni provengono da clienti QuickBite che hanno ordinato da {{name}}. <more>Scopri di più</more>",
+    "aboutUs": "Un po' di noi",
+    "documentTitle": "Menu del ristorante {{name}} a {{city}} - Ordina da QuickBite",
+    "unavailable": "Non disponibile",
+    "outOfReviews_one": "su {{count}} recensione",
+    "outOfReviews_other": "su {{count}} recensioni",
+    "offerButton": "{{rate}}% di sconto spendendo {{amount}} o più",
+    "cartWithTotal": "Carrello ({{total}})",
+    "searchIn": "Cerca in {{name}}",
+    "cardOffer": "{{percent}}% di sconto - Ordine minimo {{amount}}",
+    "itemsCount_one": "{{count}} articolo",
+    "itemsCount_other": "{{count}} articoli",
+    "calorieDisclaimer": "Un adulto ha bisogno di circa 2000 kcal (8400 kJ) al giorno."
+  },
+  "forgotPassword": {
+    "title": "Reimposta password",
+    "description": "Inserisci il tuo indirizzo email qui sotto e ti invieremo un link per reimpostare la tua password.",
+    "emailAddress": "Indirizzo email",
+    "sending": "Invio in corso...",
+    "sendEmail": "Invia email",
+    "success": "Email inviata con successo."
+  },
+  "authDialog": {
+    "logOut": "Esci"
+  },
+  "orderDetails": {
+    "title": "Dettagli ordine"
+  },
+  "customer": {
+    "header": {
+      "viewProfile": "Vedi profilo",
+      "orders": "Ordini",
+      "logOut": "Esci"
+    },
+    "orders": {
+      "orders": "Ordini",
+      "emptyOrders": "Non hai ancora ordini.",
+      "noHistory": "Nessuna cronologia disponibile",
+      "viewOrder": "Vedi ordine",
+      "addReview": "Lascia una recensione",
+      "orderAgain": "Ordina di nuovo",
+      "leaveReview": "Lascia la tua recensione",
+      "orderHistory": "Cronologia ordini",
+      "exploreRestaurants": "Esplora ristoranti"
+    },
+    "reviews": {
+      "addComment": "Aggiungi un commento (opzionale)",
+      "commentPlaceholder": "La tua recensione sarà condivisa con il ristorante e con gli altri clienti.",
+      "rateExperience": "Valuta la tua esperienza"
+    },
+    "checkout": {
+      "paymentOptions": "Metodi di pagamento",
+      "showItems_one": "Mostra {{count}} articolo",
+      "showItems_other": "Mostra {{count}} articoli",
+      "deliveryTime": "Tempo di consegna",
+      "address": "Indirizzo",
+      "personalInfo": "Informazioni personali",
+      "orderSummary": "Riepilogo ordine",
+      "payment": "Pagamento",
+      "placeOrder": "Effettua ordine",
+      "completeAddressRequired": "Indirizzo completo richiesto",
+      "editAddress": "Modifica indirizzo",
+      "asap": "Il prima possibile",
+      "scheduleLater": "Programma per dopo",
+      "selectDeliveryTime": "Seleziona orario consegna",
+      "orderNotes": "Note ordine",
+      "addNote": "Aggiungi una nota (opzionale)",
+      "notePlaceholder": "Ad esempio: \"Molto piccante, per favore\" o \"Lascia l'ordine sul portico\".",
+      "orderNotesDescription": "Aggiungi una nota per il tuo ordine. Se uno dei destinatari ha allergie alimentari, contatta direttamente il ristorante. Non includere dettagli su allergie o intolleranze in questa nota.",
+      "yourData": "I tuoi dati",
+      "todayDelivery": "Oggi, {{time}}",
+      "percentOff": "{{percent}}% di sconto",
+      "legalNotice": "Cliccando su \"{{button}}\" confermi il contenuto del carrello, i dati inseriti, accettando <privacy>{{privacy}}</privacy> e <terms>{{terms}}</terms>."
+    },
+    "profile": {
+      "personalInfo": "Informazioni personali",
+      "addressInfo": "Indirizzo",
+      "fullName": "Nome completo",
+      "firstName": "Nome",
+      "lastName": "Cognome",
+      "editFullName": "Modifica nome completo",
+      "email": "Email",
+      "editEmail": "Modifica email",
+      "phoneNumber": "Numero di telefono",
+      "editPhoneNumber": "Modifica telefono",
+      "dateOfBirth": "Data di nascita",
+      "editDateOfBirth": "Modifica data di nascita",
+      "password": "Password",
+      "editPassword": "Modifica password",
+      "updatePassword": "Aggiorna password",
+      "streetAddress": "Indirizzo",
+      "buildingNumber": "Numero civico",
+      "postcode": "CAP",
+      "city": "Città",
+      "state": "Provincia",
+      "editAddress": "Modifica indirizzo"
+    },
+    "auth": {
+      "notRegisteredYet": "Non sei ancora registrato?",
+      "legal": "Accedendo, accetti i nostri <terms>Termini di servizio</terms> e la <privacy>Informativa sulla privacy</privacy>.",
+      "alreadyHaveAccount": "Hai già un account?",
+      "registerLegal": "Creando un account, accetti i nostri <terms>Termini di servizio</terms> e la <privacy>Informativa sulla privacy</privacy>."
+    }
+  },
+  "checkout": {
+    "deliveryFeeDescription": "Questo contribuisce ai costi di consegna. Può variare in base a distanza dal negozio, negozio selezionato, valore dell'ordine e, talvolta, orario.",
+    "yourItems": "I tuoi articoli",
+    "enterCardDetails": "Inserisci i dettagli della carta. Questo passaggio addebita l'importo mostrato alla cassa.",
+    "payNow": "Paga ora",
+    "cash": "Contanti",
+    "cashDescription": "Pagherai l'importo esatto in contanti al rider. Se vuoi pagare con banconote di grosso taglio, indicalo chiaramente nelle note dell'ordine così il rider potrà portare il resto necessario.",
+    "payOnline": "Paga online",
+    "payOnlineDescription": "Paga in modo sicuro con carta, PayPal o altri metodi.",
+    "choosePaymentMethod": "Scegli un metodo di pagamento"
+  },
+  "viewOrder": {
+    "feesAndDiscounts": "Costi e sconti",
+    "orderReceipt": "Ordine # {{code}} Ricevuta",
+    "orderInfo": "Informazioni ordine",
+    "discount": "Sconto",
+    "discountPercent": "{{percent}}% di sconto",
+    "viewReceipt": "Visualizza ricevuta",
+    "errorSavingReceipt": "Si è verificato un errore durante il salvataggio della ricevuta",
+    "address": "Indirizzo",
+    "email": "Email",
+    "customer": "Cliente",
+    "notes": "Note",
+    "orderNumber": "Ordine # {{code}}"
+  },
+  "partner": {
+    "auth": {
+      "logIn": "Accedi",
+      "getStarted": "Inizia",
+      "signUp": "Registrati",
+      "growOrders": "Fai crescere i tuoi ordini, i tuoi clienti e il tuo brand",
+      "alreadyHaveAccount": "Hai già un account?",
+      "logInLink": "Accedi",
+      "createAccount": "Crea un account",
+      "dontHaveAccount": "Non hai ancora un account?",
+      "loginImage": "Accesso partner",
+      "heroBackground": "Sfondo partner",
+      "heroTitle": "L'ingrediente mancante",
+      "heroTitleBold": "per il tuo successo",
+      "businessInfo": "Informazioni attività",
+      "ownerInfo": "Informazioni proprietario",
+      "ownerInfoDescription": "Dettagli del proprietario legale dell'attività",
+      "startApplication": "Inizia candidatura"
+    },
+    "restaurants": {
+      "restaurants": "Ristoranti",
+      "welcome": "Benvenuto",
+      "welcomeBack": "Bentornato/a,",
+      "selection": "Selezione ristorante",
+      "chooseRestaurant": "Scegli il tuo ristorante",
+      "noRestaurants": "Non hai ancora nessun ristorante."
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "settings": "Impostazioni",
+      "menu": "Menu",
+      "orders": "Ordini",
+      "offers": "Offerte",
+      "reviews": "Recensioni",
+      "stats": "Statistiche",
+      "jobPosts": "Offerte di lavoro",
+      "staff": "Staff"
+    },
+    "profile": {
+      "generalInformation": "Informazioni generali",
+      "generalInformationDescription": "Gestisci le informazioni generali del tuo profilo",
+      "profileSettings": "Impostazioni profilo",
+      "profileSettingsDescription": "Aggiorna le informazioni del tuo profilo",
+      "notifications": "Notifiche",
+      "notificationsDescription": "Gestisci le tue preferenze di notifica",
+      "settings": "Impostazioni",
+      "logout": "Esci",
+      "phoneNumber": "Numero di telefono",
+      "dateOfBirth": "Data di nascita",
+      "streetAddress": "Indirizzo",
+      "buildingNumber": "Numero civico",
+      "postcode": "CAP",
+      "city": "Città",
+      "state": "Provincia",
+      "personalInformation": "Informazioni personali",
+      "personalInformationDescription": "Le tue informazioni di profilo e i contatti",
+      "address": "Indirizzo",
+      "addressDescription": "I dettagli del tuo indirizzo"
+    },
+    "stats": {
+      "allTime": "Tutto",
+      "last7Days": "Ultimi 7 giorni",
+      "last14Days": "Ultimi 14 giorni",
+      "last30Days": "Ultimi 30 giorni",
+      "revenue": "Ricavi",
+      "lostRevenue": "Ricavi persi",
+      "paymentMethods": {
+        "show": "Mostra",
+        "all": "Tutti i metodi di pagamento",
+        "cash": "Contanti",
+        "online": "Online"
+      },
+      "displayDataRealtime": "Visualizza i dati in tempo reale {{range}}",
+      "forAllTime": "per tutto il tempo",
+      "fromTo": "dal {{from}} - {{to}}",
+      "youAreCurrently": "Sei attualmente",
+      "statusForToday": "{{status}} per oggi",
+      "month": "Mese",
+      "dayOfMonth": "Giorno del mese",
+      "deliveredOrders_one": "{{amount}} ({{count}} ordine consegnato)",
+      "deliveredOrders_other": "{{amount}} ({{count}} ordini consegnati)",
+      "rejectedOrders_one": "{{amount}} ({{count}} ordine rifiutato)",
+      "rejectedOrders_other": "{{amount}} ({{count}} ordini rifiutati)"
+    },
+    "notifications": {
+      "noNotificationsYet": "Nessuna notifica ancora.",
+      "markAllAsRead": "Segna tutto come letto",
+      "markAllAsReadDialog": "Segna tutto come letto",
+      "areYouSureMarkAllRead": "Sei sicuro di voler segnare tutte le notifiche come lette?",
+      "marking": "Segnatura in corso...",
+      "confirm": "Conferma",
+      "pageDescription": "Visualizza e gestisci le tue notifiche",
+      "newOrders": "Nuovi ordini",
+      "newOrdersDescription": "Ricevi una notifica quando vengono effettuati nuovi ordini",
+      "newReviews": "Nuove recensioni",
+      "newReviewsDescription": "Ricevi una notifica quando vengono pubblicate nuove recensioni"
+    },
+    "dashboard": {
+      "today": "Oggi",
+      "moreStats": "Altre statistiche",
+      "todaysEarnings": "Guadagni di oggi",
+      "pendingOrders": "Ordini in attesa",
+      "acceptedOrders": "Ordini accettati",
+      "rejectedOrders": "Ordini rifiutati",
+      "welcomeBack": "Bentornato/a",
+      "open": "Aperto",
+      "closed": "Chiuso",
+      "approveRestaurant": "Approva ristorante",
+      "checking": "Verifica in corso..."
+    },
+    "settings": {
+      "fees": "Commissioni",
+      "feesDescription": "Imposta commissioni di consegna, servizio e ordine minimo",
+      "deliveryTimes": "Orari di consegna",
+      "deliveryTimesDescription": "Configura gli orari e la disponibilità di consegna",
+      "restaurantInfo": "Informazioni ristorante",
+      "restaurantInfoDescription": "Aggiorna logo, contatti e dettagli",
+      "mainInfo": "Informazioni principali",
+      "addressInfo": "Indirizzo",
+      "businessName": "Nome attività",
+      "description": "Descrizione",
+      "emailAddress": "Indirizzo email",
+      "phoneNumber": "Numero di telefono",
+      "categories": "Categorie",
+      "selectCategories": "Seleziona categorie",
+      "uploadLogo": "Carica logo",
+      "uploadCover": "Carica immagine di copertina",
+      "edit": "Modifica",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "delivery": "Consegna",
+      "deliveryFee": "Commissione consegna",
+      "minDeliveryTime": "Tempo minimo consegna",
+      "maxDeliveryTime": "Tempo massimo consegna",
+      "mins": "min",
+      "otherFees": "Altre commissioni",
+      "serviceFee": "Commissione servizio",
+      "minimumOrderAmount": "Importo minimo ordine",
+      "openClosed": "Aperto/Chiuso",
+      "startTime": "Orario inizio",
+      "endTime": "Orario fine",
+      "day": "Giorno",
+      "closedLabel": "Chiuso",
+      "editAddressInfo": "Modifica indirizzo",
+      "streetAddress": "Indirizzo",
+      "buildingNumber": "Numero civico",
+      "postcode": "CAP",
+      "city": "Città",
+      "state": "Provincia",
+      "preview": "Anteprima",
+      "unableToLoadImage": "Impossibile caricare l'immagine",
+      "deliveryTimesPageDescription": "Questi sono gli orari di consegna per i quali riceverai ordini",
+      "editDeliveryTimes": "Modifica orari di consegna",
+      "editDeliveryTimesDescription": "Imposta gli orari di consegna per i quali riceverai ordini"
+    },
+    "orders": {
+      "orders": "Ordini",
+      "noOrdersWithStatus": "Nessun ordine con lo stato selezionato.",
+      "all": "Tutti",
+      "viewOrder": "Vedi ordine",
+      "updateStatus": "Aggiorna stato",
+      "confirm": "Conferma",
+      "updating": "Aggiornamento...",
+      "orderNumber": "Ordine # {{code}}",
+      "viewDetails": "Visualizza i dettagli dell'ordine {{code}}"
+    },
+    "menu": {
+      "menuCategories": "Categorie menu",
+      "menuCategoriesDescription": "Visualizza e aggiorna le tue categorie",
+      "menuItems": "Elementi menu",
+      "menuItemsDescription": "Visualizza e aggiorna i tuoi prodotti",
+      "addMenuCategory": "Aggiungi categoria menu",
+      "name": "Nome",
+      "enterMenuCategoryName": "Inserisci nome categoria menu",
+      "enterMenuItemName": "Inserisci nome elemento menu",
+      "description": "Descrizione",
+      "enterDescription": "Inserisci descrizione",
+      "price": "Prezzo",
+      "enterPrice": "Inserisci prezzo elemento menu",
+      "uploadImage": "Carica immagine",
+      "addMenuItem": "Aggiungi elemento menu",
+      "editing": "Modifica in corso...",
+      "editMenuItem": "Modifica elemento menu",
+      "deleteMenuItem": "Elimina elemento menu",
+      "deleteMenuCategory": "Elimina categoria menu",
+      "areYouSureDeleteMenuItem": "Sei sicuro di voler eliminare questo elemento menu?",
+      "areYouSureDeleteMenuCategory": "Sei sicuro di voler eliminare questa categoria menu?",
+      "deleting": "Eliminazione in corso...",
+      "noMenuItemsFound": "Nessun elemento menu trovato. Una categoria menu deve avere almeno un elemento menu.",
+      "selectMenuCategory": "Seleziona una categoria menu.",
+      "startAddingMenuCategories": "Inizia ad aggiungere le tue categorie menu qui.",
+      "dragAndDropMenuCategories": "Trascina e rilascia le categorie menu per cambiarne l'ordine. Il nuovo ordine si aggiornerà automaticamente nel menu pubblico del ristorante",
+      "isAvailable": "{{name}} è ancora disponibile?",
+      "yesNo": "Sì/No",
+      "unavailable": "Non disponibile",
+      "dragToReorder": "Trascina per riordinare",
+      "menuItemsPageDescription": "Rivedi ogni categoria menu e gestisci i tuoi elementi: aggiungine di nuovi, modifica quelli esistenti o elimina quelli che non ti servono più",
+      "editMenu": "Modifica menu",
+      "adding": "Aggiunta in corso..."
+    },
+    "offers": {
+      "addOffer": "Aggiungi offerta",
+      "discountRate": "Tasso di sconto",
+      "minimumDiscountAmount": "Importo minimo sconto",
+      "enterMinimumDiscountAmount": "Inserisci importo minimo sconto",
+      "adding": "Aggiunta in corso...",
+      "editing": "Modifica in corso...",
+      "deleteOffer": "Elimina offerta",
+      "editOffer": "Modifica offerta",
+      "areYouSureDeleteOffer": "Sei sicuro di voler eliminare questa offerta?",
+      "startAddingOffers": "Inizia ad aggiungere le tue offerte qui.",
+      "deleting": "Eliminazione in corso...",
+      "off": "% di sconto quando spendi {{amount}} o più",
+      "pageDescription": "Crea e gestisci le tue offerte"
+    },
+    "reviews": {
+      "reviews": "Recensioni",
+      "noReviewsYet": "Nessuna recensione ancora.",
+      "orderNumber": "Ordine # {{code}}",
+      "ratingsAndReviews": "Valutazioni e recensioni",
+      "basedOnReviews_one": "Basato su {{count}} recensione",
+      "basedOnReviews_other": "Basato su {{count}} recensioni"
+    },
+    "staff": {
+      "staff": "Staff",
+      "firstName": "Nome",
+      "lastName": "Cognome",
+      "actions": "Azioni",
+      "viewProfile": "Vedi profilo",
+      "terminateCollaboration": "Termina collaborazione",
+      "areYouSureTerminate": "Sei sicuro di voler terminare la collaborazione con {{name}}?",
+      "deleting": "Eliminazione in corso...",
+      "email": "Email",
+      "phoneNumber": "Numero di telefono",
+      "address": "Indirizzo",
+      "vehicle": "Veicolo",
+      "pageDescription": "Gestisci il tuo staff",
+      "ariaLabel": "Tabella staff"
+    },
+    "jobApplications": {
+      "firstName": "Nome",
+      "lastName": "Cognome",
+      "email": "Email",
+      "phoneNumber": "Numero di telefono",
+      "resume": "Curriculum",
+      "status": "Stato",
+      "actions": "Azioni",
+      "pending": "In attesa",
+      "accepted": "Accettata",
+      "rejected": "Rifiutata",
+      "downloadResume": "Scarica curriculum",
+      "confirmApplication": "Conferma candidatura",
+      "failedToDownloadResume": "Impossibile scaricare il curriculum.",
+      "viewApplications": "Vedi applicazioni",
+      "statusPending": "In attesa",
+      "statusAccepted": "Accettata",
+      "statusRejected": "Rifiutata",
+      "ariaLabel": "Job applications table",
+      "confirmJobApplication": "Conferma candidatura",
+      "confirmJobApplicationDescription": "Sei sicuro di voler confermare questa candidatura?",
+      "pageTitle": "Candidature",
+      "pageDescription": "Gestisci le candidature"
+    },
+    "jobPosts": {
+      "edit": "Modifica",
+      "delete": "Elimina",
+      "deleteJobPost": "Elimina offerta di lavoro",
+      "deleteJobPostDescription": "Sei sicuro di voler eliminare questa offerta di lavoro?",
+      "deleteJobPosts": "Elimina offerte di lavoro",
+      "deleteJobPostsDescription": "Sei sicuro di voler eliminare le offerte di lavoro selezionate?",
+      "pageDescription": "Crea e gestisci le tue offerte di lavoro",
+      "ariaLabel": "Tabella offerte di lavoro",
+      "addJobPost": "Aggiungi offerta di lavoro",
+      "status": "Stato",
+      "salary": "Stipendio",
+      "title": "Titolo",
+      "open": "Aperto",
+      "closed": "Chiuso",
+      "applicationsCount": "Numero di candidature",
+      "actions": "Azioni",
+      "editJobPost": "Modifica annuncio di lavoro",
+      "employmentType": "Tipo di impiego",
+      "vehicleType": "Tipo di veicolo",
+      "editor": {
+        "bold": "Grassetto",
+        "italic": "Corsivo",
+        "link": "Link",
+        "undo": "Annulla",
+        "redo": "Ripeti",
+        "bulletedList": "Elenco puntato",
+        "orderedList": "Elenco numerato",
+        "paragraph": "Paragrafo",
+        "heading1": "Titolo 1",
+        "heading2": "Titolo 2",
+        "heading3": "Titolo 3",
+        "heading4": "Titolo 4",
+        "heading5": "Titolo 5",
+        "heading6": "Titolo 6",
+        "changeTo": "Cambia in…",
+        "alignLeft": "Sinistra",
+        "alignCenter": "Centro",
+        "alignRight": "Destra",
+        "alignJustify": "Giustifica"
+      }
+    }
+  },
+  "rider": {
+    "nav": {
+      "jobPosts": "Offerte di lavoro",
+      "myRestaurant": "Il mio ristorante"
+    },
+    "profile": {
+      "generalInformation": "Informazioni generali",
+      "generalInformationDescription": "Gestisci le informazioni generali del tuo profilo",
+      "profileSettings": "Impostazioni profilo",
+      "profileSettingsDescription": "Aggiorna le informazioni del tuo profilo",
+      "notifications": "Notifiche",
+      "notificationsDescription": "Gestisci le tue preferenze di notifica",
+      "personalInformation": "Informazioni personali",
+      "personalInformationDescription": "Le tue informazioni di profilo e i contatti",
+      "address": "Indirizzo",
+      "addressDescription": "I dettagli del tuo indirizzo",
+      "vehicleType": "Tipo di veicolo",
+      "settings": "Impostazioni",
+      "logout": "Esci",
+      "phoneNumber": "Numero di telefono",
+      "dateOfBirth": "Data di nascita",
+      "streetAddress": "Indirizzo",
+      "buildingNumber": "Numero civico",
+      "postcode": "CAP",
+      "city": "Città",
+      "state": "Provincia"
+    },
+    "register": {
+      "step1": "Passo 1",
+      "step2": "Passo 2",
+      "step3": "Passo 3",
+      "step4": "Passo 4",
+      "step5": "Passo 5",
+      "step6": "Passo 6",
+      "requirements": "Requisiti",
+      "personalInfo": "Informazioni personali",
+      "location": "Località",
+      "vehicle": "Veicolo",
+      "accountSecurity": "Sicurezza account",
+      "finishYourRegistration": "Completa la registrazione",
+      "whatsYourName": "Come ti chiami?",
+      "whatsYourContact": "Quali sono i tuoi contatti?",
+      "whatsYourLocation": "Qual è la tua posizione?",
+      "chooseVehicle": "Scegli il veicolo che vorresti usare",
+      "choosePassword": "Scegli una password per proteggere il tuo account",
+      "almostDone": "Sei quasi fatto!",
+      "reviewInfo": "Per favore controlla le informazioni fornite. Quando sei pronto, invia la tua registrazione.",
+      "previous": "Precedente",
+      "next": "Avanti",
+      "submit": "Invia",
+      "submitting": "Invio in corso...",
+      "back": "Indietro"
+    },
+    "requirements": {
+      "title": "Requisiti",
+      "description": "Per candidarti, devi soddisfare i seguenti requisiti:",
+      "age18": "Devi avere almeno 18 anni",
+      "age18Description": "Se sei più giovane, puoi comunque inviare la candidatura e ti contatteremo una volta compiuti i 18 anni.",
+      "idDocument": "Devi avere un documento d'identità valido",
+      "idDocumentDescription": "Ad esempio, una carta d'identità nazionale o un passaporto.",
+      "residencePermit": "Se non sei cittadino italiano",
+      "residencePermitDescription": "Devi avere un permesso di soggiorno valido che ti permetta di lavorare in Italia.",
+      "licenseVehicle": "Devi avere una patente di guida valida e un veicolo",
+      "licenseVehicleDescription": "Se prevedi di usare uno scooter, una motocicletta o un'auto, devi avere una patente di guida valida e un'assicurazione attiva. Per le biciclette non è richiesta la patente."
+    },
+    "vehicles": {
+      "scooter": "Scooter",
+      "car": "Auto",
+      "ownVehicle": "Possiedi {{vehicle}}",
+      "vehicleInfoTitle": "Veicoli",
+      "vehicleInfo": "Se il tuo veicolo non appare tra le opzioni, significa che al momento non stiamo reclutando rider per quel tipo di veicolo nella tua area.",
+      "myVehicleInfo": "Se l'opzione \"Il mio veicolo\" è disponibile per questa città e hai intenzione di selezionarla, assicurati che il tuo veicolo sia robusto e possa sopportare più viaggi e consegne. La tua sicurezza è la priorità assoluta: il tuo veicolo deve essere in grado di sostenere il peso e la forza necessari per trasportare gli ordini e fornire la potenza necessaria per superare gli ostacoli."
+    },
+    "notifications": {
+      "newDeliveries": "Nuove consegne",
+      "newDeliveriesDescription": "Ricevi una notifica quando vengono inserite nuove consegne",
+      "noNotificationsYet": "Nessuna notifica ancora.",
+      "markAllAsRead": "Segna tutto come letto",
+      "markAllAsReadDialog": "Segna tutto come letto",
+      "areYouSureMarkAllRead": "Sei sicuro di voler segnare tutte le notifiche come lette?",
+      "marking": "Segnatura in corso...",
+      "confirm": "Conferma",
+      "pageDescription": "Visualizza e gestisci le tue notifiche"
+    },
+    "myRestaurant": {
+      "leaveRestaurant": "Lascia ristorante",
+      "confirmLeave": "Conferma",
+      "leaveDescription": "Per lasciare il ristorante, non devi avere una consegna attiva.",
+      "confirmSure": "Se sei sicuro, clicca Conferma.",
+      "leaving": "Uscita in corso...",
+      "cancel": "Annulla",
+      "noDeliveriesFound": "Nessuna consegna trovata ancora.",
+      "noActiveDelivery": "Nessuna consegna attiva ancora.",
+      "order": "Ordine",
+      "customer": "Cliente",
+      "items": "Articoli",
+      "orderNumber": "Ordine # {{code}}",
+      "appliesNow": "Candidati ora",
+      "newJobPost": "Nuova offerta di lavoro",
+      "myRestaurantTitle": "Il mio ristorante",
+      "deliveriesHistory": "Storico consegne",
+      "deliveriesHistoryDescription": "Visualizza il tuo storico consegne",
+      "activeDeliveryDescription": "Visualizza la tua consegna attiva",
+      "history": "Storico"
+    },
+    "jobPosts": {
+      "searchResults": "Risultati di ricerca",
+      "sortBy": "Ordina per:",
+      "latest": "Più recenti",
+      "oldest": "Più vecchi",
+      "jobPost_one": "{{count}} offerta di lavoro",
+      "jobPost_other": "{{count}} offerte di lavoro",
+      "applyNow": "Candidati ora",
+      "newJobPost": "Nuova offerta di lavoro",
+      "salaryYear": "{{amount}} / anno",
+      "employmentType": "Tipo di impiego",
+      "vehicleType": "Tipo di veicolo",
+      "completeDescription": "Descrizione completa della posizione",
+      "jobPostDetails": "Dettagli offerta di lavoro",
+      "filterBySalary": "Filtra per stipendio",
+      "reset": "Resetta",
+      "apply": "Applica",
+      "title": "Titolo",
+      "noJobPostsFound": "Nessuna offerta di lavoro trovata.",
+      "edit": "Modifica",
+      "delete": "Elimina",
+      "salary": "Stipendio",
+      "filterButtons": "Pulsanti filtro offerte di lavoro",
+      "fetchingMore": "Caricamento altre offerte di lavoro"
+    },
+    "jobApplication": {
+      "contactInformation": "Informazioni di contatto",
+      "reviewYourApplication": "Rivedi la tua candidatura",
+      "cantEditAfterSubmit": "Non puoi modificare la tua candidatura dopo averla inviata.",
+      "resume": "Curriculum",
+      "download": "Scarica",
+      "edit": "Modifica",
+      "fullName": "Nome completo",
+      "addYourResume": "Aggiungi il tuo curriculum per il datore di lavoro",
+      "uploadFile": "Carica file",
+      "uploadNewFile": "Carica un nuovo file",
+      "loadingResume": "Caricamento curriculum...",
+      "unableToPreviewPDF": "Impossibile visualizzare l'anteprima del PDF.",
+      "noResumeUploaded": "Nessun curriculum caricato.",
+      "submitYourApplication": "Invia la tua candidatura",
+      "submitting": "Invio in corso...",
+      "declaration": "Dichiaro che le informazioni fornite sono accurate e complete.",
+      "alreadyApplied": "Ti sei già candidato per questo lavoro.",
+      "uploadResume": "Carica curriculum",
+      "restaurantInfoLoading": "Caricamento informazioni ristorante",
+      "justUploaded": "Appena caricato",
+      "pageTitle": "Candidatura di lavoro"
+    },
+    "auth": {
+      "heroBackground": "Sfondo rider",
+      "dontHaveAccountYet": "Non hai ancora un account?"
+    },
+    "orderStatus": {
+      "startDelivery": "Inizia consegna",
+      "flagAsDelivered": "Segna come consegnato",
+      "completed": "La consegna è stata completata",
+      "cancelled": "La consegna è stata annullata"
+    }
+  },
+  "shared": {
+    "profile": {
+      "generalInformation": "Informazioni generali",
+      "notifications": "Notifiche",
+      "address": "Indirizzo",
+      "vehicles": "Veicoli"
+    }
+  },
+  "verifyEmail": {
+    "title": "Verifica la tua email",
+    "sentTo": "È stata inviata un'email di verifica a <bold>{{email}}</bold>. Controlla la tua casella di posta e clicca sul link per attivare il tuo account.",
+    "didntReceive": "Non hai ricevuto l'email? Assicurati di controllare la cartella Posta indesiderata/Spam.",
+    "canResend": "Puoi anche reinviare l'email di verifica se necessario.",
+    "resend": "Reinvia"
+  },
+  "privacyPolicy": {
+    "effectiveDate": "Data di efficacia: luglio 2025",
+    "sections": [
+      {
+        "title": "Introduzione",
+        "content": [
+          "La presente Informativa sulla privacy spiega come raccogliamo, utilizziamo e proteggiamo i tuoi dati personali quando utilizzi la nostra piattaforma, inclusa l'app mobile e i servizi correlati. Ci impegniamo a salvaguardare la tua privacy e a rispettare le leggi applicabili in materia di protezione dei dati."
+        ]
+      },
+      {
+        "title": "Chi è responsabile",
+        "content": [
+          "Il titolare del trattamento dei tuoi dati personali è l'entità che gestisce la piattaforma di consegna del cibo nel tuo paese. Se hai domande su questa informativa o desideri esercitare i tuoi diritti, contattaci utilizzando i recapiti indicati di seguito."
+        ]
+      },
+      {
+        "title": "Quali dati raccogliamo",
+        "content": [
+          "Potremmo raccogliere i seguenti tipi di dati personali:",
+          [
+            "Informazioni sull'account: nome, email, numero di telefono, indirizzo",
+            "Informazioni sull'ordine: dettagli dell'ordine, informazioni di pagamento, indirizzo di consegna",
+            "Dati sul dispositivo e sull'utilizzo: indirizzo IP, browser, utilizzo dell'app, posizione (se abilitata)",
+            "Dati di comunicazione: messaggi inviati a ristoranti/rider, assistenza clienti"
+          ]
+        ]
+      },
+      {
+        "title": "Perché raccogliamo i tuoi dati",
+        "content": [
+          "Trattiamo i tuoi dati per:",
+          [
+            "Fornire e consegnare i nostri servizi",
+            "Comunicare con te (ad es. conferme d'ordine, assistenza)",
+            "Migliorare la nostra piattaforma e i nostri servizi",
+            "Adempiere agli obblighi legali",
+            "Prevenire frodi e abusi"
+          ]
+        ]
+      },
+      {
+        "title": "Base giuridica del trattamento",
+        "content": [
+          "Trattiamo i tuoi dati personali sulla base di:",
+          [
+            "L'esecuzione di un contratto (ad es. l'elaborazione del tuo ordine)",
+            "Il tuo consenso (ad es. marketing)",
+            "Il rispetto di obblighi legali",
+            "I nostri legittimi interessi (ad es. miglioramento del servizio)"
+          ]
+        ]
+      },
+      {
+        "title": "Condivisione dei tuoi dati",
+        "content": [
+          "Potremmo condividere i tuoi dati personali con:",
+          [
+            "Ristoranti e rider per evadere i tuoi ordini",
+            "Fornitori di servizi di pagamento",
+            "Partner di assistenza clienti",
+            "Fornitori IT e di hosting",
+            "Autorità quando richiesto dalla legge",
+            "Non vendiamo mai i tuoi dati personali."
+          ]
+        ]
+      },
+      {
+        "title": "I tuoi diritti sulla privacy",
+        "content": [
+          "Hai il diritto di:",
+          [
+            "Accedere ai tuoi dati personali",
+            "Correggere o aggiornare i tuoi dati",
+            "Richiedere la cancellazione dei tuoi dati",
+            "Opporti o limitare il trattamento",
+            "Revocare il consenso in qualsiasi momento",
+            "Ricevere una copia dei tuoi dati (portabilità dei dati)",
+            "Presentare un reclamo a un'autorità di protezione dei dati"
+          ],
+          "Per esercitare i tuoi diritti, contattaci utilizzando il modulo o i recapiti di seguito. Potremmo verificare la tua identità prima di soddisfare la tua richiesta."
+        ]
+      },
+      {
+        "title": "Sicurezza",
+        "content": [
+          "Adottiamo misure tecniche e organizzative adeguate per proteggere i tuoi dati da accessi non autorizzati, abusi o perdite. Solo il personale autorizzato ha accesso ai tuoi dati personali."
+        ]
+      },
+      {
+        "title": "Contattaci",
+        "content": [
+          "Se hai domande o dubbi sulla presente Informativa sulla privacy o sulle nostre pratiche in materia di dati, contattaci a:",
+          [
+            "Email: privacy@quickbite.com",
+            "Indirizzo: QuickBite S.r.l.",
+            "Via Dante Alighieri, 23",
+            "50100 Firenze",
+            "Italia"
+          ]
+        ]
+      },
+      {
+        "title": "Modifiche alla presente Informativa",
+        "content": [
+          "Potremmo aggiornare la presente Informativa sulla privacy di volta in volta.",
+          "La versione più recente sarà sempre disponibile sul nostro sito web e nell'app."
+        ]
+      }
+    ]
+  },
+  "menu": {
+    "noResultsTitle": "Non è nel menu",
+    "noResultsSubtitle": "Vuoi provare qualcos'altro?",
+    "backToMenu": "Torna al menu"
+  },
+  "cart": {
+    "fillYourCart": "Riempi il carrello",
+    "emptyCartMessage": "Il tuo carrello è vuoto",
+    "addToOrderToRequestDelivery": "Aggiungi <bold>{{amount}}</bold> al tuo ordine per richiedere la consegna",
+    "percentOff": "{{percent}}% di sconto",
+    "checkoutWithTotal": "Vai al pagamento ({{total}})"
+  },
+  "termsAndConditions": {
+    "title": "Termini e condizioni del sito QuickBite",
+    "importantLegalNotice": "Avviso legale importante",
+    "welcome": "Benvenuto su QuickBite (\"noi\", \"nostro\" o \"ci\"). I presenti Termini di servizio (\"Termini\") disciplinano l'accesso e l'utilizzo del nostro sito web, dell'applicazione mobile e dei servizi correlati (collettivamente, la \"Piattaforma\"). Utilizzando la Piattaforma, accetti i presenti Termini.",
+    "sections": [
+      {
+        "title": "Idoneità",
+        "content": [
+          "Per utilizzare la Piattaforma, devi avere almeno 18 anni o l'età della maggiore età nella tua giurisdizione. Utilizzando la Piattaforma, dichiari e garantisci di soddisfare tali requisiti."
+        ]
+      },
+      {
+        "title": "Account utente",
+        "content": [
+          "Devi creare un account per effettuare ordini, diventare un ristoratore partner o registrarti come rider.",
+          "Accetti di fornire informazioni accurate e complete e di mantenere al sicuro le credenziali del tuo account.",
+          "Sei responsabile di tutte le attività che si verificano con il tuo account."
+        ]
+      },
+      {
+        "title": "Ordini e pagamenti",
+        "content": [
+          "Gli ordini effettuati tramite la Piattaforma sono vincolanti.",
+          "Accetti di pagare tutti gli addebiti associati al tuo ordine, incluse le spese di consegna e le imposte.",
+          "I pagamenti sono elaborati in modo sicuro tramite fornitori di terze parti.",
+          "Una volta confermato un ordine, le cancellazioni o i rimborsi potrebbero non essere garantiti."
+        ]
+      },
+      {
+        "title": "Informazioni su ristoranti e menu",
+        "content": [
+          "I ristoranti sono responsabili dell'accuratezza dei propri menu, prezzi e disponibilità.",
+          "Non garantiamo la qualità, la sicurezza o la legalità dei cibi o delle bevande offerti dai ristoranti."
+        ]
+      },
+      {
+        "title": "Consegne",
+        "content": [
+          "I tempi di consegna sono stime e possono variare a causa di condizioni esterne (ad es. meteo, traffico).",
+          "È tua responsabilità assicurarti che qualcuno sia disponibile a ricevere la consegna.",
+          "In caso di tentativi di consegna falliti a causa della tua indisponibilità, potresti comunque essere addebitato."
+        ]
+      },
+      {
+        "title": "Utilizzo della Piattaforma",
+        "content": [
+          "Utilizza la Piattaforma solo per scopi leciti.",
+          "Non abusare o interferire con le funzionalità o la sicurezza della Piattaforma.",
+          "Non inviare informazioni false o impersonare altre persone."
+        ]
+      },
+      {
+        "title": "Risoluzione",
+        "content": [
+          "Ci riserviamo il diritto di sospendere o terminare il tuo accesso alla Piattaforma a nostra esclusiva discrezione, con o senza preavviso, per comportamenti che violano i presenti Termini o che sono dannosi per altri utenti o per la Piattaforma."
+        ]
+      },
+      {
+        "title": "Proprietà intellettuale",
+        "content": [
+          "Tutti i contenuti, i marchi e le tecnologie utilizzati nella Piattaforma sono di nostra proprietà o dei nostri partner.",
+          "Non puoi riprodurre, distribuire o sfruttare qualsiasi parte della Piattaforma senza il nostro preventivo consenso scritto."
+        ]
+      },
+      {
+        "title": "Limitazione di responsabilità",
+        "content": [
+          "Non siamo responsabili per eventuali danni indiretti, incidentali o consequenziali.",
+          "Non siamo responsabili per ritardi, consegne fallite o errori causati da terze parti (ristoranti, rider, fornitori di pagamento).",
+          "Non siamo responsabili per perdite derivanti da accessi non autorizzati all'account."
+        ]
+      },
+      {
+        "title": "Privacy",
+        "content": [
+          "I tuoi dati personali sono trattati in conformità con la nostra Informativa sulla privacy.",
+          "Utilizzando la Piattaforma, acconsenti a tale trattamento."
+        ]
+      },
+      {
+        "title": "Modifiche ai Termini",
+        "content": [
+          "Possiamo aggiornare i presenti Termini di volta in volta.",
+          "L'uso continuato della Piattaforma costituisce accettazione dei Termini revisionati."
+        ]
+      },
+      {
+        "title": "Contatti",
+        "content": [
+          "Per domande o dubbi, contattaci all'indirizzo: support@quickbite.com."
+        ]
+      }
+    ]
+  },
+  "howWeRank": {
+    "title": "Come classifica i ristoranti QuickBite?",
+    "sections": [
+      {
+        "title": "Elenco predefinito dei ristoranti",
+        "description": "I ristoranti sulla nostra piattaforma sono attualmente visualizzati senza uno specifico algoritmo di classificazione. Ciò significa che tutti i ristoranti visibili sono mostrati per impostazione predefinita in un ordine neutro. Non diamo priorità ai ristoranti in base alla popolarità, alla distanza o alle prestazioni. L'elenco iniziale include semplicemente tutti i ristoranti disponibili che possono consegnare nella località selezionata.",
+        "points": [
+          "Nessun favoritismo verso ristoranti nuovi o popolari",
+          "Tutti i ristoranti in elenco sono trattati allo stesso modo",
+          "I risultati vengono aggiornati solo quando vengono applicati i filtri"
+        ]
+      },
+      {
+        "title": "Esperienza di filtraggio dinamico",
+        "description": "Sebbene non applichiamo un algoritmo di ordinamento fisso, gli utenti possono personalizzare la propria esperienza di navigazione tramite filtri interattivi. Quando gli utenti selezionano i filtri, l'elenco dei ristoranti si aggiorna dinamicamente per mostrare solo i ristoranti che corrispondono ai criteri selezionati.",
+        "points": [
+          "Tipo di cucina (ad es. Pizza, Sushi, Indiano, ecc.)",
+          "Tempo di consegna e disponibilità",
+          "Orari di apertura e ristoranti attivi",
+          "Spese di consegna (se implementate)"
+        ]
+      },
+      {
+        "title": "Nessun annuncio sponsorizzato o a pagamento",
+        "description": "Al momento non supportiamo ristoranti promossi o sponsorizzati. Tutte le attività hanno la stessa visibilità sulla piattaforma e non possono pagare per migliorare la propria posizione negli elenchi. Ciò garantisce un'esperienza trasparente ed equa per tutte le attività e gli utenti.",
+        "points": [
+          "Nessuna influenza sulla classificazione di natura pubblicitaria",
+          "Uguale visibilità per tutti i ristoranti approvati",
+          "Eventuali future opportunità di sponsorizzazione potranno essere valutate in base a equità e trasparenza"
+        ]
+      },
+      {
+        "title": "Miglioramenti futuri",
+        "description": "Stiamo lavorando per migliorare il modo in cui i ristoranti vengono visualizzati e scoperti. Il nostro obiettivo è introdurre funzionalità che migliorino l'esperienza utente rimanendo equi verso tutti i partner. I miglioramenti previsti includono algoritmi di ordinamento intelligenti e indicatori per ristoranti nuovi o con le valutazioni più alte.",
+        "points": [
+          "Ordinamento intelligente basato su distanza, valutazioni o prestazioni di consegna",
+          "Evidenziazione dei ristoranti appena aggiunti alla piattaforma",
+          "Suggerimenti personalizzati basati sulle preferenze dell'utente e sugli ordini passati"
+        ]
+      }
+    ]
+  },
+  "howDoILeaveAReview": {
+    "title": "Come lascio una recensione?",
+    "sections": [
+      {
+        "title": "",
+        "content": [
+          "Per lasciare una recensione, accedi semplicemente al tuo account QuickBite e vai alla cronologia ordini. Da lì, seleziona l'ordine pertinente, valuta la tua esperienza da una a cinque stelle e raccontaci tutto scrivendo una recensione.",
+          "Lasciare una recensione aiuta altre persone a trovare ottimi posti da cui ordinare. Ti consente anche di dire all'attività da cui hai ordinato cosa ha fatto bene e come può migliorare."
+        ]
+      },
+      {
+        "title": "Posso modificare la mia recensione dopo averla lasciata?",
+        "content": [
+          "Una volta inviata, non potrai modificare la tua recensione, quindi assicurati sempre di ricontrollare tutto e di basare eventuali commenti sulla tua esperienza autentica."
+        ]
+      },
+      {
+        "title": "Posso eliminare la mia recensione dopo averla lasciata?",
+        "content": [
+          "Non potrai eliminare la tua recensione una volta pubblicata, quindi è sempre una buona idea rivederla prima di premere il pulsante di invio."
+        ]
+      }
+    ]
+  },
+  "checkoutSuccess": {
+    "title": "Ordine completato",
+    "orderPlaced": "Il tuo ordine <strong># {{code}}</strong> è stato effettuato con successo!",
+    "backToHome": "Torna alla pagina iniziale"
+  },
+  "validation": {
+    "fillFirstName": "Inserisci il tuo nome.",
+    "firstNameTooLong": "Il nome è troppo lungo.",
+    "fillLastName": "Inserisci il tuo cognome.",
+    "lastNameTooLong": "Il cognome è troppo lungo.",
+    "invalidEmail": "Inserisci un indirizzo email valido.",
+    "fillPassword": "Inserisci la tua password.",
+    "passwordRequirements": "La password deve contenere almeno 8 caratteri, lettere maiuscole e minuscole e almeno un numero o un simbolo.",
+    "passwordTooLong": "La password è troppo lunga.",
+    "passwordUppercase": "La password deve contenere almeno una lettera maiuscola.",
+    "passwordLowercase": "La password deve contenere almeno una lettera minuscola.",
+    "passwordNumber": "La password deve contenere almeno un numero.",
+    "passwordSpecial": "La password deve contenere almeno un carattere speciale.",
+    "passwordsDoNotMatch": "Le password non coincidono.",
+    "fillPhoneNumber": "Inserisci il tuo numero di telefono.",
+    "invalidPhoneNumber": "Inserisci un numero di telefono valido.",
+    "fillDateOfBirth": "Inserisci la tua data di nascita.",
+    "mustBeAdult": "Devi avere almeno 18 anni.",
+    "fillStreetAddress": "Inserisci il tuo indirizzo.",
+    "streetAddressTooLong": "L'indirizzo è troppo lungo.",
+    "fillBuildingNumber": "Inserisci il tuo numero civico.",
+    "buildingNumberTooLong": "Il numero civico è troppo lungo.",
+    "fillPostcode": "Inserisci il tuo CAP.",
+    "postcodeTooLong": "Il CAP è troppo lungo.",
+    "fillCity": "Inserisci la tua città.",
+    "cityTooLong": "La città è troppo lunga.",
+    "fillState": "Inserisci la tua provincia.",
+    "stateTooLong": "La provincia è troppo lunga.",
+    "fillBusinessName": "Inserisci il nome dell'attività.",
+    "businessNameTooLong": "Il nome dell'attività è troppo lungo.",
+    "commentTooLong": "Il commento è troppo lungo.",
+    "ratingRequired": "La valutazione è obbligatoria.",
+    "ratingRange": "La valutazione deve essere compresa tra 1 e 5.",
+    "fillJobPostTitle": "Inserisci il titolo dell'annuncio di lavoro.",
+    "jobPostTitleTooLong": "Il titolo dell'annuncio di lavoro è troppo lungo.",
+    "fillJobPostDescription": "Inserisci la descrizione dell'annuncio di lavoro.",
+    "descriptionTooLong": "La descrizione è troppo lunga.",
+    "selectEmploymentType": "Seleziona un tipo di impiego.",
+    "selectVehicleType": "Seleziona un tipo di veicolo.",
+    "selectValidVehicleType": "Seleziona un tipo di veicolo valido.",
+    "invalidOption": "L'opzione selezionata non è valida.",
+    "salaryValidNumber": "Lo stipendio deve essere un numero valido.",
+    "salaryRange": "Lo stipendio deve essere compreso tra €10.000 e €100.000 all'anno.",
+    "fillMenuCategoryName": "Inserisci il nome della categoria del menu.",
+    "menuCategoryNameTooLong": "Il nome della categoria del menu è troppo lungo.",
+    "fillMenuItemName": "Inserisci il nome dell'elemento del menu.",
+    "menuItemNameTooLong": "Il nome dell'elemento del menu è troppo lungo.",
+    "fillName": "Inserisci il tuo nome.",
+    "nameTooLong": "Il nome è troppo lungo.",
+    "priceRequired": "Il prezzo è obbligatorio.",
+    "priceNumber": "Il prezzo deve essere un numero.",
+    "priceMin": "Il prezzo deve essere almeno €1,00.",
+    "priceMax": "Il prezzo deve essere inferiore a €100,00.",
+    "selectAtLeastOneCategory": "Seleziona almeno una categoria.",
+    "maxThreeCategories": "Puoi selezionare fino a 3 categorie.",
+    "deliveryFeeRequired": "La spesa di consegna è obbligatoria.",
+    "deliveryFeeNumber": "La spesa di consegna deve essere un numero.",
+    "minDeliveryTimeRequired": "Il tempo di consegna minimo è obbligatorio.",
+    "minDeliveryTimeNumber": "Il tempo di consegna minimo deve essere un numero.",
+    "minDeliveryTimePositive": "Il tempo di consegna minimo deve essere un numero positivo.",
+    "maxDeliveryTimeRequired": "Il tempo di consegna massimo è obbligatorio.",
+    "maxDeliveryTimeNumber": "Il tempo di consegna massimo deve essere un numero.",
+    "maxDeliveryTimePositive": "Il tempo di consegna massimo deve essere un numero positivo.",
+    "minDeliveryTimeLessOrEqualMax": "Il tempo di consegna minimo deve essere minore o uguale al tempo di consegna massimo.",
+    "serviceFeeRequired": "La commissione di servizio è obbligatoria.",
+    "serviceFeeNumber": "La commissione di servizio deve essere un numero.",
+    "minOrderAmountRequired": "L'importo minimo dell'ordine è obbligatorio.",
+    "minOrderAmountNumber": "L'importo minimo dell'ordine deve essere un numero.",
+    "startEndRequiredWhenEnabled": "L'ora di inizio e l'ora di fine devono essere fornite se la consegna è abilitata.",
+    "startBeforeEnd": "L'ora di inizio deve essere precedente all'ora di fine.",
+    "minDiscountRequired": "L'importo minimo di sconto è obbligatorio.",
+    "minDiscountNumber": "L'importo minimo di sconto deve essere un numero.",
+    "minDiscountPositive": "L'importo minimo di sconto deve essere un numero positivo.",
+    "discountRateRequired": "La percentuale di sconto è obbligatoria.",
+    "minDiscountGreaterOrEqualMinOrder": "L'importo minimo di sconto deve essere maggiore o uguale all'importo minimo dell'ordine.",
+    "newOrderNotificationsRequired": "Le notifiche per i nuovi ordini sono obbligatorie.",
+    "newReviewNotificationsRequired": "Le notifiche per le nuove recensioni sono obbligatorie.",
+    "newDeliveryNotificationsRequired": "Le notifiche per le nuove consegne sono obbligatorie.",
+    "uploadResume": "Carica il tuo curriculum.",
+    "onlyPdfAllowed": "Sono consentiti solo file PDF.",
+    "declarationRequired": "La dichiarazione è obbligatoria.",
+    "houseNumberNumber": "Il numero civico deve essere un numero.",
+    "houseNumberInteger": "Il numero civico deve essere un numero intero.",
+    "houseNumberPositive": "Il numero civico deve essere un numero positivo.",
+    "orderNotesTooLong": "Le note dell'ordine sono troppo lunghe.",
+    "selectDeliveryTime": "Seleziona un orario di consegna.",
+    "selectPaymentMethod": "Seleziona un metodo di pagamento."
+  },
+  "orderStatus": {
+    "pending": "In attesa",
+    "accepted": "Accettato",
+    "rejected": "Rifiutato",
+    "preparing": "In preparazione",
+    "delivering": "In consegna",
+    "delivered": "Consegnato",
+    "cancelled": "Annullato"
+  },
+  "employmentType": {
+    "fullTime": "Tempo pieno",
+    "partTime": "Part-time",
+    "contract": "Contratto"
+  },
+  "jobPostStatus": {
+    "open": "Aperto",
+    "closed": "Chiuso"
+  },
+  "errorPage": {
+    "cantFindPage": "Non riusciamo a trovare quella pagina.",
+    "moreToSee": "Ma c'è molto altro da vedere!",
+    "explore": "Esplora"
+  },
+  "resetPassword": {
+    "success": "Password reimpostata con successo."
+  },
+  "stripe": {
+    "paymentCouldNotBeCompleted": "Impossibile completare il pagamento.",
+    "somethingWentWrong": "Qualcosa è andato storto. Riprova."
   }
 }

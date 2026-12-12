@@ -21,6 +21,7 @@ import { useInfo } from "@partner/restaurant/settings/contexts/InfoProvider";
 import { TRestaurantSettingsInfoFormSchema } from "@partner/schemas/restaurant-settings.schema";
 import { MuiTelInput } from "mui-tel-input";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import PreviewImageDialog from "./PreviewImageDialog";
 
@@ -29,6 +30,7 @@ import VisuallyHiddenInput from "@/components/common/VisuallyHiddenInput";
 import { useCategoryFilters } from "@/contexts/CategoryFiltersProvider";
 
 export default function InfoMainFormSection() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const { allCategories } = useCategoryFilters();
   const { editMode } = useInfo();
@@ -75,7 +77,7 @@ export default function InfoMainFormSection() {
 
   return (
     <Stack spacing={2}>
-      <Typography variant="h6">Main info</Typography>
+      <Typography variant="h6">{t("partner.settings.mainInfo")}</Typography>
 
       <Controller
         name="name"
@@ -86,7 +88,7 @@ export default function InfoMainFormSection() {
             required
             variant="filled"
             autoComplete="off"
-            label="Business name"
+            label={t("partner.settings.businessName")}
             error={!!errors.name}
             helperText={
               errors.name?.message && (
@@ -115,7 +117,7 @@ export default function InfoMainFormSection() {
             maxRows={5}
             variant="filled"
             autoComplete="off"
-            label="Description"
+            label={t("partner.settings.description")}
             error={!!errors.description}
             helperText={
               errors.description?.message && (
@@ -147,7 +149,7 @@ export default function InfoMainFormSection() {
               required
               variant="filled"
               autoComplete="off"
-              label="Email address"
+              label={t("partner.settings.emailAddress")}
               error={!!errors.email}
               helperText={
                 errors.email?.message && (
@@ -173,7 +175,7 @@ export default function InfoMainFormSection() {
               {...field}
               required
               variant="filled"
-              label="Phone number"
+              label={t("partner.settings.phoneNumber")}
               defaultCountry="IT"
               onlyCountries={["IT"]}
               forceCallingCode
@@ -229,8 +231,8 @@ export default function InfoMainFormSection() {
               <TextField
                 {...params}
                 required
-                label="Categories"
-                placeholder="Select categories"
+                label={t("partner.settings.categories")}
+                placeholder={t("partner.settings.selectCategories")}
                 variant="filled"
                 error={!!errors.categories}
                 helperText={
@@ -258,7 +260,7 @@ export default function InfoMainFormSection() {
                 disabled={!editMode}
                 sx={{ flex: 1 }}
               >
-                Upload logo
+                {t("partner.settings.uploadLogo")}
                 <VisuallyHiddenInput
                   type="file"
                   accept="image/*"
@@ -268,7 +270,7 @@ export default function InfoMainFormSection() {
             )}
           />
 
-          <Tooltip title="Preview">
+          <Tooltip title={t("common.preview")}>
             <Box component="span">
               <IconButton
                 disabled={!editMode || !logo || !logo.length}
@@ -299,7 +301,7 @@ export default function InfoMainFormSection() {
                 disabled={!editMode}
                 sx={{ flex: 1 }}
               >
-                Upload cover
+                {t("partner.settings.uploadCover")}
                 <VisuallyHiddenInput
                   type="file"
                   accept="image/*"
@@ -309,7 +311,7 @@ export default function InfoMainFormSection() {
             )}
           />
 
-          <Tooltip title="Preview">
+          <Tooltip title={t("common.preview")}>
             <Box component="span">
               <IconButton
                 disabled={!editMode || !cover || !cover.length}

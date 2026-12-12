@@ -2,6 +2,8 @@ import "@testing-library/jest-dom/vitest";
 import { server } from "./mocks/server";
 import "blob-polyfill";
 
+import "@/lib/i18n";
+
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());

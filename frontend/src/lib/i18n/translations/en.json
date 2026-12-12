@@ -1,6 +1,19 @@
 {
   "common": {
     "save": "Save",
+    "saving": "Saving...",
+    "year": "Year",
+    "checkout": "Checkout",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Delivery fee",
+    "free": "Free",
+    "serviceFee": "Service fee",
+    "total": "Total",
+    "orderAndPay": "Order and pay",
+    "placingOrder": "Placing order...",
+    "privacyPolicy": "the privacy policy",
+    "termsOfUse": "terms of use",
+    "items": "items",
     "cancel": "Cancel",
     "delete": "Delete",
     "close": "Close",
@@ -15,7 +28,103 @@
     "error": "Error",
     "success": "Success",
     "loading": "Loading",
-    "notFound": "Resource not found"
+    "notFound": "Resource not found",
+    "done": "Done",
+    "processing": "Processing...",
+    "updating": "Updating...",
+    "editing": "Editing",
+    "reset": "Reset",
+    "submit": "Submit",
+    "houseNumber": "House number",
+    "confirming": "Confirming...",
+    "confirmAddress": "Confirm address",
+    "completeAddress": "Complete address",
+    "currentPosition": "Current position",
+    "errorFetchingAddresses": "There was an error fetching addresses.",
+    "errorFetchingLocation": "There was an error fetching your location.",
+    "missingRequiredFields": "Please fill in all the required fields.",
+    "sending": "Sending...",
+    "adding": "Adding...",
+    "deleting": "Deleting...",
+    "submitting": "Submitting...",
+    "saveToPdf": "Save to PDF",
+    "errorSavingPdf": "There was an error saving your PDF",
+    "download": "Download",
+    "orderSummary": "Order summary",
+    "preview": "Preview",
+    "uploadFile": "Upload file",
+    "uploadNewFile": "Upload a new file",
+    "exampleStreetAddress": "eg. Via del Corso",
+    "exampleBuildingNumber": "eg. 1",
+    "examplePostcode": "eg. 00100",
+    "exampleCity": "eg. Rome",
+    "exampleState": "eg. Lazio",
+    "exampleFirstName": "eg. Mario",
+    "exampleLastName": "eg. Rossi",
+    "examplePhoneNumber": "eg. 1234567890",
+    "exampleEmail": "eg. mario.rossi@gmail.com",
+    "exampleEmailAddress": "mariorossi@example.com",
+    "examplePhoneNumberPlain": "321 454 2328",
+    "exampleRestaurantName": "eg. McDonald's",
+    "enterTitle": "Enter title",
+    "enterSalary": "Enter salary",
+    "saveChanges": "Save changes",
+    "savePreferences": "Save preferences",
+    "notificationPreferences": "Notification preferences",
+    "menu": "Menu",
+    "notifications": "Notifications",
+    "scrollBackToTop": "Scroll back to top",
+    "remove": "Remove",
+    "add": "Add",
+    "expand": "Expand",
+    "info": "Info",
+    "clear": "Clear",
+    "breadcrumb": "Breadcrumb",
+    "loadingTabs": "Loading tabs",
+    "viewProfile": "View profile",
+    "googleIcon": "Google icon",
+    "noResults": "No results",
+    "myAccount": "My Account",
+    "serviceFeeDescription": "The service fee aims to improve our overall offering by increasing the choice of partners and ensuring constant customer support.",
+    "home": "Home",
+    "filters": "Filters",
+    "cart": "Cart",
+    "about": "About",
+    "clearFilters": "Clear all filters",
+    "helpUsFindYou": "Help us find you",
+    "editLocationDescription": "To get more accurate search results and delivery times and costs, add more details to your address: <bold>\"{{address}}\"</bold>.",
+    "returnToList": "Return to list",
+    "closed": "Closed",
+    "somethingWentWrong": "Something went wrong.",
+    "passwordStrength": "Password strength",
+    "tooWeak": "Too weak",
+    "medium": "Medium",
+    "strong": "Strong",
+    "all": "All",
+    "pageNotFound": "Page not found",
+    "address": "Address",
+    "open": "Open",
+    "categories": "Categories",
+    "temporarilyClosed": "Temporarily closed",
+    "fromTime": "From {{time}}",
+    "requestError": "An error occurred while making the request.",
+    "unexpectedError": "An unexpected error occurred.",
+    "edit": "Edit",
+    "dateAt": "{{date}} at {{time}}",
+    "notAvailable": "N/A",
+    "changeLanguage": "Change language",
+    "minutesShort": "min",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items",
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    }
   },
   "auth": {
     "login": "Log in",
@@ -28,7 +137,17 @@
     "password": "Password",
     "name": "First name",
     "lastName": "Last name",
-    "confirmPassword": "Confirm password"
+    "confirmPassword": "Confirm password",
+    "createAccount": "Create account",
+    "creatingAccount": "Creating account...",
+    "loggingIn": "Logging in...",
+    "forgotPasswordQuestion": "Did you forget your password?",
+    "or": "Or",
+    "continueWithGoogle": "Continue with Google",
+    "partnerLogin": "Partner login",
+    "becomeAPartner": "Become a partner",
+    "riderLogin": "Rider login",
+    "becomeARider": "Become a rider"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -37,6 +156,1171 @@
     "offers": "Offers",
     "reviews": "Reviews",
     "notifications": "Notifications",
-    "profile": "Profile"
+    "profile": "Profile",
+    "becomeARider": "Become a rider",
+    "becomeAPartner": "Become a partner",
+    "jobs": "Jobs",
+    "signUpARestaurant": "Sign up a restaurant",
+    "termsOfService": "Terms of Service",
+    "privacyStatement": "Privacy statement",
+    "privacyPolicy": "Privacy Policy",
+    "termsAndConditions": "Terms & Conditions"
+  },
+  "homepage": {
+    "title": "Order food and more",
+    "subtitle": "Restaurants and grocery stores delivering near you",
+    "heroImageAlt": "QuickBite food delivery",
+    "searchPlaceholder": "Looking for places, items or categories?",
+    "howToOrder": "How to order",
+    "howToOrderSubtitle": "It's as easy as this.",
+    "whyChooseUsSubtitle": "Your time.",
+    "appStore": "App Store",
+    "googlePlay": "Google Play",
+    "downloadAppImage": "Download App",
+    "downloadAppTitle": "Download the app",
+    "downloadAppSubtitle": "Click, sit back, and enjoy.",
+    "orderSteps": {
+      "step1": {
+        "title": "Tell us where you are",
+        "subtitle": "We'll show you stores and restaurants nearby you can order from."
+      },
+      "step2": {
+        "title": "Find what you want",
+        "subtitle": "Search for items or dishes, businesses or cuisines."
+      },
+      "step3": {
+        "title": "Order for delivery or collection",
+        "subtitle": "We'll update you on your order's progress."
+      }
+    },
+    "whyChooseUsFeatures": {
+      "loyalty": {
+        "title": "Loyalty programs",
+        "details": {
+          "0": "Receive stamps, promotions, discounts, news, and more via our newsletters and social channels"
+        }
+      },
+      "promise": {
+        "title": "Our promise",
+        "details": {
+          "0": "Excellent service",
+          "1": "Authentic user reviews"
+        }
+      },
+      "benefits": {
+        "title": "Your benefits",
+        "details": {
+          "0": "80,000+ places to choose from",
+          "1": "Pay online or with cash",
+          "2": "Order any time, anywhere, and on any device"
+        }
+      }
+    },
+    "documentTitle": "Order food from your favorite local restaurants | QuickBite",
+    "metaDescription": "QuickBite lets you order food online from your favorite local restaurants with fast delivery and no hassle."
+  },
+  "header": {
+    "logIn": "Log in"
+  },
+  "footer": {
+    "copyright": "© {{year}} QuickBite"
+  },
+  "area": {
+    "searchLocation": "Search location",
+    "noResults": "No results found",
+    "seeAllOptions": "See all options for '{{query}}'",
+    "lookingForPlaces": "Looking for places, items or categories?",
+    "sortBy": "Sort by",
+    "bestMatch": "Best match",
+    "reviewsShort": "Reviews",
+    "distance": "Distance",
+    "minimumOrderAmount": "Minimum order amount",
+    "minimumOrderTooltip": "This is the least amount you need to spend to place an order. Fees are not included.",
+    "showAll": "Show all",
+    "priceOrLess": "{{amount}} or less",
+    "estimatedDeliveryTime": "Estimated delivery time",
+    "deliveryCosts": "Delivery costs",
+    "showMore": "Show more",
+    "allCategories": "All categories",
+    "searchCategory": "Search for a category",
+    "enterLocation": "Enter your location",
+    "offers": "Offers",
+    "filterByOffers": "Filter by Offers to find a delicious deal.",
+    "deals": "Deals",
+    "rating": "Rating",
+    "openNow": "Open Now",
+    "newBadge": "New",
+    "freeDelivery": "Free delivery",
+    "delivery": "Delivery",
+    "minOrder": "Min. {{amount}}",
+    "noMinOrder": "No min. order",
+    "orderFrom_one": "Order from {{count}} restaurant",
+    "orderFrom_other": "Order from {{count}} restaurants",
+    "ourSearchResults": "Our search results",
+    "searchResultsDescription": "Search results are based on a variety of different factors to give you the best experience. Want to know how it works?",
+    "findOutMore": "Find out more",
+    "documentTitle": "Restaurants and takeaways in {{location}}",
+    "yourArea": "your area",
+    "adjustFilters": "Try adjusting your filters or searching a different location.",
+    "noRestaurantsFound": "No restaurants found in this area",
+    "searchType": {
+      "restaurant": "Restaurant",
+      "category": "Category",
+      "item": "Item"
+    },
+    "places_one": "{{count}} place",
+    "places_other": "{{count}} places",
+    "map": {
+      "touch": "Use two fingers to move the map",
+      "scroll": "Use ctrl + scroll to zoom the map",
+      "scrollMac": "Use ⌘ + scroll to zoom the map",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    }
+  },
+  "restaurant": {
+    "delivery": "Delivery",
+    "freeDelivery": "Free delivery",
+    "minOrder": "Min. {{amount}}",
+    "noMinOrder": "No min. order",
+    "new": "New",
+    "about": {
+      "reviews": "Reviews",
+      "info": "Info",
+      "offers": "Offers",
+      "ariaLabel": "Restaurant about tabs"
+    },
+    "menuCategories": "Menu categories",
+    "details": "Restaurant details",
+    "markerTooltip": "Marker on the map: {{name}}.",
+    "closedTemporarily": "{{name}} is temporarily closed",
+    "startsDeliveringAt": "{{name}} starts delivering at {{time}}",
+    "closedForDeliveryTitle": "{{name}} is closed for delivery",
+    "temporarilyUnavailable": "This restaurant is temporarily unavailable",
+    "deliveryFrom": "Delivery from {{time}}",
+    "closedForDelivery": "Closed for delivery",
+    "seeOtherPlaces": "See other places",
+    "itemInfo": "Item Info",
+    "foodAllergyQuestion": "Do you have a food allergy?",
+    "allergyWarning": "If you have a food allergy or intolerance (or someone you're ordering for has), phone the restaurant on <phone>{{phone}}</phone>. Do not order if you cannot get the allergy information you need.",
+    "overallScore": "Overall score",
+    "reviewsDisclaimer": "All reviews come from QuickBite customers who have ordered from {{name}}. <more>Find out more</more>",
+    "aboutUs": "A little bit about us",
+    "documentTitle": "{{name}} restaurant menu in {{city}} - Order from QuickBite",
+    "unavailable": "Unavailable",
+    "outOfReviews_one": "out of {{count}} review",
+    "outOfReviews_other": "out of {{count}} reviews",
+    "offerButton": "{{rate}}% off when you spend {{amount}} or more",
+    "cartWithTotal": "Cart ({{total}})",
+    "searchIn": "Search in {{name}}",
+    "cardOffer": "{{percent}}% off - Minimum order {{amount}}",
+    "itemsCount_one": "{{count}} item",
+    "itemsCount_other": "{{count}} items",
+    "calorieDisclaimer": "Adults need around 2000 kcal (8400 kJ) a day."
+  },
+  "forgotPassword": {
+    "title": "Reset password",
+    "description": "Enter your email address below and we'll send you a link to reset your password.",
+    "emailAddress": "Email address",
+    "sending": "Sending...",
+    "sendEmail": "Send email",
+    "success": "Email sent successfully."
+  },
+  "authDialog": {
+    "logOut": "Log out"
+  },
+  "orderDetails": {
+    "title": "Order details"
+  },
+  "customer": {
+    "header": {
+      "viewProfile": "View profile",
+      "orders": "Orders",
+      "logOut": "Log out"
+    },
+    "orders": {
+      "orders": "Orders",
+      "emptyOrders": "You don't have any orders yet.",
+      "noHistory": "No history available",
+      "viewOrder": "View order",
+      "addReview": "Leave a review",
+      "orderAgain": "Order again",
+      "leaveReview": "Leave your review",
+      "orderHistory": "Order history",
+      "exploreRestaurants": "Explore restaurants"
+    },
+    "reviews": {
+      "addComment": "Add a comment (optional)",
+      "commentPlaceholder": "Your review will be shared with the restaurant and other customers.",
+      "rateExperience": "Rate your experience"
+    },
+    "checkout": {
+      "paymentOptions": "Payment options",
+      "showItems_one": "Show {{count}} item",
+      "showItems_other": "Show {{count}} items",
+      "deliveryTime": "Delivery time",
+      "address": "Address",
+      "personalInfo": "Personal info",
+      "orderSummary": "Order summary",
+      "payment": "Payment",
+      "placeOrder": "Place order",
+      "completeAddressRequired": "Complete address is required",
+      "editAddress": "Edit address",
+      "asap": "As soon as possible",
+      "scheduleLater": "Schedule for later",
+      "selectDeliveryTime": "Select delivery time",
+      "orderNotes": "Order notes",
+      "addNote": "Add a note (optional)",
+      "notePlaceholder": "For example: \"Very spicy, please\" or \"Leave the order on the porch\".",
+      "orderNotesDescription": "Add a note for your order. If any of the order recipients have food allergies, please contact the restaurant directly. Do not include details about allergies or intolerances in this note.",
+      "yourData": "Your data",
+      "todayDelivery": "Today, {{time}}",
+      "percentOff": "{{percent}}% off",
+      "legalNotice": "By clicking on \"{{button}}\" you confirm the content of the cart, the data you have filled in, accepting <privacy>{{privacy}}</privacy> and <terms>{{terms}}</terms>."
+    },
+    "profile": {
+      "personalInfo": "Personal info",
+      "addressInfo": "Address info",
+      "fullName": "Full name",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "editFullName": "Edit full name",
+      "email": "Email",
+      "editEmail": "Edit email",
+      "phoneNumber": "Phone number",
+      "editPhoneNumber": "Edit phone number",
+      "dateOfBirth": "Date of birth",
+      "editDateOfBirth": "Edit date of birth",
+      "password": "Password",
+      "editPassword": "Edit password",
+      "updatePassword": "Update password",
+      "streetAddress": "Street address",
+      "buildingNumber": "Building number",
+      "postcode": "Postcode",
+      "city": "City",
+      "state": "State",
+      "editAddress": "Edit address"
+    },
+    "auth": {
+      "notRegisteredYet": "Not registered yet?",
+      "legal": "By logging in, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Statement</privacy>.",
+      "alreadyHaveAccount": "Already have an account?",
+      "registerLegal": "By creating an account, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Statement</privacy>."
+    }
+  },
+  "checkout": {
+    "deliveryFeeDescription": "This contributes to the costs of delivery to you. It can vary depending on e.g. your distance from the store, selected store, order value and, sometimes, time of day.",
+    "yourItems": "Your items",
+    "enterCardDetails": "Enter your card details. This step charges the amount shown in checkout.",
+    "payNow": "Pay now",
+    "cash": "Cash",
+    "cashDescription": "You will pay the exact amount in cash to the delivery person. If you want to pay with large denomination banknotes, please indicate it clearly in the order notes so that the rider can bring the necessary change.",
+    "payOnline": "Pay online",
+    "payOnlineDescription": "Pay securely with card, PayPal or other methods.",
+    "choosePaymentMethod": "Choose a payment method"
+  },
+  "viewOrder": {
+    "feesAndDiscounts": "Fees and discounts",
+    "orderReceipt": "Order # {{code}} Receipt",
+    "orderInfo": "Order info",
+    "discount": "Discount",
+    "discountPercent": "{{percent}}% off",
+    "viewReceipt": "View receipt",
+    "errorSavingReceipt": "There was an error saving your receipt",
+    "address": "Address",
+    "email": "Email",
+    "customer": "Customer",
+    "notes": "Notes",
+    "orderNumber": "Order # {{code}}"
+  },
+  "partner": {
+    "auth": {
+      "logIn": "Log in",
+      "getStarted": "Get Started",
+      "signUp": "Sign up",
+      "growOrders": "Grow your orders, your customers and your brand",
+      "alreadyHaveAccount": "Already have an account?",
+      "logInLink": "Log in",
+      "createAccount": "Create an account",
+      "dontHaveAccount": "Don't have an account yet?",
+      "loginImage": "Partner login",
+      "heroBackground": "Partner hero background",
+      "heroTitle": "The missing ingredient",
+      "heroTitleBold": "to your success",
+      "businessInfo": "Business info",
+      "ownerInfo": "Owner info",
+      "ownerInfoDescription": "Details of the legal owner of the business",
+      "startApplication": "Start application"
+    },
+    "restaurants": {
+      "restaurants": "Restaurants",
+      "welcome": "Welcome",
+      "welcomeBack": "Welcome back,",
+      "selection": "Restaurant selection",
+      "chooseRestaurant": "Choose your restaurant",
+      "noRestaurants": "You don't have any restaurants yet."
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "settings": "Settings",
+      "menu": "Menu",
+      "orders": "Orders",
+      "offers": "Offers",
+      "reviews": "Reviews",
+      "stats": "Stats",
+      "jobPosts": "Job posts",
+      "staff": "Staff"
+    },
+    "profile": {
+      "generalInformation": "General information",
+      "generalInformationDescription": "Manage your general information of your profile",
+      "profileSettings": "Profile settings",
+      "profileSettingsDescription": "Update your profile information",
+      "notifications": "Notifications",
+      "notificationsDescription": "Manage your notifications preferences",
+      "settings": "Settings",
+      "logout": "Logout",
+      "phoneNumber": "Phone number",
+      "dateOfBirth": "Date of birth",
+      "streetAddress": "Street address",
+      "buildingNumber": "Building number",
+      "postcode": "Postcode",
+      "city": "City",
+      "state": "State",
+      "personalInformation": "Personal information",
+      "personalInformationDescription": "Your profile information and contact details",
+      "address": "Address",
+      "addressDescription": "Your address details"
+    },
+    "stats": {
+      "allTime": "All time",
+      "last7Days": "Last 7 days",
+      "last14Days": "Last 14 days",
+      "last30Days": "Last 30 days",
+      "revenue": "Revenue",
+      "lostRevenue": "Lost revenue",
+      "paymentMethods": {
+        "show": "Show",
+        "all": "All payment methods",
+        "cash": "Cash",
+        "online": "Online"
+      },
+      "displayDataRealtime": "Display data in real time {{range}}",
+      "forAllTime": "for all time",
+      "fromTo": "from {{from}} - {{to}}",
+      "youAreCurrently": "You are currently",
+      "statusForToday": "{{status}} for today",
+      "month": "Month",
+      "dayOfMonth": "Day of the month",
+      "deliveredOrders_one": "{{amount}} ({{count}} delivered order)",
+      "deliveredOrders_other": "{{amount}} ({{count}} delivered orders)",
+      "rejectedOrders_one": "{{amount}} ({{count}} rejected order)",
+      "rejectedOrders_other": "{{amount}} ({{count}} rejected orders)"
+    },
+    "notifications": {
+      "noNotificationsYet": "No notifications yet.",
+      "markAllAsRead": "Mark all as read",
+      "markAllAsReadDialog": "Mark all as read",
+      "areYouSureMarkAllRead": "Are you sure you want to mark all notifications as read?",
+      "marking": "Marking...",
+      "confirm": "Confirm",
+      "pageDescription": "View and manage your notifications",
+      "newOrders": "New orders",
+      "newOrdersDescription": "Receive a notification when new orders are placed",
+      "newReviews": "New reviews",
+      "newReviewsDescription": "Receive a notification when new reviews are placed"
+    },
+    "dashboard": {
+      "today": "Today",
+      "moreStats": "More stats",
+      "todaysEarnings": "Today's earnings",
+      "pendingOrders": "Pending orders",
+      "acceptedOrders": "Accepted orders",
+      "rejectedOrders": "Rejected orders",
+      "welcomeBack": "Welcome back",
+      "open": "Open",
+      "closed": "Closed",
+      "approveRestaurant": "Approve restaurant",
+      "checking": "Checking..."
+    },
+    "settings": {
+      "fees": "Fees",
+      "feesDescription": "Set your delivery, service and minimum order fees",
+      "deliveryTimes": "Delivery times",
+      "deliveryTimesDescription": "Configure your delivery time slots and availability",
+      "restaurantInfo": "Restaurant info",
+      "restaurantInfoDescription": "Update your logo, contact info and details",
+      "mainInfo": "Main info",
+      "addressInfo": "Address info",
+      "businessName": "Business name",
+      "description": "Description",
+      "emailAddress": "Email address",
+      "phoneNumber": "Phone number",
+      "categories": "Categories",
+      "selectCategories": "Select categories",
+      "uploadLogo": "Upload logo",
+      "uploadCover": "Upload cover",
+      "edit": "Edit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delivery": "Delivery",
+      "deliveryFee": "Delivery fee",
+      "minDeliveryTime": "Min delivery time",
+      "maxDeliveryTime": "Max delivery time",
+      "mins": "mins",
+      "otherFees": "Other fees",
+      "serviceFee": "Service fee",
+      "minimumOrderAmount": "Minimum order amount",
+      "openClosed": "Open/Closed",
+      "startTime": "Start time",
+      "endTime": "End time",
+      "day": "Day",
+      "closedLabel": "Closed",
+      "editAddressInfo": "Edit address",
+      "streetAddress": "Street address",
+      "buildingNumber": "Building number",
+      "postcode": "Postcode",
+      "city": "City",
+      "state": "State",
+      "preview": "Preview",
+      "unableToLoadImage": "Unable to load image",
+      "deliveryTimesPageDescription": "These are the delivery times for which you will receive orders",
+      "editDeliveryTimes": "Edit delivery times",
+      "editDeliveryTimesDescription": "Set the delivery times for which you will receive orders"
+    },
+    "orders": {
+      "orders": "Orders",
+      "noOrdersWithStatus": "No orders with the selected status yet.",
+      "all": "All",
+      "viewOrder": "View order",
+      "updateStatus": "Update status",
+      "confirm": "Confirm",
+      "updating": "Updating...",
+      "orderNumber": "Order # {{code}}",
+      "viewDetails": "View details for order {{code}}"
+    },
+    "menu": {
+      "menuCategories": "Menu categories",
+      "menuCategoriesDescription": "View and update your categories",
+      "menuItems": "Menu items",
+      "menuItemsDescription": "View and update your products",
+      "addMenuCategory": "Add menu category",
+      "name": "Name",
+      "enterMenuCategoryName": "Enter menu category name",
+      "enterMenuItemName": "Enter menu item name",
+      "description": "Description",
+      "enterDescription": "Enter description",
+      "price": "Price",
+      "enterPrice": "Enter menu item price",
+      "uploadImage": "Upload image",
+      "addMenuItem": "Add menu item",
+      "editing": "Editing...",
+      "editMenuItem": "Edit menu item",
+      "deleteMenuItem": "Delete menu item",
+      "deleteMenuCategory": "Delete menu category",
+      "areYouSureDeleteMenuItem": "Are you sure you want to delete this menu item?",
+      "areYouSureDeleteMenuCategory": "Are you sure you want to delete this menu category?",
+      "deleting": "Deleting...",
+      "noMenuItemsFound": "No menu items found. A menu category must have at least one menu item.",
+      "selectMenuCategory": "Select a menu category.",
+      "startAddingMenuCategories": "Start adding your menu categories here.",
+      "dragAndDropMenuCategories": "Drag and drop menu categories to change their order. The new order will automatically update in the public restaurant menu",
+      "isAvailable": "Is {{name}} still available?",
+      "yesNo": "Yes/No",
+      "unavailable": "Unavailable",
+      "dragToReorder": "Drag to reorder",
+      "menuItemsPageDescription": "Review each menu category and manage your menu items: add new ones, edit existing items, or delete those you no longer need",
+      "editMenu": "Edit menu",
+      "adding": "Adding..."
+    },
+    "offers": {
+      "addOffer": "Add offer",
+      "discountRate": "Discount rate",
+      "minimumDiscountAmount": "Minimum discount amount",
+      "enterMinimumDiscountAmount": "Enter minimum discount amount",
+      "adding": "Adding...",
+      "editing": "Editing...",
+      "deleteOffer": "Delete offer",
+      "editOffer": "Edit offer",
+      "areYouSureDeleteOffer": "Are you sure you want to delete this offer?",
+      "startAddingOffers": "Start adding your offers here.",
+      "off": "% off when you spend {{amount}} or more",
+      "pageDescription": "Create and manage your offers",
+      "deleting": "Deleting..."
+    },
+    "reviews": {
+      "reviews": "Reviews",
+      "noReviewsYet": "No reviews yet.",
+      "orderNumber": "Order # {{code}}",
+      "ratingsAndReviews": "Ratings and reviews",
+      "basedOnReviews_one": "Based on {{count}} review",
+      "basedOnReviews_other": "Based on {{count}} reviews"
+    },
+    "staff": {
+      "staff": "Staff",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "actions": "Actions",
+      "viewProfile": "View profile",
+      "terminateCollaboration": "Terminate collaboration",
+      "areYouSureTerminate": "Are you sure you want to terminate collaboration with {{name}}?",
+      "deleting": "Deleting...",
+      "email": "Email",
+      "phoneNumber": "Phone number",
+      "address": "Address",
+      "vehicle": "Vehicle",
+      "pageDescription": "Manage your staff",
+      "ariaLabel": "Staff table"
+    },
+    "jobApplications": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "phoneNumber": "Phone number",
+      "resume": "Resume",
+      "status": "Status",
+      "actions": "Actions",
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "downloadResume": "Download resume",
+      "confirmApplication": "Confirm application",
+      "failedToDownloadResume": "Failed to download resume.",
+      "viewApplications": "View applications",
+      "statusPending": "Pending",
+      "statusAccepted": "Accepted",
+      "statusRejected": "Rejected",
+      "ariaLabel": "Job applications table",
+      "confirmJobApplication": "Confirm job application",
+      "confirmJobApplicationDescription": "Are you sure you want to confirm this job application?",
+      "pageTitle": "Job applications",
+      "pageDescription": "Manage job applications"
+    },
+    "jobPosts": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteJobPost": "Delete job post",
+      "deleteJobPostDescription": "Are you sure you want to delete this job post?",
+      "deleteJobPosts": "Delete job posts",
+      "deleteJobPostsDescription": "Are you sure you want to delete the selected job posts?",
+      "pageDescription": "Create and manage your job posts",
+      "ariaLabel": "Job posts table",
+      "addJobPost": "Add job post",
+      "status": "Status",
+      "salary": "Salary",
+      "title": "Title",
+      "open": "Open",
+      "closed": "Closed",
+      "applicationsCount": "Applications count",
+      "actions": "Actions",
+      "editJobPost": "Edit job post",
+      "employmentType": "Employment type",
+      "vehicleType": "Vehicle type",
+      "editor": {
+        "bold": "Bold",
+        "italic": "Italic",
+        "link": "Link",
+        "undo": "Undo",
+        "redo": "Redo",
+        "bulletedList": "Bulleted list",
+        "orderedList": "Ordered list",
+        "paragraph": "Paragraph",
+        "heading1": "Heading 1",
+        "heading2": "Heading 2",
+        "heading3": "Heading 3",
+        "heading4": "Heading 4",
+        "heading5": "Heading 5",
+        "heading6": "Heading 6",
+        "changeTo": "Change to…",
+        "alignLeft": "Left",
+        "alignCenter": "Center",
+        "alignRight": "Right",
+        "alignJustify": "Justify"
+      }
+    }
+  },
+  "rider": {
+    "nav": {
+      "jobPosts": "Job posts",
+      "myRestaurant": "My restaurant"
+    },
+    "profile": {
+      "generalInformation": "General information",
+      "generalInformationDescription": "Manage your general information of your profile",
+      "profileSettings": "Profile settings",
+      "profileSettingsDescription": "Update your profile information",
+      "notifications": "Notifications",
+      "notificationsDescription": "Manage your notifications preferences",
+      "personalInformation": "Personal information",
+      "personalInformationDescription": "Your profile information and contact details",
+      "address": "Address",
+      "addressDescription": "Your address details",
+      "vehicleType": "Vehicle type",
+      "settings": "Settings",
+      "logout": "Logout",
+      "phoneNumber": "Phone number",
+      "dateOfBirth": "Date of birth",
+      "streetAddress": "Street address",
+      "buildingNumber": "Building number",
+      "postcode": "Postcode",
+      "city": "City",
+      "state": "State"
+    },
+    "register": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3",
+      "step4": "Step 4",
+      "step5": "Step 5",
+      "step6": "Step 6",
+      "requirements": "Requirements",
+      "personalInfo": "Personal info",
+      "location": "Location",
+      "vehicle": "Vehicle",
+      "accountSecurity": "Account security",
+      "finishYourRegistration": "Finish your registration",
+      "whatsYourName": "What's your name?",
+      "whatsYourContact": "What's your contact information?",
+      "whatsYourLocation": "What's your location?",
+      "chooseVehicle": "Choose the vehicle you would like to use",
+      "choosePassword": "Choose a password to secure your account",
+      "almostDone": "You're almost done!",
+      "reviewInfo": "Please review the information you provided. When you're ready, submit your registration.",
+      "previous": "Previous",
+      "next": "Next",
+      "submit": "Submit",
+      "submitting": "Submitting...",
+      "back": "Back"
+    },
+    "requirements": {
+      "title": "Requirements",
+      "description": "To apply, you must meet the following requirements:",
+      "age18": "You must be at least 18 years old",
+      "age18Description": "If you're younger, you can still submit your application and we'll contact you once you turn 18.",
+      "idDocument": "You must have a valid identity document",
+      "idDocumentDescription": "For example, a national ID card or passport.",
+      "residencePermit": "If you are not an Italian citizen",
+      "residencePermitDescription": "You must have a valid residence permit that allows you to work in Italy.",
+      "licenseVehicle": "You must have a valid driver's license and a vehicle",
+      "licenseVehicleDescription": "If you plan to use a scooter, motorcycle, or car, you must have a valid driver's license and active insurance. For bicycles, no license is required."
+    },
+    "vehicles": {
+      "scooter": "Scooter",
+      "car": "Car",
+      "ownVehicle": "Own {{vehicle}}",
+      "vehicleInfoTitle": "Vehicles",
+      "vehicleInfo": "If your vehicle does not appear as an option, it means we are currently not recruiting riders for that type of vehicle in your area.",
+      "myVehicleInfo": "If the option \"My vehicle\" is available for this city and you have the intention of selecting it, ensure that your vehicle is robust and can withstand multiple trips and deliveries. Your safety is the top priority: your vehicle must be able to sustain the weight and force necessary to transport orders and provide the necessary power to overcome obstacles."
+    },
+    "notifications": {
+      "newDeliveries": "New deliveries",
+      "newDeliveriesDescription": "Receive a notification when new deliveries are placed",
+      "noNotificationsYet": "No notifications yet.",
+      "markAllAsRead": "Mark all as read",
+      "markAllAsReadDialog": "Mark all as read",
+      "areYouSureMarkAllRead": "Are you sure you want to mark all notifications as read?",
+      "marking": "Marking...",
+      "confirm": "Confirm",
+      "pageDescription": "View and manage your notifications"
+    },
+    "myRestaurant": {
+      "leaveRestaurant": "Leave restaurant",
+      "confirmLeave": "Confirm",
+      "leaveDescription": "In order to leave the restaurant, you must not have an active delivery.",
+      "confirmSure": "If you are sure, click Confirm.",
+      "leaving": "Leaving...",
+      "cancel": "Cancel",
+      "noDeliveriesFound": "No deliveries found yet.",
+      "noActiveDelivery": "No active delivery yet.",
+      "order": "Order",
+      "customer": "Customer",
+      "items": "Items",
+      "orderNumber": "Order # {{code}}",
+      "appliesNow": "Apply now",
+      "newJobPost": "New job post",
+      "myRestaurantTitle": "My restaurant",
+      "deliveriesHistory": "Delivery history",
+      "deliveriesHistoryDescription": "View your delivery history",
+      "activeDeliveryDescription": "View your active delivery",
+      "history": "History"
+    },
+    "jobPosts": {
+      "searchResults": "Search results",
+      "sortBy": "Sort by:",
+      "latest": "Latest",
+      "oldest": "Oldest",
+      "jobPost_one": "{{count}} job post",
+      "jobPost_other": "{{count}} job posts",
+      "applyNow": "Apply now",
+      "newJobPost": "New job post",
+      "salaryYear": "{{amount}} / year",
+      "employmentType": "Employment type",
+      "vehicleType": "Vehicle type",
+      "completeDescription": "Complete description of the position",
+      "jobPostDetails": "Job post details",
+      "filterBySalary": "Filter by salary",
+      "reset": "Reset",
+      "apply": "Apply",
+      "title": "Title",
+      "noJobPostsFound": "No job posts found.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "salary": "Salary",
+      "filterButtons": "Job post filter buttons",
+      "fetchingMore": "Fetching more job posts"
+    },
+    "jobApplication": {
+      "contactInformation": "Contact information",
+      "reviewYourApplication": "Review your application",
+      "cantEditAfterSubmit": "You can't edit your application once you submit.",
+      "resume": "Resume",
+      "download": "Download",
+      "edit": "Edit",
+      "fullName": "Full name",
+      "addYourResume": "Add your resume for the employer to review",
+      "uploadFile": "Upload file",
+      "uploadNewFile": "Upload a new file",
+      "loadingResume": "Loading resume...",
+      "unableToPreviewPDF": "Unable to preview PDF.",
+      "noResumeUploaded": "No resume uploaded.",
+      "submitYourApplication": "Submit your application",
+      "submitting": "Submitting...",
+      "declaration": "I declare that the information I have provided is accurate and complete.",
+      "alreadyApplied": "You have already applied for this job.",
+      "uploadResume": "Upload resume",
+      "restaurantInfoLoading": "Restaurant info loading",
+      "justUploaded": "Just uploaded",
+      "pageTitle": "Job application"
+    },
+    "auth": {
+      "heroBackground": "Rider hero background",
+      "dontHaveAccountYet": "Don't have an account yet?"
+    },
+    "orderStatus": {
+      "startDelivery": "Start delivery",
+      "flagAsDelivered": "Flag as delivered",
+      "completed": "Delivery has been completed",
+      "cancelled": "Delivery has been cancelled"
+    }
+  },
+  "shared": {
+    "profile": {
+      "generalInformation": "General information",
+      "notifications": "Notifications",
+      "address": "Address",
+      "vehicles": "Vehicles"
+    }
+  },
+  "verifyEmail": {
+    "title": "Verify your email",
+    "sentTo": "A verification email has been sent to <bold>{{email}}</bold>. Please check your inbox and click the link to activate your account.",
+    "didntReceive": "Didn't receive the email? Make sure to check your Junk/Spam folder.",
+    "canResend": "You can also resend the verification email if needed.",
+    "resend": "Resend"
+  },
+  "privacyPolicy": {
+    "effectiveDate": "Effective date: July 2025",
+    "sections": [
+      {
+        "title": "Introduction",
+        "content": [
+          "This Privacy Policy explains how we collect, use, and protect your personal data when you use our platform, including the mobile app and related services. We are committed to safeguarding your privacy and complying with applicable data protection laws."
+        ]
+      },
+      {
+        "title": "Who is responsible",
+        "content": [
+          "The data controller of your personal data is the entity operating the food delivery platform in your country. If you have any questions about this policy or wish to exercise your rights, please contact us using the details provided below."
+        ]
+      },
+      {
+        "title": "What data we collect",
+        "content": [
+          "We may collect the following types of personal data:",
+          [
+            "Account Information: name, email, phone number, address",
+            "Order Information: order details, payment information, delivery address",
+            "Device and Usage Data: IP address, browser, app usage, location (if enabled)",
+            "Communication Data: messages sent to restaurants/riders, customer support"
+          ]
+        ]
+      },
+      {
+        "title": "Why we collect your data",
+        "content": [
+          "We process your data to:",
+          [
+            "Provide and deliver our services",
+            "Communicate with you (e.g. order confirmations, support)",
+            "Improve our platform and services",
+            "Comply with legal obligations",
+            "Prevent fraud and misuse"
+          ]
+        ]
+      },
+      {
+        "title": "Legal basis for processing",
+        "content": [
+          "We process your personal data based on:",
+          [
+            "The performance of a contract (e.g. processing your order)",
+            "Your consent (e.g. marketing)",
+            "Compliance with legal obligations",
+            "Our legitimate interests (e.g. service improvement)"
+          ]
+        ]
+      },
+      {
+        "title": "Sharing your data",
+        "content": [
+          "We may share your personal data with:",
+          [
+            "Restaurants and riders to fulfill your orders",
+            "Payment service providers",
+            "Customer support partners",
+            "IT and hosting providers",
+            "Authorities when legally required",
+            "We never sell your personal data."
+          ]
+        ]
+      },
+      {
+        "title": "Your privacy rights",
+        "content": [
+          "You have the right to:",
+          [
+            "Access your personal data",
+            "Correct or update your data",
+            "Request deletion of your data",
+            "Object to or restrict processing",
+            "Withdraw consent at any time",
+            "Receive a copy of your data (data portability)",
+            "Lodge a complaint with a data protection authority"
+          ],
+          "To exercise your rights, please contact us using the form or contact details below. We may verify your identity before fulfilling your request."
+        ]
+      },
+      {
+        "title": "Security",
+        "content": [
+          "We implement appropriate technical and organizational measures to protect your data from unauthorized access, misuse, or loss. Only authorized personnel have access to your personal data."
+        ]
+      },
+      {
+        "title": "Contact us",
+        "content": [
+          "If you have questions or concerns about this Privacy Policy or our data practices, contact us at:",
+          [
+            "Email: privacy@quickbite.com",
+            "Address: QuickBite S.r.l.",
+            "Via Dante Alighieri, 23",
+            "50100 Florence",
+            "Italy"
+          ]
+        ]
+      },
+      {
+        "title": "Changes to this Policy",
+        "content": [
+          "We may update this Privacy Policy from time to time.",
+          "The latest version will always be available on our website and app."
+        ]
+      }
+    ]
+  },
+  "menu": {
+    "noResultsTitle": "That's not on the menu",
+    "noResultsSubtitle": "Try something else?",
+    "backToMenu": "Back to menu"
+  },
+  "cart": {
+    "fillYourCart": "Fill your cart",
+    "emptyCartMessage": "Your cart is empty",
+    "addToOrderToRequestDelivery": "Add <bold>{{amount}}</bold> to your order to request delivery",
+    "percentOff": "{{percent}}% off",
+    "checkoutWithTotal": "Checkout ({{total}})"
+  },
+  "termsAndConditions": {
+    "title": "QuickBite website terms and conditions",
+    "importantLegalNotice": "Important legal notice",
+    "welcome": "Welcome to QuickBite (\"we\", \"our\" or \"us\"). These Terms of Service (\"Terms\") govern your access to and use of our website, mobile application, and related services (collectively, the \"Platform\"). By using the Platform, you agree to these Terms.",
+    "sections": [
+      {
+        "title": "Eligibility",
+        "content": [
+          "To use the Platform, you must be at least 18 years old or the age of majority in your jurisdiction. By using the Platform, you represent and warrant that you meet these requirements."
+        ]
+      },
+      {
+        "title": "User Accounts",
+        "content": [
+          "You must create an account to place orders, become a restaurant partner, or register as a rider.",
+          "You agree to provide accurate and complete information and to keep your account credentials secure.",
+          "You are responsible for all activities that occur under your account."
+        ]
+      },
+      {
+        "title": "Orders and Payments",
+        "content": [
+          "Orders placed through the Platform are binding.",
+          "You agree to pay all charges associated with your order, including delivery fees and taxes.",
+          "Payments are processed securely through third-party providers.",
+          "Once an order is confirmed, cancellations or refunds may not be guaranteed."
+        ]
+      },
+      {
+        "title": "Restaurant and Menu Information",
+        "content": [
+          "Restaurants are responsible for the accuracy of their menus, prices, and availability.",
+          "We do not guarantee the quality, safety, or legality of the food or beverages offered by restaurants."
+        ]
+      },
+      {
+        "title": "Deliveries",
+        "content": [
+          "Delivery times are estimates and may vary due to external conditions (e.g., weather, traffic).",
+          "It is your responsibility to ensure someone is available to receive the delivery.",
+          "In case of failed delivery attempts due to your unavailability, you may still be charged."
+        ]
+      },
+      {
+        "title": "Use of the Platform",
+        "content": [
+          "Use the Platform only for lawful purposes.",
+          "Do not misuse or interfere with the Platform's functionality or security.",
+          "Do not submit false information or impersonate others."
+        ]
+      },
+      {
+        "title": "Termination",
+        "content": [
+          "We reserve the right to suspend or terminate your access to the Platform at our sole discretion, with or without notice, for behavior that violates these Terms or is harmful to other users or the Platform."
+        ]
+      },
+      {
+        "title": "Intellectual Property",
+        "content": [
+          "All content, trademarks, and technology used in the Platform are owned by us or our partners.",
+          "You may not reproduce, distribute, or exploit any part of the Platform without our prior written consent."
+        ]
+      },
+      {
+        "title": "Limitation of Liability",
+        "content": [
+          "We are not liable for any indirect, incidental, or consequential damages.",
+          "We are not responsible for delays, failed deliveries, or errors caused by third parties (restaurants, riders, payment providers).",
+          "We are not liable for losses resulting from unauthorized account access."
+        ]
+      },
+      {
+        "title": "Privacy",
+        "content": [
+          "Your personal information is handled in accordance with our Privacy Policy.",
+          "By using the Platform, you consent to such handling."
+        ]
+      },
+      {
+        "title": "Changes to Terms",
+        "content": [
+          "We may update these Terms from time to time.",
+          "Continued use of the Platform constitutes your acceptance of the revised Terms."
+        ]
+      },
+      {
+        "title": "Contact",
+        "content": [
+          "For questions or concerns, contact us at: support@quickbite.com."
+        ]
+      }
+    ]
+  },
+  "howWeRank": {
+    "title": "How does QuickBite rank restaurants?",
+    "sections": [
+      {
+        "title": "Default Restaurant Listing",
+        "description": "Restaurants on our platform are currently displayed without a specific ranking algorithm. This means that all visible restaurants are shown in a neutral order by default. We do not prioritize restaurants based on popularity, distance, or performance. The initial list simply includes all available restaurants that can deliver to the selected location.",
+        "points": [
+          "No bias towards new or popular restaurants",
+          "All listed restaurants are treated equally",
+          "Results are only updated when filters are applied"
+        ]
+      },
+      {
+        "title": "Dynamic Filtering Experience",
+        "description": "Although we don't apply a fixed sorting algorithm, users can customize their browsing experience through interactive filters. When users select filters, the restaurant list dynamically updates to show only the restaurants that match the selected criteria.",
+        "points": [
+          "Cuisine type (e.g., Pizza, Sushi, Indian, etc.)",
+          "Delivery time and availability",
+          "Opening hours and active restaurants",
+          "Delivery fees (if implemented)"
+        ]
+      },
+      {
+        "title": "No Sponsored or Paid Listings",
+        "description": "At the moment, we do not support promoted or sponsored restaurants. All businesses have equal visibility on the platform and cannot pay to improve their position in the listings. This ensures a transparent and fair experience for all businesses and users.",
+        "points": [
+          "No advertising-based ranking influence",
+          "Equal exposure for all approved restaurants",
+          "Future sponsorship opportunities may be evaluated based on fairness and transparency"
+        ]
+      },
+      {
+        "title": "Upcoming Enhancements",
+        "description": "We are working on improving how restaurants are displayed and discovered. Our goal is to introduce features that enhance user experience while remaining fair to all partners. Planned improvements include smart sorting algorithms and indicators for new or top-rated restaurants.",
+        "points": [
+          "Smart sorting based on distance, ratings, or delivery performance",
+          "Highlighting newly added restaurants to the platform",
+          "Personalized suggestions based on user preferences and past orders"
+        ]
+      }
+    ]
+  },
+  "howDoILeaveAReview": {
+    "title": "How do I leave a review?",
+    "sections": [
+      {
+        "title": "",
+        "content": [
+          "To leave a review, simply log in to your QuickBite account and go to your order history. From there, select the relevant order, rate your experience out of five stars, and tell us all about it by writing a review.",
+          "Leaving a review helps other people find great places to order from. It also allows you to tell the business you ordered from what they did well and how they can improve."
+        ]
+      },
+      {
+        "title": "Can I change my review after I've left it?",
+        "content": [
+          "Once it's submitted, you won't be able to amend your review, so please always make sure you double-check everything and base any comments on your genuine experience."
+        ]
+      },
+      {
+        "title": "Can I delete my review after I've left it?",
+        "content": [
+          "You won't be able to delete your review once it's been published, so it's always a good idea to check it over before pressing the submit button."
+        ]
+      }
+    ]
+  },
+  "checkoutSuccess": {
+    "title": "Checkout success",
+    "orderPlaced": "Your order <strong># {{code}}</strong> has been placed successfully!",
+    "backToHome": "Back to home page"
+  },
+  "validation": {
+    "fillFirstName": "Please fill out your first name.",
+    "firstNameTooLong": "First name is too long.",
+    "fillLastName": "Please fill out your last name.",
+    "lastNameTooLong": "Last name is too long.",
+    "invalidEmail": "Please enter a valid email address.",
+    "fillPassword": "Please fill out your password.",
+    "passwordRequirements": "Your password should be at least 8 characters long, contain both lower and upper-case letters, and include either a number or a symbol.",
+    "passwordTooLong": "Password is too long.",
+    "passwordUppercase": "Password must contain at least one uppercase letter.",
+    "passwordLowercase": "Password must contain at least one lowercase letter.",
+    "passwordNumber": "Password must contain at least one number.",
+    "passwordSpecial": "Password must contain at least one special character.",
+    "passwordsDoNotMatch": "Passwords do not match.",
+    "fillPhoneNumber": "Please fill out your phone number.",
+    "invalidPhoneNumber": "Please enter a valid phone number.",
+    "fillDateOfBirth": "Please fill out your date of birth.",
+    "mustBeAdult": "You must be at least 18 years old.",
+    "fillStreetAddress": "Please fill out your street address.",
+    "streetAddressTooLong": "Street address is too long.",
+    "fillBuildingNumber": "Please fill out your building number.",
+    "buildingNumberTooLong": "Building number is too long.",
+    "fillPostcode": "Please fill out your postcode.",
+    "postcodeTooLong": "Postcode is too long.",
+    "fillCity": "Please fill out your city.",
+    "cityTooLong": "City is too long.",
+    "fillState": "Please fill out your state.",
+    "stateTooLong": "State is too long.",
+    "fillBusinessName": "Please fill out your business name.",
+    "businessNameTooLong": "Business name is too long.",
+    "commentTooLong": "Comment is too long.",
+    "ratingRequired": "Rating is required.",
+    "ratingRange": "Rating must be between 1 and 5.",
+    "fillJobPostTitle": "Please fill out your job post title.",
+    "jobPostTitleTooLong": "Job post title is too long.",
+    "fillJobPostDescription": "Please fill out your job post description.",
+    "descriptionTooLong": "Description is too long.",
+    "selectEmploymentType": "Please select an employment type.",
+    "selectVehicleType": "Please select a vehicle type.",
+    "selectValidVehicleType": "Please select a valid vehicle type.",
+    "invalidOption": "The option you selected is not valid.",
+    "salaryValidNumber": "Salary must be a valid number.",
+    "salaryRange": "Salary must be between €10,000 and €100,000 per year.",
+    "fillMenuCategoryName": "Please fill out your menu category name.",
+    "menuCategoryNameTooLong": "Menu category name is too long.",
+    "fillMenuItemName": "Please fill out your menu item name.",
+    "menuItemNameTooLong": "Menu item name is too long.",
+    "fillName": "Please fill out your name.",
+    "nameTooLong": "Name is too long.",
+    "priceRequired": "Price is required.",
+    "priceNumber": "Price must be a number.",
+    "priceMin": "Price must be at least €1,00.",
+    "priceMax": "Price must be less than €100,00.",
+    "selectAtLeastOneCategory": "Please select at least one category.",
+    "maxThreeCategories": "You can select up to 3 categories.",
+    "deliveryFeeRequired": "Delivery fee is required.",
+    "deliveryFeeNumber": "Delivery fee must be a number.",
+    "minDeliveryTimeRequired": "Minimum delivery time is required.",
+    "minDeliveryTimeNumber": "Minimum delivery time must be a number.",
+    "minDeliveryTimePositive": "Minimum delivery time must be a positive number.",
+    "maxDeliveryTimeRequired": "Maximum delivery time is required.",
+    "maxDeliveryTimeNumber": "Maximum delivery time must be a number.",
+    "maxDeliveryTimePositive": "Maximum delivery time must be a positive number.",
+    "minDeliveryTimeLessOrEqualMax": "Minimum delivery time must be less or equal than maximum delivery time.",
+    "serviceFeeRequired": "Service fee is required.",
+    "serviceFeeNumber": "Service fee must be a number.",
+    "minOrderAmountRequired": "Minimum order amount is required.",
+    "minOrderAmountNumber": "Minimum order amount must be a number.",
+    "startEndRequiredWhenEnabled": "Start time and end time must be provided if delivery is enabled.",
+    "startBeforeEnd": "Start time must be before end time.",
+    "minDiscountRequired": "Minimum discount amount is required.",
+    "minDiscountNumber": "Minimum discount amount must be a number.",
+    "minDiscountPositive": "Minimum discount amount must be a positive number.",
+    "discountRateRequired": "Discount rate is required.",
+    "minDiscountGreaterOrEqualMinOrder": "Minimum discount amount must be greater or equal than the minimum order amount.",
+    "newOrderNotificationsRequired": "New order notifications is required.",
+    "newReviewNotificationsRequired": "New review notifications is required.",
+    "newDeliveryNotificationsRequired": "New delivery notifications is required.",
+    "uploadResume": "Please upload your resume.",
+    "onlyPdfAllowed": "Only PDF files are allowed.",
+    "declarationRequired": "Declaration is required.",
+    "houseNumberNumber": "House number must be a number.",
+    "houseNumberInteger": "House number must be an integer.",
+    "houseNumberPositive": "House number must be a positive number.",
+    "orderNotesTooLong": "Order notes is too long.",
+    "selectDeliveryTime": "Please select a delivery time.",
+    "selectPaymentMethod": "Please select a payment method."
+  },
+  "orderStatus": {
+    "pending": "Pending",
+    "accepted": "Accepted",
+    "rejected": "Rejected",
+    "preparing": "Preparing",
+    "delivering": "Delivering",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled"
+  },
+  "employmentType": {
+    "fullTime": "Full-time",
+    "partTime": "Part-time",
+    "contract": "Contract"
+  },
+  "jobPostStatus": {
+    "open": "Open",
+    "closed": "Closed"
+  },
+  "errorPage": {
+    "cantFindPage": "We can't find that page.",
+    "moreToSee": "But there's loads more to see!",
+    "explore": "Explore"
+  },
+  "resetPassword": {
+    "success": "Password reset successfully."
+  },
+  "stripe": {
+    "paymentCouldNotBeCompleted": "Payment could not be completed.",
+    "somethingWentWrong": "Something went wrong. Please try again."
   }
 }

@@ -18,11 +18,13 @@ import {
 } from "@mui/material";
 import ForgotPasswordDialog from "@public/auth/components/ForgotPasswordDialog";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import { useMultiCart } from "@/contexts/MultiCartProvider";
 
 export default function LoginForm() {
+  const { t } = useTranslation();
   const { getCarts } = useMultiCart();
 
   const { mutateAsync: loginCustomer, isPending: isLoggingIn } = useLogin();
@@ -75,7 +77,7 @@ export default function LoginForm() {
               type="email"
               autoComplete="off"
               required
-              label="Email address"
+              label={t("auth.email")}
               error={!!errors.email}
               helperText={
                 errors.email?.message && (
@@ -96,7 +98,7 @@ export default function LoginForm() {
               {...field}
               type={showPassword ? "text" : "password"}
               required
-              label="Password"
+              label={t("auth.password")}
               error={!!errors.password}
               helperText={
                 errors.password?.message && (
@@ -134,10 +136,10 @@ export default function LoginForm() {
           <Button
             type="submit"
             loading={isSubmitting || isLoggingIn || isCreating}
-            loadingIndicator="Logging in..."
+            loadingIndicator={t("auth.loggingIn")}
             variant="contained"
           >
-            Log in
+            {t("auth.login")}
           </Button>
 
           <Button
@@ -145,7 +147,7 @@ export default function LoginForm() {
             sx={{ alignSelf: "flex-end", textTransform: "none" }}
             onClick={() => setOpenForgotPasswordDialog(true)}
           >
-            Did you forget your password?
+            {t("auth.forgotPasswordQuestion")}
           </Button>
         </Stack>
       </Stack>

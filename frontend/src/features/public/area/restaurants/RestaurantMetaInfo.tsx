@@ -2,8 +2,10 @@ import StarIcon from "@mui/icons-material/Star";
 import { Stack, Typography } from "@mui/material";
 import { blueGrey } from "@mui/material/colors";
 import { differenceInDays } from "date-fns";
+import { useTranslation } from "react-i18next";
 
 import { RestaurantResource } from "@/api/backend/models";
+import { formatNumber } from "@/lib/utils/formatting.utils";
 
 type RestaurantMetaInfoProps = {
   restaurant: RestaurantResource;
@@ -12,6 +14,8 @@ type RestaurantMetaInfoProps = {
 export default function RestaurantMetaInfo({
   restaurant,
 }: RestaurantMetaInfoProps) {
+  const { t } = useTranslation();
+
   const categories = restaurant.categories?.map((c) => c.name).join(", ");
   const isNew = restaurant.created_at
     ? differenceInDays(new Date(), restaurant.created_at) <= 30
@@ -28,7 +32,7 @@ export default function RestaurantMetaInfo({
               sx={{ bgcolor: blueGrey[50], p: 0.5, borderRadius: 1 }}
               color="textPrimary"
             >
-              New
+              {t("restaurant.new")}
             </Typography>
 
             <Typography variant="body2" component="span" color="textSecondary">
@@ -47,7 +51,7 @@ export default function RestaurantMetaInfo({
               sx={{ fontWeight: 700 }}
               color="textPrimary"
             >
-              {restaurant.reviews_avg_rating.toLocaleString("it-IT", {
+              {formatNumber(restaurant.reviews_avg_rating, {
                 maximumFractionDigits: 1,
               })}
             </Typography>

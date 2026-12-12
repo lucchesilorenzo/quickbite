@@ -6,6 +6,7 @@ import {
   ListItemText,
 } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 
 import { riderRoutes } from "../../lib/data/navigation.data";
@@ -23,6 +24,7 @@ export default function NavigationItemMobile({
   route,
   setOpenDrawer,
 }: NavigationItemMobileProps) {
+  const { t } = useTranslation();
   const { pathname } = useLocation();
 
   return (
@@ -41,7 +43,7 @@ export default function NavigationItemMobile({
           <route.icon />
         </ListItemIcon>
 
-        <ListItemText primary={route.label} />
+        <ListItemText primary={t(route.label)} />
       </ListItemButton>
     </ListItem>
   );

@@ -6,11 +6,13 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Stack, TextField } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import { useAuth } from "@/contexts/AuthProvider";
 
 export default function EditAddressInfoForm() {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   const { mutate: updateAddressInfo, isPending: isUpdating } =
@@ -51,7 +53,7 @@ export default function EditAddressInfoForm() {
             {...field}
             autoComplete="off"
             required
-            label="Street address"
+            label={t("customer.profile.streetAddress")}
             error={!!errors.street_address}
             helperText={
               errors.street_address?.message && (
@@ -72,7 +74,7 @@ export default function EditAddressInfoForm() {
             {...field}
             autoComplete="off"
             required
-            label="Building number"
+            label={t("customer.profile.buildingNumber")}
             error={!!errors.building_number}
             helperText={
               errors.building_number?.message && (
@@ -93,7 +95,7 @@ export default function EditAddressInfoForm() {
             {...field}
             autoComplete="off"
             required
-            label="Postcode"
+            label={t("customer.profile.postcode")}
             error={!!errors.postcode}
             helperText={
               errors.postcode?.message && (
@@ -114,7 +116,7 @@ export default function EditAddressInfoForm() {
             {...field}
             autoComplete="off"
             required
-            label="City"
+            label={t("customer.profile.city")}
             error={!!errors.city}
             helperText={
               errors.city?.message && (
@@ -135,7 +137,7 @@ export default function EditAddressInfoForm() {
             {...field}
             autoComplete="off"
             required
-            label="State"
+            label={t("customer.profile.state")}
             error={!!errors.state}
             helperText={
               errors.state?.message && (
@@ -151,10 +153,10 @@ export default function EditAddressInfoForm() {
       <Button
         type="submit"
         loading={isSubmitting || isUpdating}
-        loadingIndicator="Editing..."
+        loadingIndicator={t("common.editing")}
         variant="contained"
       >
-        Edit address
+        {t("customer.profile.editAddress")}
       </Button>
     </Stack>
   );

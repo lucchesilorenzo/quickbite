@@ -3,11 +3,11 @@ import { Fragment } from "react";
 import EditIcon from "@mui/icons-material/Edit";
 import { Button, Grid, Typography } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
-import { capitalize } from "@/lib/utils/formatting.utils";
-
 export default function DeliveryTimesTab() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   return (
@@ -19,7 +19,7 @@ export default function DeliveryTimesTab() {
         startIcon={<EditIcon />}
         sx={{ alignSelf: "flex-start", mb: 4 }}
       >
-        Edit
+        {t("common.edit")}
       </Button>
 
       <Grid container spacing={2}>
@@ -39,7 +39,7 @@ export default function DeliveryTimesTab() {
                   component="div"
                   sx={{ fontWeight: 500 }}
                 >
-                  {capitalize(d.day)}
+                  {t(`common.days.${d.day}`)}
                 </Typography>
               </Grid>
 
@@ -52,7 +52,7 @@ export default function DeliveryTimesTab() {
                 >
                   {formattedStart && formattedEnd
                     ? `${formattedStart} - ${formattedEnd}`
-                    : "Closed"}
+                    : t("partner.settings.closedLabel")}
                 </Typography>
               </Grid>
             </Fragment>

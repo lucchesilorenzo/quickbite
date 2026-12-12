@@ -1,5 +1,6 @@
 import { BarChart } from "@mui/x-charts/BarChart";
 import { useStats } from "@partner/contexts/StatsProvider";
+import { useTranslation } from "react-i18next";
 
 import BarLabel from "./BarLabel";
 
@@ -18,9 +19,11 @@ export default function StatsDetailsBarChart({
   barId,
   barLabel,
 }: StatsDetailsBarChartProps) {
+  const { t } = useTranslation();
   const { statsData, range, isLoadingStats, statsError } = useStats();
 
-  const label = range === "all" ? "Month" : "Day of the month";
+  const label =
+    range === "all" ? t("partner.stats.month") : t("partner.stats.dayOfMonth");
 
   if (statsError) {
     return <FullPageErrorMessage message={statsError.message} />;
@@ -59,7 +62,7 @@ export default function StatsDetailsBarChart({
         {
           type: "bar",
           id: "total",
-          label: "Total",
+          label: t("common.total"),
           data: statsData?.stats.map((d) => d.total) ?? [],
           stack: "total",
         },

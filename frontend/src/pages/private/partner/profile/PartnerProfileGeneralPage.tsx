@@ -10,14 +10,17 @@ import {
   profileGeneralFormSchema,
 } from "@partner/schemas/profile-general.schema";
 import { FormProvider, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import HeadingBlock from "@/components/common/HeadingBlock";
 import { useAuth } from "@/contexts/AuthProvider";
 
 export default function PartnerProfileGeneralPage() {
+  const { t, i18n } = useTranslation();
+
   useEffect(() => {
-    document.title = "General information | QuickBite";
-  }, []);
+    document.title = `${t("partner.profile.generalInformation")} | QuickBite`;
+  }, [t, i18n.resolvedLanguage]);
 
   const { user } = useAuth();
   const { mutate: updateProfileGeneralInformation, isPending: isUpdating } =
@@ -50,8 +53,8 @@ export default function PartnerProfileGeneralPage() {
   return (
     <FormProvider {...methods}>
       <HeadingBlock
-        title="General information"
-        description="Manage your general information of your profile"
+        title={t("partner.profile.generalInformation")}
+        description={t("partner.profile.generalInformationDescription")}
       />
 
       <Stack
@@ -68,7 +71,7 @@ export default function PartnerProfileGeneralPage() {
           <Button
             type="submit"
             loading={isSubmitting || isUpdating}
-            loadingIndicator="Saving..."
+            loadingIndicator={t("common.saving")}
             variant="contained"
             sx={{
               bgcolor: "#212121",
@@ -76,7 +79,7 @@ export default function PartnerProfileGeneralPage() {
               "&:hover": { bgcolor: "#333333" },
             }}
           >
-            Save changes
+            {t("common.saveChanges")}
           </Button>
         </Stack>
       </Stack>

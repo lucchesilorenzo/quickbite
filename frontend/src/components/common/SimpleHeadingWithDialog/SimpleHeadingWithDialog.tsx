@@ -14,6 +14,7 @@ import {
   Typography,
 } from "@mui/material";
 import ClearFiltersButton from "@public/area/components/ClearFiltersButton";
+import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router-dom";
 
 type SimpleHeadingWithDialogProps = {
@@ -29,6 +30,8 @@ export default function SimpleHeadingWithDialog({
   content,
   actionText,
 }: SimpleHeadingWithDialogProps) {
+  const { t } = useTranslation();
+
   const [searchParams, setSearchParams] = useSearchParams();
   const [openSimpleHeadingDialog, setSimpleHeadingDialog] = useState(false);
 
@@ -59,7 +62,7 @@ export default function SimpleHeadingWithDialog({
 
         <IconButton
           color="inherit"
-          aria-label="info"
+          aria-label={t("common.info")}
           onClick={() => setSimpleHeadingDialog(true)}
         >
           <InfoOutlineIcon />
@@ -68,7 +71,7 @@ export default function SimpleHeadingWithDialog({
 
       {isThereAnyFilter && (
         <ClearFiltersButton type="content" onHandleClick={handleClearFilters}>
-          Clear all filters
+          {t("common.clearFilters")}
         </ClearFiltersButton>
       )}
 
@@ -83,7 +86,7 @@ export default function SimpleHeadingWithDialog({
 
             <IconButton
               color="inherit"
-              aria-label="close"
+              aria-label={t("common.close")}
               onClick={() => setSimpleHeadingDialog(false)}
               sx={{ p: 0 }}
             >

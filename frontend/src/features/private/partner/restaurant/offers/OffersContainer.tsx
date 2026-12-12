@@ -2,11 +2,13 @@ import { useState } from "react";
 
 import PlusIcon from "@mui/icons-material/Add";
 import { Box, Button } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import AddOfferDialog from "./AddOfferDialog";
 import OffersList from "./OffersList";
 
 export default function OffersContainer() {
+  const { t } = useTranslation();
   const [openAddOfferDialog, setOpenAddOfferDialog] = useState(false);
 
   return (
@@ -17,7 +19,7 @@ export default function OffersContainer() {
         sx={{ mb: 3 }}
         onClick={() => setOpenAddOfferDialog(true)}
       >
-        Add offer
+        {t("partner.offers.addOffer")}
       </Button>
 
       <OffersList />

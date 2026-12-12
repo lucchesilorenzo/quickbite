@@ -10,6 +10,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { Elements } from "@stripe/react-stripe-js";
+import { useTranslation } from "react-i18next";
 
 import StripePaymentForm from "./StripePaymentForm";
 
@@ -23,10 +24,6 @@ type CheckoutStripePaymentDialogProps = {
   handleCardPaymentDialogClose: () => void;
 };
 
-/**
- * Collects card details with Stripe Payment Element, then confirms the PaymentIntent.
- * If 3D Secure redirects, the user returns to `/checkout/:orderId/success` (return_url).
- */
 export default function CheckoutStripePaymentDialog({
   open,
   clientSecret,
@@ -34,6 +31,7 @@ export default function CheckoutStripePaymentDialog({
   handleCardPaymentSuccess,
   handleCardPaymentDialogClose,
 }: CheckoutStripePaymentDialogProps) {
+  const { t } = useTranslation();
   const stripe = useMemo(() => getStripe(), []);
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
@@ -47,11 +45,13 @@ export default function CheckoutStripePaymentDialog({
     >
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>Payment</DialogTitle>
+          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
+            {t("customer.checkout.payment")}
+          </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={handleCardPaymentDialogClose}
             sx={{ p: 0 }}
           >

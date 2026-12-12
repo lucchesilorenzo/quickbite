@@ -13,10 +13,12 @@ import {
   Typography,
 } from "@mui/material";
 import { yellow } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import PaymentMethodDialog from "./PaymentMethodDialog";
 
 export default function PaymentMethodItem() {
+  const { t } = useTranslation();
   const { checkoutData, restaurantId } = useCheckout();
 
   const [openPaymentMethodDialog, setOpenPaymentMethodDialog] = useState(false);
@@ -39,7 +41,7 @@ export default function PaymentMethodItem() {
             </ListItemIcon>
 
             <ListItemText
-              primary="Choose a payment method"
+              primary={t("checkout.choosePaymentMethod")}
               sx={{
                 "& .MuiListItemText-primary": { fontWeight: 500 },
               }}
@@ -53,9 +55,7 @@ export default function PaymentMethodItem() {
           {checkoutData[restaurantId].payment_method === "cash" && (
             <Box sx={{ bgcolor: yellow[100], p: 2, borderRadius: 3, my: 1 }}>
               <Typography variant="body1">
-                You will pay the exact amount in cash to the delivery person. If
-                you want to pay with large denomination notes, please indicate
-                it clearly so that the rider can bring the necessary change.
+                {t("checkout.cashDescription")}
               </Typography>
             </Box>
           )}

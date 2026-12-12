@@ -8,17 +8,18 @@ import {
   ListItemText,
 } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 
 const profileRoutes = [
   {
     href: "/rider/profile/general",
-    label: "General information",
+    label: "rider.profile.personalInformation",
     icon: AccountCircleOutlinedIcon,
   },
   {
     href: "/rider/profile/notifications",
-    label: "Notifications",
+    label: "rider.profile.notifications",
     icon: NotificationsOutlinedIcon,
   },
 ];
@@ -30,6 +31,7 @@ type ProfileSidebarNavigationProps = {
 export default function ProfileSidebarNavigation({
   setOpenDrawer,
 }: ProfileSidebarNavigationProps) {
+  const { t } = useTranslation();
   const { pathname } = useLocation();
 
   return (
@@ -50,7 +52,7 @@ export default function ProfileSidebarNavigation({
               <route.icon />
             </ListItemIcon>
 
-            <ListItemText primary={route.label} />
+            <ListItemText primary={t(route.label)} />
           </ListItemButton>
         </ListItem>
       ))}

@@ -11,10 +11,12 @@ import {
 } from "@mui/material";
 import { useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 
 import DeliveryTimeDialog from "./DeliveryTimeDialog";
 
 export default function DeliveryTimeItem() {
+  const { t } = useTranslation();
   const { checkoutData, restaurantId } = useCheckout();
 
   const [openDeliveryTimeDialog, setOpenDeliveryTimeDialog] = useState(false);
@@ -24,10 +26,14 @@ export default function DeliveryTimeItem() {
 
   const secondaryText =
     deliveryTime.type === "asap"
-      ? "As soon as possible"
+      ? t("customer.checkout.asap")
       : deliveryTime.type === "schedule"
-        ? `Today, ${deliveryTime.value && format(new Date(deliveryTime.value), "HH:mm")}`
-        : "Select delivery time";
+        ? t("customer.checkout.todayDelivery", {
+            time:
+              deliveryTime.value &&
+              format(new Date(deliveryTime.value), "HH:mm"),
+          })
+        : t("customer.checkout.selectDeliveryTime");
 
   async function handleOpenDeliveryTimeDialog() {
     setOpenDeliveryTimeDialog(true);
@@ -43,7 +49,10 @@ export default function DeliveryTimeItem() {
             <WatchLaterOutlinedIcon color="primary" />
           </ListItemIcon>
 
-          <ListItemText primary="Delivery time" secondary={secondaryText} />
+          <ListItemText
+            primary={t("customer.checkout.deliveryTime")}
+            secondary={secondaryText}
+          />
 
           <ListItemIcon sx={{ justifyContent: "flex-end" }}>
             <ArrowForwardIosIcon color="inherit" />

@@ -14,6 +14,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import MenuItemDialogActions from "./MenuItemDialogActions";
 import MenuItemInfoDialog from "./MenuItemInfoDialog";
@@ -32,6 +33,8 @@ export default function MenuItemDialog({
   openMenuItemDialog,
   setOpenMenuItemDialog,
 }: MenuItemDialogProps) {
+  const { t } = useTranslation();
+
   const [openMenuItemInfoDialog, setOpenMenuItemInfoDialog] = useState(false);
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
@@ -77,7 +80,7 @@ export default function MenuItemDialog({
                   right: 25,
                 }}
                 size="small"
-                aria-label="close"
+                aria-label={t("common.close")}
                 onClick={() => setOpenMenuItemDialog(false)}
               >
                 <ClearIcon />
@@ -112,7 +115,7 @@ export default function MenuItemDialog({
             {!menuItem.image && (
               <IconButton
                 color="inherit"
-                aria-label="close"
+                aria-label={t("common.close")}
                 onClick={() => setOpenMenuItemDialog(false)}
                 sx={{ p: 0 }}
               >

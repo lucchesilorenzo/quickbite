@@ -1,6 +1,9 @@
 import { Box, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 export default function RegisterHeroTitleMobile() {
+  const { t } = useTranslation();
+
   return (
     <Box
       sx={{
@@ -18,9 +21,9 @@ export default function RegisterHeroTitleMobile() {
           lineHeight: 1.2,
         }}
       >
-        The missing ingredient{" "}
+        {t("partner.auth.heroTitle")}{" "}
         <Box component="span" sx={{ fontWeight: 700 }}>
-          to your success
+          {t("partner.auth.heroTitleBold")}
         </Box>
       </Typography>
     </Box>

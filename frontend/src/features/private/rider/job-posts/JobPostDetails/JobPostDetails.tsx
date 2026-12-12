@@ -13,13 +13,14 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+import { employmentTypes } from "@private/shared/lib/data/job-posts.data";
+import { vehicles } from "@private/shared/lib/data/vehicles.data";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import JobPostDescription from "../JobPostDescription";
 
 import { JobPostResource } from "@/api/backend/models";
-import { employmentTypes } from "@/features/private/shared/lib/data/job-posts.data";
-import { vehicles } from "@/features/private/shared/lib/data/vehicles.data";
 import { formatCurrency } from "@/lib/utils/formatting.utils";
 
 type JobPostDetailsProps = {
@@ -27,6 +28,8 @@ type JobPostDetailsProps = {
 };
 
 export default function JobPostDetails({ jobPost }: JobPostDetailsProps) {
+  const { t } = useTranslation();
+
   const employmentType = employmentTypes.find(
     (option) => option.value === jobPost?.employment_type,
   )?.label;
@@ -38,18 +41,22 @@ export default function JobPostDetails({ jobPost }: JobPostDetailsProps) {
   const jobPostDetails = [
     {
       icon: PaymentsIcon,
-      label: "Salary",
-      value: jobPost?.salary && `${formatCurrency(jobPost.salary)} / year`,
+      label: "rider.jobPosts.salary",
+      value:
+        jobPost?.salary &&
+        t("rider.jobPosts.salaryYear", {
+          amount: formatCurrency(jobPost.salary),
+        }),
     },
     {
       icon: BusinessCenterIcon,
-      label: "Employment type",
-      value: employmentType,
+      label: "rider.jobPosts.employmentType",
+      value: t(employmentType ?? ""),
     },
     {
       icon: DeliveryDiningIcon,
-      label: "Vehicle type",
-      value: vehicleType,
+      label: "rider.jobPosts.vehicleType",
+      value: t(vehicleType ?? ""),
     },
   ];
 
@@ -72,7 +79,9 @@ export default function JobPostDetails({ jobPost }: JobPostDetailsProps) {
 
             {jobPost?.salary && (
               <Typography variant="body1" color="textPrimary" gutterBottom>
-                {formatCurrency(jobPost.salary)} / year
+                {t("rider.jobPosts.salaryYear", {
+                  amount: formatCurrency(jobPost.salary),
+                })}
               </Typography>
             )}
 
@@ -83,7 +92,7 @@ export default function JobPostDetails({ jobPost }: JobPostDetailsProps) {
               variant="contained"
               color="info"
             >
-              Apply now
+              {t("rider.jobPosts.applyNow")}
             </Button>
           </Box>
         }
@@ -98,7 +107,7 @@ export default function JobPostDetails({ jobPost }: JobPostDetailsProps) {
         <CardContent>
           <Box>
             <Typography variant="h6" gutterBottom>
-              Job post details
+              {t("rider.jobPosts.jobPostDetails")}
             </Typography>
 
             <Stack spacing={4}>
@@ -111,7 +120,7 @@ export default function JobPostDetails({ jobPost }: JobPostDetailsProps) {
 
                     <Stack spacing={1}>
                       <Typography variant="body2" sx={{ fontWeight: 500 }}>
-                        {label}
+                        {t(label)}
                       </Typography>
 
                       <Chip
@@ -134,7 +143,7 @@ export default function JobPostDetails({ jobPost }: JobPostDetailsProps) {
         <CardContent>
           <Box>
             <Typography variant="h6" gutterBottom>
-              Complete description of the position
+              {t("rider.jobPosts.completeDescription")}
             </Typography>
 
             <JobPostDescription description={jobPost?.description_html} />

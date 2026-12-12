@@ -2,11 +2,14 @@ import { useEffect } from "react";
 
 import { Container, Typography, useMediaQuery } from "@mui/material";
 import RankingSections from "@public/how-we-rank/RankingSections";
+import { useTranslation } from "react-i18next";
 
 export default function HowWeRankPage() {
+  const { t, i18n } = useTranslation();
+
   useEffect(() => {
-    document.title = "How we rank | QuickBite";
-  }, []);
+    document.title = `${t("howWeRank.title")} | QuickBite`;
+  }, [t, i18n.resolvedLanguage]);
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
@@ -17,7 +20,7 @@ export default function HowWeRankPage() {
         variant={isMobile ? "h5" : "h4"}
         sx={{ fontWeight: 700, mb: 5 }}
       >
-        How does QuickBite rank restaurants?
+        {t("howWeRank.title")}
       </Typography>
 
       <RankingSections />

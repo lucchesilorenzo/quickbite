@@ -1,10 +1,13 @@
 import { Box, Button, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 type MenuItemsEmptyProps = {
   setSearchTerm: React.Dispatch<React.SetStateAction<string>>;
 };
 
 export default function MenuItemsEmpty({ setSearchTerm }: MenuItemsEmptyProps) {
+  const { t } = useTranslation();
+
   return (
     <Stack
       sx={{
@@ -16,7 +19,7 @@ export default function MenuItemsEmpty({ setSearchTerm }: MenuItemsEmptyProps) {
       <Box
         component="img"
         src="/no-results.png"
-        alt="No results"
+        alt={t("common.noResults")}
         sx={{ height: 150 }}
       />
 
@@ -26,16 +29,16 @@ export default function MenuItemsEmpty({ setSearchTerm }: MenuItemsEmptyProps) {
         sx={{ fontWeight: 700 }}
         gutterBottom
       >
-        That's not on the menu
+        {t("menu.noResultsTitle")}
       </Typography>
 
       <Typography component="h4" variant="body1">
-        Try something else?
+        {t("menu.noResultsSubtitle")}
       </Typography>
 
       <Box sx={{ mt: 3 }}>
         <Button variant="contained" onClick={() => setSearchTerm("")}>
-          Back to menu
+          {t("menu.backToMenu")}
         </Button>
       </Box>
     </Stack>

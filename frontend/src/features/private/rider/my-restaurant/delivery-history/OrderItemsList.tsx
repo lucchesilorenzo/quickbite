@@ -1,4 +1,5 @@
 import { Box, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import OrderItem from "./OrderItem";
 
@@ -9,6 +10,8 @@ type OrderItemsListProps = {
 };
 
 export default function OrderItemsList({ delivery }: OrderItemsListProps) {
+  const { t } = useTranslation();
+
   const orderItems = delivery.order?.order_items ?? [];
 
   return (
@@ -18,7 +21,7 @@ export default function OrderItemsList({ delivery }: OrderItemsListProps) {
         sx={{ px: 2, py: 1, fontWeight: 700 }}
         gutterBottom
       >
-        Items
+        {t("rider.myRestaurant.items")}
       </Typography>
 
       <Stack spacing={1} sx={{ px: 2, maxHeight: 300, overflowY: "auto" }}>

@@ -8,10 +8,15 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
-import { whyChooseUsFeatures } from "@/lib/data/marketing.data";
+import { getWhyChooseUsFeatures } from "@/lib/data/marketing.data";
 
 export default function WhyChooseUsFeatureDesktop() {
+  const { t } = useTranslation();
+
+  const whyChooseUsFeatures = getWhyChooseUsFeatures(t);
+
   return (
     <Stack
       direction="row"

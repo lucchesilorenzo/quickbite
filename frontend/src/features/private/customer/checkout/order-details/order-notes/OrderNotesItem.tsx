@@ -8,10 +8,13 @@ import {
   ListItemIcon,
   ListItemText,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import OrderNotesDialog from "./OrderNotesDialog";
 
 export default function OrderNotesItem() {
+  const { t } = useTranslation();
+
   const [openOrderNotesDialog, setOpenOrderNotesDialog] = useState(false);
 
   return (
@@ -24,7 +27,7 @@ export default function OrderNotesItem() {
           <ListItemIcon>
             <DescriptionOutlinedIcon color="primary" />
           </ListItemIcon>
-          <ListItemText primary="Order notes" />
+          <ListItemText primary={t("customer.checkout.orderNotes")} />
           <ListItemIcon sx={{ justifyContent: "flex-end" }}>
             <AddCircleOutlineIcon color="inherit" />
           </ListItemIcon>

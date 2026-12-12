@@ -1,4 +1,8 @@
+import { format } from "date-fns";
+import { type Locale as DateFnsLocale, enGB, it } from "date-fns/locale";
+
 import { UserResource } from "@/api/backend/models";
+import i18n from "@/lib/i18n";
 
 export function generateSlug(text: string) {
   return text
@@ -20,11 +24,29 @@ export function truncateWords(text: string, wordCount: number) {
     : text;
 }
 
+export function getDateLocale(): DateFnsLocale {
+  return i18n.resolvedLanguage === "it" ? it : enGB;
+}
+
 export function formatCurrency(price: number) {
-  return new Intl.NumberFormat("it-IT", {
+  return new Intl.NumberFormat(i18n.resolvedLanguage, {
     style: "currency",
     currency: "EUR",
   }).format(price);
+}
+
+export function formatNumber(
+  value: number,
+  options?: Intl.NumberFormatOptions,
+) {
+  return new Intl.NumberFormat(i18n.resolvedLanguage, options).format(value);
+}
+
+export function formatLocalizedDate(
+  date: Date | number | string,
+  formatString: string,
+) {
+  return format(date, formatString, { locale: getDateLocale() });
 }
 
 export function formatAddress(address?: Partial<UserResource | null>) {

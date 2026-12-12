@@ -2,10 +2,12 @@ import { InputAdornment, Stack, TextField, Typography } from "@mui/material";
 import { useFees } from "@partner/restaurant/settings/contexts/FeesProvider";
 import { TRestaurantSettingsFeesFormSchema } from "@partner/schemas/restaurant-settings.schema";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 
 export default function FeesFormOtherFeesSection() {
+  const { t } = useTranslation();
   const { editMode } = useFees();
 
   const {
@@ -15,7 +17,7 @@ export default function FeesFormOtherFeesSection() {
 
   return (
     <Stack spacing={2}>
-      <Typography variant="h6">Other fees</Typography>
+      <Typography variant="h6">{t("partner.settings.otherFees")}</Typography>
 
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
         <Controller
@@ -26,7 +28,7 @@ export default function FeesFormOtherFeesSection() {
               {...field}
               variant="filled"
               autoComplete="off"
-              label="Service fee"
+              label={t("partner.settings.serviceFee")}
               error={!!errors.service_fee}
               helperText={
                 errors.service_fee?.message && (
@@ -55,7 +57,7 @@ export default function FeesFormOtherFeesSection() {
               {...field}
               variant="filled"
               autoComplete="off"
-              label="Minimum order amount"
+              label={t("partner.settings.minimumOrderAmount")}
               error={!!errors.min_amount}
               helperText={
                 errors.min_amount?.message && (

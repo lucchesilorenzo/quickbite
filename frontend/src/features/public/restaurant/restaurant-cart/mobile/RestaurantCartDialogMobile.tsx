@@ -6,6 +6,7 @@ import {
   IconButton,
   Stack,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import RestaurantCartFooter from "../RestaurantCartFooter";
 import RestaurantCartList from "../RestaurantCartList";
@@ -27,6 +28,7 @@ export default function RestaurantCartDialogMobile({
   openRestaurantCartDialogMobile,
   setOpenRestaurantCartDialogMobile,
 }: RestaurantCartDialogMobileProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const { cartTotal, isEmpty, isCartUpdating } = useMultiCart();
 
@@ -48,11 +50,13 @@ export default function RestaurantCartDialogMobile({
 
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>Cart</DialogTitle>
+          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
+            {t("common.cart")}
+          </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenRestaurantCartDialogMobile(false)}
             sx={{ p: 0 }}
           >

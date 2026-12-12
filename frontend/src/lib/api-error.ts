@@ -4,6 +4,7 @@ import type {
   ModelNotFoundExceptionResponse,
   ValidationExceptionResponse,
 } from "@/api/backend/models";
+import i18n from "@/lib/i18n";
 
 /**
  * Error payloads returned by the API.
@@ -20,7 +21,7 @@ export type ApiErrorData =
  */
 export class ApiError<TData = ApiErrorData> extends Error {
   public constructor(
-    message: string = "An error occurred while making the request.",
+    message: string = i18n.t("common.requestError"),
     public readonly status: number | null = null,
     public readonly data: TData | null = null,
   ) {

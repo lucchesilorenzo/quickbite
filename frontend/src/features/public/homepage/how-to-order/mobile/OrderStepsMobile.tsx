@@ -1,13 +1,18 @@
 import { Box } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 import { Keyboard, Mousewheel, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import OrderStepsSlideMobile from "./OrderStepsSlideMobile";
 
-import { orderSteps } from "@/lib/data/marketing.data";
+import { getOrderSteps } from "@/lib/data/marketing.data";
 
 export default function OrderStepsMobile() {
+  const { t } = useTranslation();
+
+  const orderSteps = getOrderSteps(t);
+
   return (
     <Box
       sx={{

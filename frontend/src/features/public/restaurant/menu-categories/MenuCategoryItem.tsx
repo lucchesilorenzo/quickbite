@@ -1,4 +1,5 @@
 import { Box, Stack, Typography, useMediaQuery } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import MenuItemRow from "./MenuItemRow";
 
@@ -12,6 +13,7 @@ type MenuCategoryItemProps = {
 export default function MenuCategoryItem({
   menuCategory,
 }: MenuCategoryItemProps) {
+  const { t } = useTranslation();
   const { registerMenuCategoryRef } = useMenu();
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
@@ -37,7 +39,9 @@ export default function MenuCategoryItem({
           </Typography>
 
           <Typography component="p" variant="body2">
-            {(menuCategory.menu_items ?? []).length} items
+            {t("restaurant.itemsCount", {
+              count: (menuCategory.menu_items ?? []).length,
+            })}
           </Typography>
         </Stack>
 

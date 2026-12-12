@@ -1,10 +1,12 @@
 import { Stack, TextField, useMediaQuery } from "@mui/material";
 import { TProfileGeneralFormSchema } from "@rider/schemas/profile-general.schema";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 
 export default function GeneralAddressForm() {
+  const { t } = useTranslation();
   const {
     control,
     formState: { errors },
@@ -23,8 +25,8 @@ export default function GeneralAddressForm() {
               {...field}
               required
               autoComplete="off"
-              label="Street address"
-              placeholder="eg. Via del Corso"
+              label={t("rider.profile.streetAddress")}
+              placeholder={t("common.exampleStreetAddress")}
               error={!!errors.street_address}
               helperText={
                 errors.street_address?.message && (
@@ -47,8 +49,8 @@ export default function GeneralAddressForm() {
               {...field}
               required
               autoComplete="off"
-              label="Building number"
-              placeholder="eg. 1"
+              label={t("rider.profile.buildingNumber")}
+              placeholder={t("common.exampleBuildingNumber")}
               error={!!errors.building_number}
               helperText={
                 errors.building_number?.message && (
@@ -73,8 +75,8 @@ export default function GeneralAddressForm() {
               {...field}
               required
               autoComplete="off"
-              label="Postcode"
-              placeholder="eg. 00100"
+              label={t("rider.profile.postcode")}
+              placeholder={t("common.examplePostcode")}
               error={!!errors.postcode}
               helperText={
                 errors.postcode?.message && (
@@ -95,8 +97,8 @@ export default function GeneralAddressForm() {
               {...field}
               required
               autoComplete="off"
-              label="City"
-              placeholder="eg. Rome"
+              label={t("rider.profile.city")}
+              placeholder={t("common.exampleCity")}
               error={!!errors.city}
               helperText={
                 errors.city?.message && (
@@ -117,8 +119,8 @@ export default function GeneralAddressForm() {
               {...field}
               required
               autoComplete="off"
-              label="State"
-              placeholder="eg. Lazio"
+              label={t("rider.profile.state")}
+              placeholder={t("common.exampleState")}
               error={!!errors.state}
               helperText={
                 errors.state?.message && (

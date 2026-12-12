@@ -8,11 +8,13 @@ import { Button, Stack } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { format, parseISO } from "date-fns";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import { useAuth } from "@/contexts/AuthProvider";
 
 export default function EditPersonalInfoDateOfBirthForm() {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   const { mutate: updateDateOfBirth, isPending: isUpdating } =
@@ -49,7 +51,7 @@ export default function EditPersonalInfoDateOfBirthForm() {
             minDate={new Date("1900-01-01")}
             maxDate={new Date()}
             format="dd/MM/yyyy"
-            label="Date of birth"
+            label={t("customer.profile.dateOfBirth")}
             value={field.value ? parseISO(field.value) : null}
             onChange={(date: Date | null) =>
               field.onChange(date ? format(date, "yyyy-MM-dd") : "")
@@ -73,10 +75,10 @@ export default function EditPersonalInfoDateOfBirthForm() {
         <Button
           type="submit"
           loading={isSubmitting || isUpdating}
-          loadingIndicator="Editing..."
+          loadingIndicator={t("common.editing")}
           variant="contained"
         >
-          Edit date of birth
+          {t("customer.profile.editDateOfBirth")}
         </Button>
       )}
     </Stack>

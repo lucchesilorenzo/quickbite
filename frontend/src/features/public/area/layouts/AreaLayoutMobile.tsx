@@ -1,4 +1,5 @@
 import { Stack } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import RestaurantsList from "../restaurants/RestaurantsList";
 import RestaurantMap from "../search-bar/restaurant-map/RestaurantMap";
@@ -16,6 +17,7 @@ export default function AreaLayoutMobile({
   isLoading,
   hasNoResults,
 }: AreaLayoutMobileProps) {
+  const { t } = useTranslation();
   const { viewMap } = useRestaurants();
 
   // Render the correct content
@@ -27,8 +29,8 @@ export default function AreaLayoutMobile({
     if (hasNoResults) {
       return (
         <FullPageErrorMessage
-          message="No restaurants found in this area"
-          secondaryMessage="Try adjusting your filters or searching a different location."
+          message={t("area.noRestaurantsFound")}
+          secondaryMessage={t("area.adjustFilters")}
         />
       );
     }

@@ -1,11 +1,14 @@
 import { StatRangeWithAll } from "@partner/types/stats/stats.types";
-import { format, subDays } from "date-fns";
+import { subDays } from "date-fns";
+import type { TFunction } from "i18next";
 
-export function getComputedRangeLabel(range: StatRangeWithAll) {
+import { formatLocalizedDate } from "@/lib/utils/formatting.utils";
+
+export function getComputedRangeLabel(range: StatRangeWithAll, t: TFunction) {
   const today = new Date();
 
   if (range === "all") {
-    return "for all time";
+    return t("partner.stats.forAllTime");
   }
 
   const ranges: Record<string, number> = {
@@ -19,5 +22,8 @@ export function getComputedRangeLabel(range: StatRangeWithAll) {
 
   const from = subDays(today, days);
 
-  return `from ${format(from, "d MMM")} - ${format(today, "d MMM")}`;
+  return t("partner.stats.fromTo", {
+    from: formatLocalizedDate(from, "d MMM"),
+    to: formatLocalizedDate(today, "d MMM"),
+  });
 }

@@ -5,6 +5,7 @@ import { Button, Stack } from "@mui/material";
 import { useInfo } from "@partner/restaurant/settings/contexts/InfoProvider";
 import { TRestaurantSettingsInfoFormSchema } from "@partner/schemas/restaurant-settings.schema";
 import { useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import HeadingBlock from "@/components/common/HeadingBlock";
 
@@ -13,6 +14,7 @@ type InfoHeaderProps = {
 };
 
 export default function InfoHeader({ isUpdating }: InfoHeaderProps) {
+  const { t } = useTranslation();
   const { editMode, setEditMode } = useInfo();
 
   const {
@@ -36,8 +38,8 @@ export default function InfoHeader({ isUpdating }: InfoHeaderProps) {
       }}
     >
       <HeadingBlock
-        title="Restaurant info"
-        description="Edit your restaurant information"
+        title={t("partner.settings.restaurantInfo")}
+        description={t("partner.settings.restaurantInfoDescription")}
         backButton
       />
 
@@ -48,7 +50,7 @@ export default function InfoHeader({ isUpdating }: InfoHeaderProps) {
             startIcon={<CancelIcon />}
             onClick={() => setEditMode(false)}
           >
-            Cancel
+            {t("common.cancel")}
           </Button>
         )}
 
@@ -56,11 +58,11 @@ export default function InfoHeader({ isUpdating }: InfoHeaderProps) {
           type={editMode ? "submit" : "button"}
           variant="contained"
           loading={isSubmitting || isUpdating}
-          loadingIndicator="Saving..."
+          loadingIndicator={t("common.saving")}
           startIcon={editMode ? <Save /> : <EditIcon />}
           onClick={handleEditMode}
         >
-          {editMode ? "Save" : "Edit"}
+          {editMode ? t("common.save") : t("common.edit")}
         </Button>
       </Stack>
     </Stack>

@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { Box } from "@mui/material";
 import { TJobApplicationFormSchema } from "@rider/schemas/job-applications.schema";
 import { useFormContext, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
@@ -13,6 +14,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 ).toString();
 
 export default function ResumePreview() {
+  const { t } = useTranslation();
   const { control } = useFormContext<TJobApplicationFormSchema>();
 
   const resume = useWatch({ control, name: "resume" });
@@ -37,9 +39,9 @@ export default function ResumePreview() {
     >
       <Document
         file={url}
-        loading="Loading resume..."
-        error="Unable to preview PDF."
-        noData="No resume uploaded."
+        loading={t("rider.jobApplication.loadingResume")}
+        error={t("rider.jobApplication.unableToPreviewPDF")}
+        noData={t("rider.jobApplication.noResumeUploaded")}
       >
         <Page pageNumber={1} width={500} />
       </Document>

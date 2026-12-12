@@ -6,11 +6,13 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Stack, TextField } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import { useAuth } from "@/contexts/AuthProvider";
 
 export default function EditPersonalInfoEmailForm() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { mutate: updateEmail, isPending: isUpdating } =
     useUpdatePersonalInfo();
@@ -47,7 +49,7 @@ export default function EditPersonalInfoEmailForm() {
             type="email"
             autoComplete="off"
             required
-            label="Email address"
+            label={t("auth.email")}
             error={!!errors.email}
             helperText={
               errors.email?.message && (
@@ -64,10 +66,10 @@ export default function EditPersonalInfoEmailForm() {
         <Button
           type="submit"
           loading={isSubmitting || isUpdating}
-          loadingIndicator="Editing..."
+          loadingIndicator={t("common.editing")}
           variant="contained"
         >
-          Edit email
+          {t("customer.profile.editEmail")}
         </Button>
       )}
     </Stack>

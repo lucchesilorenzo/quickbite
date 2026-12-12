@@ -1,5 +1,6 @@
 import InfoOutlineIcon from "@mui/icons-material/InfoOutline";
 import { Box, Container, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import RestaurantInfo from "../RestaurantInfo";
 import MenuCategoryItem from "./MenuCategoryItem";
@@ -9,6 +10,7 @@ import Spinner from "@/components/common/Spinner";
 import { useMenu } from "@/contexts/MenuProvider";
 
 export default function MenuCategoriesList() {
+  const { t } = useTranslation();
   const { menuData, isLoadingMenu, menuError } = useMenu();
 
   if (isLoadingMenu) {
@@ -36,7 +38,7 @@ export default function MenuCategoriesList() {
             <InfoOutlineIcon fontSize="inherit" />
 
             <Typography component="div" variant="caption">
-              Adults need around 2000 kcal (8400 kJ) a day.
+              {t("restaurant.calorieDisclaimer")}
             </Typography>
           </Stack>
         </Container>
@@ -56,7 +58,7 @@ export default function MenuCategoriesList() {
           <InfoOutlineIcon fontSize="inherit" />
 
           <Typography component="div" variant="caption">
-            Adults need around 2000 kcal (8400 kJ) a day.
+            {t("restaurant.calorieDisclaimer")}
           </Typography>
         </Stack>
 

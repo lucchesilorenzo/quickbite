@@ -4,6 +4,7 @@ import { Box, Stack, Typography } from "@mui/material";
 import { useOrders } from "@partner/contexts/OrdersProvider";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useGetOrders } from "@partner/hooks/restaurants/orders/useGetOrders";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import OrderItem from "./OrderItem";
@@ -15,6 +16,7 @@ import Spinner from "@/components/common/Spinner";
 import { orderStatuses } from "@/lib/data/orders.data";
 
 export default function OrdersList() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const { status, setStatus } = useOrders();
 
@@ -59,7 +61,7 @@ export default function OrdersList() {
 
       {!ordersData?.data.length ? (
         <Typography variant="body1" sx={{ textAlign: "center" }}>
-          No orders with the selected status yet.
+          {t("partner.orders.noOrdersWithStatus")}
         </Typography>
       ) : (
         <Stack spacing={2}>

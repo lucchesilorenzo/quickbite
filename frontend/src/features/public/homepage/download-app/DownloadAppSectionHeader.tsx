@@ -1,6 +1,9 @@
 import { Typography, useMediaQuery } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 export default function DownloadAppSectionHeader() {
+  const { t } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
 
   return (
@@ -10,11 +13,11 @@ export default function DownloadAppSectionHeader() {
         component="h3"
         sx={{ fontWeight: "700" }}
       >
-        Download the app
+        {t("homepage.downloadAppTitle")}
       </Typography>
 
       <Typography variant={isMobile ? "h6" : "h5"} component="p">
-        Click, sit back, and enjoy.
+        {t("homepage.downloadAppSubtitle")}
       </Typography>
     </>
   );

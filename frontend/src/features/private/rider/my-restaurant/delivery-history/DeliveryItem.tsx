@@ -1,18 +1,21 @@
 import RestaurantIcon from "@mui/icons-material/Restaurant";
 import { Box, Card, Stack, Typography, useMediaQuery } from "@mui/material";
-import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 
 import OrderItemsDetails from "./OrderItemsDetails";
 import SplitButton from "./SplitButton";
 
 import { DeliveryResource } from "@/api/backend/models";
 import OrderStatusBadge from "@/components/common/OrderStatusBadge";
+import { formatLocalizedDate } from "@/lib/utils/formatting.utils";
 
 type DeliveryItemProps = {
   delivery: DeliveryResource;
 };
 
 export default function DeliveryItem({ delivery }: DeliveryItemProps) {
+  const { t } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
 
   return (
@@ -35,7 +38,9 @@ export default function DeliveryItem({ delivery }: DeliveryItemProps) {
                 variant={isMobile ? "body1" : "h6"}
                 sx={{ fontWeight: 700 }}
               >
-                Order # {delivery.order?.order_code}
+                {t("rider.myRestaurant.orderNumber", {
+                  code: delivery.order?.order_code,
+                })}
               </Typography>
 
               {delivery.order && (
@@ -45,16 +50,22 @@ export default function DeliveryItem({ delivery }: DeliveryItemProps) {
 
             <Stack spacing={0.5} sx={{ mb: 1 }}>
               <Typography variant="body2">
-                Customer: {delivery.order?.first_name}{" "}
+                {t("rider.myRestaurant.customer")}: {delivery.order?.first_name}{" "}
                 {delivery.order?.last_name}
               </Typography>
 
               <Typography variant="body2">
                 {delivery.order?.created_at &&
-                  format(
-                    new Date(delivery.order.created_at),
-                    "d MMMM yyyy 'at' HH:mm",
-                  )}
+                  t("common.dateAt", {
+                    date: formatLocalizedDate(
+                      new Date(delivery.order.created_at),
+                      "d MMMM yyyy",
+                    ),
+                    time: formatLocalizedDate(
+                      new Date(delivery.order.created_at),
+                      "HH:mm",
+                    ),
+                  })}
               </Typography>
 
               <Typography variant="body2" gutterBottom>

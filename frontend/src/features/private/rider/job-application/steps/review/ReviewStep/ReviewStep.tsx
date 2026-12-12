@@ -8,6 +8,7 @@ import {
 } from "@mui/material";
 import { TJobApplicationFormSchema } from "@rider/schemas/job-applications.schema";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import ContactInfoSection from "../sections/ContactInfoSection";
 import ResumeSection from "../sections/ResumeSection";
@@ -19,6 +20,7 @@ type ReviewStepProps = {
 };
 
 export default function ReviewStep({ onBack }: ReviewStepProps) {
+  const { t } = useTranslation();
   const {
     control,
     formState: { errors },
@@ -28,11 +30,11 @@ export default function ReviewStep({ onBack }: ReviewStepProps) {
     <Box>
       <Box>
         <Typography variant="h5" sx={{ fontWeight: 600, mb: 1 }}>
-          Review your application
+          {t("rider.jobApplication.reviewYourApplication")}
         </Typography>
 
         <Typography variant="body1" sx={{ mb: 3 }}>
-          You can't edit your application once you submit.
+          {t("rider.jobApplication.cantEditAfterSubmit")}
         </Typography>
       </Box>
 
@@ -56,7 +58,7 @@ export default function ReviewStep({ onBack }: ReviewStepProps) {
                   sx={{ pl: 0, py: 0 }}
                 />
               }
-              label="I declare that the information I have provided is accurate and complete."
+              label={t("rider.jobApplication.declaration")}
               slotProps={{
                 typography: { variant: "body2" },
               }}

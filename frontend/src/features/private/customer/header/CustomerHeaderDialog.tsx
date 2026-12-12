@@ -19,6 +19,7 @@ import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import PersonalInfoDialog from "./PersonalInfoDialog";
@@ -29,6 +30,7 @@ import { useAuth } from "@/contexts/AuthProvider";
 import { useMultiCart } from "@/contexts/MultiCartProvider";
 
 export default function CustomerHeaderDialog() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { emptyCarts } = useMultiCart();
 
@@ -85,7 +87,7 @@ export default function CustomerHeaderDialog() {
 
         <IconButton
           color="inherit"
-          aria-label="menu"
+          aria-label={t("common.menu")}
           onClick={handleMainDialog}
         >
           <MenuIcon />
@@ -122,13 +124,13 @@ export default function CustomerHeaderDialog() {
                   },
                 }}
               >
-                View profile
+                {t("customer.header.viewProfile")}
               </Typography>
             </Box>
 
             <IconButton
               color="inherit"
-              aria-label="close"
+              aria-label={t("common.close")}
               onClick={handleCloseDialog}
               sx={{ p: 0, alignSelf: "flex-start" }}
             >
@@ -142,7 +144,7 @@ export default function CustomerHeaderDialog() {
                 <ListItemIcon sx={{ color: grey[900] }}>
                   <ShoppingBagOutlinedIcon />
                 </ListItemIcon>
-                <ListItemText primary="Orders" />
+                <ListItemText primary={t("customer.header.orders")} />
               </ListItemButton>
             </ListItem>
 
@@ -156,7 +158,7 @@ export default function CustomerHeaderDialog() {
                 <ListItemIcon sx={{ color: grey[900] }}>
                   <PowerSettingsNewIcon />
                 </ListItemIcon>
-                <ListItemText primary="Log out" />
+                <ListItemText primary={t("customer.header.logOut")} />
               </ListItemButton>
             </ListItem>
           </List>

@@ -4,46 +4,51 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import LunchDiningIcon from "@mui/icons-material/LunchDining";
 import RoomServiceIcon from "@mui/icons-material/RoomService";
 import StarRateIcon from "@mui/icons-material/StarRate";
+import type { TFunction } from "i18next";
 
-export const orderSteps = [
-  {
-    title: "Tell us where you are",
-    subtitle:
-      "We'll show you stores and restaurants nearby you can order from.",
-    icon: LocationOnIcon,
-  },
-  {
-    title: "Find what you want",
-    subtitle: "Search for items or dishes, businesses or cuisines.",
-    icon: LunchDiningIcon,
-  },
-  {
-    title: "Order for delivery or collection",
-    subtitle: "We'll update you on your order's progress.",
-    icon: RoomServiceIcon,
-  },
-];
+export function getOrderSteps(t: TFunction) {
+  return [
+    {
+      title: t("homepage.orderSteps.step1.title"),
+      subtitle: t("homepage.orderSteps.step1.subtitle"),
+      icon: LocationOnIcon,
+    },
+    {
+      title: t("homepage.orderSteps.step2.title"),
+      subtitle: t("homepage.orderSteps.step2.subtitle"),
+      icon: LunchDiningIcon,
+    },
+    {
+      title: t("homepage.orderSteps.step3.title"),
+      subtitle: t("homepage.orderSteps.step3.subtitle"),
+      icon: RoomServiceIcon,
+    },
+  ];
+}
 
-export const whyChooseUsFeatures = [
-  {
-    icon: StarRateIcon,
-    title: "Loyalty programs",
-    details: [
-      "Receive stamps, promotions, discounts, news, and more via our newsletters and social channels",
-    ],
-  },
-  {
-    icon: LocalActivityIcon,
-    title: "Our promise",
-    details: ["Excellent service", "Authentic user reviews"],
-  },
-  {
-    icon: HotelClassIcon,
-    title: "Your benefits",
-    details: [
-      "80,000+ places to choose from",
-      "Pay online or with cash",
-      "Order any time, anywhere, and on any device",
-    ],
-  },
-];
+export function getWhyChooseUsFeatures(t: TFunction) {
+  return [
+    {
+      icon: StarRateIcon,
+      title: t("homepage.whyChooseUsFeatures.loyalty.title"),
+      details: [t("homepage.whyChooseUsFeatures.loyalty.details.0")],
+    },
+    {
+      icon: LocalActivityIcon,
+      title: t("homepage.whyChooseUsFeatures.promise.title"),
+      details: [
+        t("homepage.whyChooseUsFeatures.promise.details.0"),
+        t("homepage.whyChooseUsFeatures.promise.details.1"),
+      ],
+    },
+    {
+      icon: HotelClassIcon,
+      title: t("homepage.whyChooseUsFeatures.benefits.title"),
+      details: [
+        t("homepage.whyChooseUsFeatures.benefits.details.0"),
+        t("homepage.whyChooseUsFeatures.benefits.details.1"),
+        t("homepage.whyChooseUsFeatures.benefits.details.2"),
+      ],
+    },
+  ];
+}

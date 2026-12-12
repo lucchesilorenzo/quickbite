@@ -2,10 +2,12 @@ import { Box, Stack, TextField, Typography } from "@mui/material";
 import { TJobApplicationFormSchema } from "@rider/schemas/job-applications.schema";
 import { MuiTelInput } from "mui-tel-input";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 
 export default function ContactInfoStep() {
+  const { t } = useTranslation();
   const {
     control,
     formState: { errors },
@@ -14,7 +16,7 @@ export default function ContactInfoStep() {
   return (
     <Box>
       <Typography variant="h5" sx={{ fontWeight: 600, mb: 3 }}>
-        Contact information
+        {t("rider.jobApplication.contactInformation")}
       </Typography>
 
       <Stack spacing={4}>
@@ -26,8 +28,8 @@ export default function ContactInfoStep() {
               {...field}
               required
               autoComplete="off"
-              label="First name"
-              placeholder="eg. Mario"
+              label={t("auth.name")}
+              placeholder={t("common.exampleFirstName")}
               error={!!errors.first_name}
               helperText={
                 errors.first_name?.message && (
@@ -47,8 +49,8 @@ export default function ContactInfoStep() {
             <TextField
               {...field}
               required
-              label="Last name"
-              placeholder="eg. Rossi"
+              label={t("auth.lastName")}
+              placeholder={t("common.exampleLastName")}
               error={!!errors.last_name}
               helperText={
                 errors.last_name?.message && (
@@ -68,8 +70,8 @@ export default function ContactInfoStep() {
             <TextField
               {...field}
               required
-              label="Email"
-              placeholder="mariorossi@example.com"
+              label={t("auth.email")}
+              placeholder={t("common.exampleEmailAddress")}
               error={!!errors.email}
               helperText={
                 errors.email?.message && (
@@ -89,8 +91,8 @@ export default function ContactInfoStep() {
             <MuiTelInput
               {...field}
               required
-              placeholder="321 454 2328"
-              label="Phone number"
+              placeholder={t("common.examplePhoneNumberPlain")}
+              label={t("partner.settings.phoneNumber")}
               defaultCountry="IT"
               onlyCountries={["IT"]}
               forceCallingCode

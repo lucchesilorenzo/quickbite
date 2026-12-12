@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Stack, TextField } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import { useForgotPassword } from "@/hooks/auth/useForgotPassword";
@@ -16,6 +17,7 @@ type ForgotPasswordFormProps = {
 export default function ForgotPasswordForm({
   setOpenForgotPasswordDialog,
 }: ForgotPasswordFormProps) {
+  const { t } = useTranslation();
   const { mutate: resetPassword, isPending: isSending } = useForgotPassword({
     setOpenForgotPasswordDialog,
   });
@@ -52,7 +54,7 @@ export default function ForgotPasswordForm({
             type="email"
             autoComplete="off"
             required
-            label="Email address"
+            label={t("forgotPassword.emailAddress")}
             error={!!errors.email}
             helperText={
               errors.email?.message && (
@@ -68,10 +70,10 @@ export default function ForgotPasswordForm({
       <Button
         type="submit"
         loading={isSubmitting || isSending}
-        loadingIndicator="Sending..."
+        loadingIndicator={t("forgotPassword.sending")}
         variant="contained"
       >
-        Send email
+        {t("forgotPassword.sendEmail")}
       </Button>
     </Stack>
   );

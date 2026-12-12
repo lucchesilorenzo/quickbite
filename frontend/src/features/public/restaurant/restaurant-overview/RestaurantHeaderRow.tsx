@@ -5,13 +5,15 @@ import InfoOutlineIcon from "@mui/icons-material/InfoOutline";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import StarIcon from "@mui/icons-material/Star";
 import { IconButton, Link, Skeleton, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import ServiceFeeDialog from "@/components/common/ServiceFeeDialog";
 import { useRestaurant } from "@/contexts/RestaurantProvider";
 import { useReviews } from "@/contexts/ReviewsProvider";
-import { formatCurrency } from "@/lib/utils/formatting.utils";
+import { formatCurrency, formatNumber } from "@/lib/utils/formatting.utils";
 
 export default function RestaurantHeaderRow() {
+  const { t } = useTranslation();
   const {
     restaurantData,
     setOpenRestaurantAboutDialog,
@@ -43,7 +45,7 @@ export default function RestaurantHeaderRow() {
           <StarIcon fontSize="small" color="disabled" />
 
           <Typography variant="body2" color="textSecondary">
-            N/A
+            {t("common.notAvailable")}
           </Typography>
         </Stack>
       )}
@@ -63,9 +65,11 @@ export default function RestaurantHeaderRow() {
               color="textPrimary"
               sx={{ fontWeight: 500, mr: 0.5 }}
             >
-              {reviewsData?.avg_rating?.toLocaleString("it-IT", {
-                maximumFractionDigits: 1,
-              }) || "N/A"}
+              {reviewsData?.avg_rating
+                ? formatNumber(reviewsData.avg_rating, {
+                    maximumFractionDigits: 1,
+                  })
+                : t("common.notAvailable")}
             </Typography>
 
             {reviewsData && reviewsData.count > 0 && (
@@ -85,7 +89,9 @@ export default function RestaurantHeaderRow() {
             <ShoppingBagOutlinedIcon fontSize="small" />
 
             <Typography component="span" variant="body2" color="textPrimary">
-              Min. {formatCurrency(restaurantData.data.min_amount)}
+              {t("restaurant.minOrder", {
+                amount: formatCurrency(restaurantData.data.min_amount),
+              })}
             </Typography>
           </Stack>
         </Stack>
@@ -99,7 +105,7 @@ export default function RestaurantHeaderRow() {
         <Typography component="span" variant="body2" color="textPrimary">
           {!isDeliveryFeeFree
             ? formatCurrency(restaurantData.data.delivery_fee)
-            : "Free"}
+            : t("common.free")}
         </Typography>
 
         <IconButton
@@ -118,7 +124,7 @@ export default function RestaurantHeaderRow() {
 
           <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
             <Typography component="span" variant="body2" color="textPrimary">
-              Service fee
+              {t("common.serviceFee")}
             </Typography>
 
             <Typography component="span" variant="body2" color="textPrimary">

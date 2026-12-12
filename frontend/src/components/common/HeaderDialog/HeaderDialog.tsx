@@ -16,6 +16,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import LanguageSwitchPicker from "../LanguageSwitchPicker";
@@ -23,6 +24,8 @@ import LanguageSwitchPicker from "../LanguageSwitchPicker";
 import { headerDialogOptions } from "@/lib/data/navigation.data";
 
 export default function HeaderDialog() {
+  const { t } = useTranslation();
+
   const [openHeaderDialog, setOpenHeaderDialog] = useState(false);
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
@@ -34,7 +37,7 @@ export default function HeaderDialog() {
 
         <IconButton
           color="inherit"
-          aria-label="menu"
+          aria-label={t("common.menu")}
           onClick={() => setOpenHeaderDialog(true)}
         >
           <MenuIcon />
@@ -50,11 +53,13 @@ export default function HeaderDialog() {
       >
         <Stack spacing={2} sx={{ p: 2 }}>
           <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-            <DialogTitle sx={{ p: 0, fontWeight: 700 }}>My Account</DialogTitle>
+            <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
+              {t("common.myAccount")}
+            </DialogTitle>
 
             <IconButton
               color="inherit"
-              aria-label="close"
+              aria-label={t("common.close")}
               onClick={() => setOpenHeaderDialog(false)}
               sx={{ p: 0 }}
             >
@@ -70,7 +75,7 @@ export default function HeaderDialog() {
               to="/customer/auth/login"
               onClick={() => setOpenHeaderDialog(false)}
             >
-              Log in
+              {t("auth.login")}
             </Button>
 
             <Button
@@ -79,7 +84,7 @@ export default function HeaderDialog() {
               to="/customer/auth/register"
               onClick={() => setOpenHeaderDialog(false)}
             >
-              Create an account
+              {t("auth.createAccount")}
             </Button>
           </Stack>
 
@@ -96,7 +101,7 @@ export default function HeaderDialog() {
                   <ListItemIcon>
                     <option.icon />
                   </ListItemIcon>
-                  <ListItemText primary={option.label} />
+                  <ListItemText primary={t(option.label)} />
                 </ListItemButton>
               </ListItem>
             ))}

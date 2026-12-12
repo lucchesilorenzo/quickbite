@@ -1,5 +1,6 @@
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { Button, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 type LocationSearchButtonProps = {
   fullAddress?: string;
@@ -10,6 +11,8 @@ export default function LocationSearchButton({
   fullAddress,
   setOpenLocationSearchDialog,
 }: LocationSearchButtonProps) {
+  const { t } = useTranslation();
+
   return (
     <Button
       variant="contained"
@@ -36,7 +39,7 @@ export default function LocationSearchButton({
           sx={{ fontWeight: "700" }}
           noWrap
         >
-          {fullAddress || "Search location"}
+          {fullAddress || t("area.searchLocation")}
         </Typography>
       </Stack>
     </Button>

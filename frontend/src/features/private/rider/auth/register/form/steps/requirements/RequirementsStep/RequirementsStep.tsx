@@ -1,18 +1,21 @@
 import { Box, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import RequirementCard from "../RequirementCard";
 
 import { requirements } from "@/features/private/rider/lib/data/register-wizard/requirements.data";
 
 export default function RequirementsStep() {
+  const { t } = useTranslation();
+
   return (
     <Box>
       <Typography variant="h5" sx={{ fontWeight: 600, mb: 1 }}>
-        Requirements
+        {t("rider.requirements.title")}
       </Typography>
 
       <Typography variant="body1" sx={{ mb: 3 }}>
-        To apply, you must meet the following requirements:
+        {t("rider.requirements.description")}
       </Typography>
 
       <Stack spacing={2}>

@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 
 import { GetRestaurant200 } from "@/api/backend/models";
@@ -31,6 +32,7 @@ const RestaurantContext = createContext<RestaurantContext | null>(null);
 export default function RestaurantProvider({
   children,
 }: RestaurantProviderProps) {
+  const { t, i18n } = useTranslation();
   const { restaurantSlug } = useParams();
 
   const {
@@ -53,9 +55,12 @@ export default function RestaurantProvider({
       restaurantData.data.name &&
       restaurantData.data.city
     ) {
-      document.title = `${restaurantData.data.name} restaurant menu in ${restaurantData.data.city} - Order from QuickBite`;
+      document.title = t("restaurant.documentTitle", {
+        name: restaurantData.data.name,
+        city: restaurantData.data.city,
+      });
     }
-  }, [restaurantData]);
+  }, [restaurantData, t, i18n.resolvedLanguage]);
 
   if (isRestaurantLoading) {
     return <Spinner />;

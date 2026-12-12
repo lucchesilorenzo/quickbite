@@ -7,6 +7,7 @@ import {
   Stack,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import EditOfferForm from "./EditOfferForm";
 
@@ -23,6 +24,7 @@ export default function EditOfferDialog({
   openEditOfferDialog,
   setOpenEditOfferDialog,
 }: EditOfferDialogProps) {
+  const { t } = useTranslation();
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
   return (
@@ -35,11 +37,13 @@ export default function EditOfferDialog({
     >
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>Edit offer</DialogTitle>
+          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
+            {t("partner.offers.editOffer")}
+          </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenEditOfferDialog(false)}
             sx={{ p: 0 }}
           >

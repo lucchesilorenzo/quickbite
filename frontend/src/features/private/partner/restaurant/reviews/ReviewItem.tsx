@@ -9,15 +9,18 @@ import {
   Typography,
 } from "@mui/material";
 import { blue } from "@mui/material/colors";
-import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 
 import { ReviewResource } from "@/api/backend/models";
+import { formatLocalizedDate } from "@/lib/utils/formatting.utils";
 
 type ReviewItemProps = {
   review: ReviewResource;
 };
 
 export default function ReviewItem({ review }: ReviewItemProps) {
+  const { t } = useTranslation();
+
   return (
     <Card variant="outlined">
       <CardContent sx={{ p: 2 }}>
@@ -27,7 +30,8 @@ export default function ReviewItem({ review }: ReviewItemProps) {
           </Typography>
 
           <Typography variant="body2" component="div" sx={{ fontWeight: 300 }}>
-            {review.created_at && format(review.created_at, "dd MMM yyyy")}
+            {review.created_at &&
+              formatLocalizedDate(review.created_at, "dd MMM yyyy")}
           </Typography>
         </Stack>
 
@@ -51,7 +55,9 @@ export default function ReviewItem({ review }: ReviewItemProps) {
               variant="body2"
               sx={{ color: blue[700], fontWeight: 500 }}
             >
-              Order # {review.order?.order_code}
+              {t("partner.reviews.orderNumber", {
+                code: review.order?.order_code,
+              })}
             </Typography>
           </Box>
         </Stack>

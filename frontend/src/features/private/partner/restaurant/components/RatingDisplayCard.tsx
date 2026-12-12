@@ -14,13 +14,17 @@ import {
 } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useReviews } from "@partner/contexts/ReviewsProvider";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+
+import { formatNumber } from "@/lib/utils/formatting.utils";
 
 type RatingDisplayCardProps = {
   type: "dashboard" | "reviews";
 };
 
 export default function RatingDisplayCard({ type }: RatingDisplayCardProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const { reviewsData, isLoadingReviews, reviewsError } = useReviews();
 
@@ -29,7 +33,7 @@ export default function RatingDisplayCard({ type }: RatingDisplayCardProps) {
       <CardContent sx={{ p: 2 }}>
         <Stack spacing={1}>
           <Typography variant="h6" sx={{ fontWeight: 600 }}>
-            Your overall rating
+            {t("partner.nav.reviews")}
           </Typography>
 
           {isLoadingReviews && (
@@ -60,9 +64,11 @@ export default function RatingDisplayCard({ type }: RatingDisplayCardProps) {
                     component="div"
                     sx={{ fontWeight: 700 }}
                   >
-                    {reviewsData?.avg_rating?.toLocaleString("it-IT", {
-                      maximumFractionDigits: 1,
-                    }) || "N/A"}
+                    {reviewsData?.avg_rating
+                      ? formatNumber(reviewsData.avg_rating, {
+                          maximumFractionDigits: 1,
+                        })
+                      : t("common.notAvailable")}
                   </Typography>
 
                   <Rating
@@ -86,7 +92,9 @@ export default function RatingDisplayCard({ type }: RatingDisplayCardProps) {
               </Stack>
 
               <Typography variant="body2" sx={{ mt: 1 }}>
-                Based on {reviewsData?.count} reviews
+                {t("partner.reviews.basedOnReviews", {
+                  count: reviewsData?.count,
+                })}
               </Typography>
             </Box>
           )}

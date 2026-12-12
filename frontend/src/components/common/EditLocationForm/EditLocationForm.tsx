@@ -3,6 +3,7 @@ import { Button, Stack, TextField } from "@mui/material";
 import { useNotifications } from "@toolpad/core/useNotifications";
 import axios from "axios";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import FormHelperTextError from "../FormHelperTextError";
@@ -23,6 +24,7 @@ type EditLocationFormProps = {
 export default function EditLocationForm({
   onCloseDialogs,
 }: EditLocationFormProps) {
+  const { t } = useTranslation();
   const { currentAddress, setCurrentAddress } = useAddress();
 
   const {
@@ -55,7 +57,7 @@ export default function EditLocationForm({
       );
       onCloseDialogs();
     } catch {
-      notifications.show("There was an error fetching your location.", {
+      notifications.show(t("common.errorFetchingLocation"), {
         key: "geolocation-error",
         severity: "error",
       });
@@ -66,7 +68,7 @@ export default function EditLocationForm({
     <Stack component="form" onSubmit={handleSubmit(onSubmit)} spacing={4}>
       <TextField
         {...register("house_number")}
-        label="Insert house number"
+        label={t("common.houseNumber")}
         variant="standard"
         error={!!errors.house_number}
         helperText={
@@ -81,9 +83,9 @@ export default function EditLocationForm({
         variant="contained"
         fullWidth
         loading={isSubmitting}
-        loadingIndicator="Confirming..."
+        loadingIndicator={t("common.confirming")}
       >
-        Confirm address
+        {t("common.confirmAddress")}
       </Button>
     </Stack>
   );

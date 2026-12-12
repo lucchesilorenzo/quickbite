@@ -3,28 +3,30 @@ import StoreOutlinedIcon from "@mui/icons-material/StoreOutlined";
 import WatchLaterOutlinedIcon from "@mui/icons-material/WatchLaterOutlined";
 import { Stack } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
+import { useTranslation } from "react-i18next";
 
 import MainCard from "../components/MainCard";
 
 export default function SettingsMainCards() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const cards = [
     {
-      title: "Fees",
-      description: "Set your delivery, service and minimum order fees",
+      title: t("partner.settings.fees"),
+      description: t("partner.settings.feesDescription"),
       icon: ShoppingBagOutlinedIcon,
       href: `/partner/restaurants/${restaurantData.data.id}/settings/fees`,
     },
     {
-      title: "Delivery times",
-      description: "Configure your delivery time slots and availability",
+      title: t("partner.settings.deliveryTimes"),
+      description: t("partner.settings.deliveryTimesDescription"),
       icon: WatchLaterOutlinedIcon,
       href: `/partner/restaurants/${restaurantData.data.id}/settings/delivery-times`,
     },
     {
-      title: "Restaurant info",
-      description: "Update your logo, contact info and details",
+      title: t("partner.settings.restaurantInfo"),
+      description: t("partner.settings.restaurantInfoDescription"),
       icon: StoreOutlinedIcon,
       href: `/partner/restaurants/${restaurantData.data.id}/settings/info`,
     },

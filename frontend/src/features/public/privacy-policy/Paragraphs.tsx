@@ -1,8 +1,13 @@
 import { Box, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
-import { privacyPolicy } from "@/lib/data/content.data";
+import { getPrivacyPolicy } from "@/lib/data/content.data";
 
 export default function Paragraphs() {
+  const { t } = useTranslation();
+
+  const privacyPolicy = getPrivacyPolicy(t);
+
   return (
     <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0 }}>
       {privacyPolicy.map(({ title, content }, titleIndex) => (

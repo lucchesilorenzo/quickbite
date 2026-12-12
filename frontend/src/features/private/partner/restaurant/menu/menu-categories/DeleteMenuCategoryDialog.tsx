@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useDeleteMenuCategory } from "@partner/hooks/restaurants/menu/categories/useDeleteMenuCategory";
+import { useTranslation } from "react-i18next";
 
 import { PartnerMenuCategoryResource } from "@/api/backend/models";
 
@@ -27,6 +28,7 @@ export default function DeleteMenuCategoryDialog({
   openDeleteMenuCategoryDialog,
   setOpenDeleteMenuCategoryDialog,
 }: DeleteMenuCategoryDialogProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const { mutate: deleteRestaurantMenuCategory, isPending: isDeleting } =
@@ -48,12 +50,12 @@ export default function DeleteMenuCategoryDialog({
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
           <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-            Delete menu category
+            {t("partner.menu.deleteMenuCategory")}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenDeleteMenuCategoryDialog(false)}
             sx={{ p: 0 }}
           >
@@ -62,22 +64,22 @@ export default function DeleteMenuCategoryDialog({
         </Stack>
 
         <DialogContent sx={{ p: 0 }}>
-          Are you sure you want to delete this menu category?
+          {t("partner.menu.areYouSureDeleteMenuCategory")}
         </DialogContent>
 
         <DialogActions>
           <Button onClick={() => setOpenDeleteMenuCategoryDialog(false)}>
-            Cancel
+            {t("common.cancel")}
           </Button>
 
           <Button
             onClick={() => deleteRestaurantMenuCategory()}
             disabled={isDeleting}
             loading={isDeleting}
-            loadingIndicator="Deleting..."
+            loadingIndicator={t("partner.menu.deleting")}
             autoFocus
           >
-            Confirm
+            {t("common.confirm")}
           </Button>
         </DialogActions>
       </Stack>

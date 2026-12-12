@@ -9,6 +9,7 @@ import {
   ListItemIcon,
   ListItemText,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import AddressInfoDialog from "./AddressInfoDialog";
 
@@ -16,6 +17,7 @@ import { useAuth } from "@/contexts/AuthProvider";
 import { formatAddress } from "@/lib/utils/formatting.utils";
 
 export default function AddressInfoItem() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { checkoutData, restaurantId } = useCheckout();
 
@@ -24,7 +26,7 @@ export default function AddressInfoItem() {
   const address =
     formatAddress(checkoutData[restaurantId].address_info) ||
     formatAddress(user) ||
-    "Complete address is required";
+    t("customer.checkout.completeAddressRequired");
 
   return (
     <>

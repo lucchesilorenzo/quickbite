@@ -16,6 +16,7 @@ import {
   editMenuItemFormSchema,
 } from "@partner/schemas/menu.schema";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import { MenuItemResource } from "@/api/backend/models";
 import AntSwitch from "@/components/common/AntSwitch";
@@ -31,6 +32,7 @@ export default function EditMenuItemForm({
   menuItem,
   setOpenEditMenuItemDialog,
 }: EditMenuItemFormProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const { mutate: updateMenuItem, isPending: isUpdating } = useUpdateMenuItem({
@@ -88,8 +90,8 @@ export default function EditMenuItemForm({
           <TextField
             {...field}
             required
-            label="Name"
-            placeholder="Enter menu item name"
+            label={t("partner.menu.name")}
+            placeholder={t("partner.menu.enterMenuItemName")}
             error={!!errors.name}
             helperText={
               errors.name?.message && (
@@ -110,8 +112,8 @@ export default function EditMenuItemForm({
             {...field}
             multiline
             rows={4}
-            label="Description"
-            placeholder="Enter menu item description"
+            label={t("partner.menu.description")}
+            placeholder={t("partner.menu.enterDescription")}
             error={!!errors.description}
             helperText={
               errors.description?.message && (
@@ -131,8 +133,8 @@ export default function EditMenuItemForm({
           <TextField
             {...field}
             required
-            label="Price"
-            placeholder="Enter menu item price"
+            label={t("partner.menu.price")}
+            placeholder={t("partner.menu.enterPrice")}
             error={!!errors.price}
             helperText={
               errors.price?.message && (
@@ -156,11 +158,11 @@ export default function EditMenuItemForm({
         render={({ field }) => (
           <FormControl error={!!errors.is_available}>
             <Typography variant="body2" color="textSecondary" sx={{ mb: 1 }}>
-              Is {menuItem.name} still available?
+              {t("partner.menu.isAvailable", { name: menuItem.name })}
             </Typography>
 
             <Stack direction="row" spacing={1}>
-              <Typography variant="body2">Yes/No</Typography>
+              <Typography variant="body2">{t("partner.menu.yesNo")}</Typography>
 
               <AntSwitch
                 {...field}
@@ -187,7 +189,7 @@ export default function EditMenuItemForm({
               tabIndex={-1}
               startIcon={<CloudUploadIcon />}
             >
-              Upload image
+              {t("partner.menu.uploadImage")}
               <VisuallyHiddenInput
                 type="file"
                 accept="image/*"
@@ -201,10 +203,10 @@ export default function EditMenuItemForm({
       <Button
         type="submit"
         loading={isSubmitting || isUpdating}
-        loadingIndicator="Editing..."
+        loadingIndicator={t("partner.menu.editing")}
         variant="contained"
       >
-        Edit menu item
+        {t("partner.menu.editMenuItem")}
       </Button>
     </Stack>
   );

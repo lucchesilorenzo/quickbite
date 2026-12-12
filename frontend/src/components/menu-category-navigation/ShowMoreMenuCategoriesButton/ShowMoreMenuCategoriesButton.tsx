@@ -3,6 +3,7 @@ import { useState } from "react";
 import FormatListBulletedIcon from "@mui/icons-material/FormatListBulleted";
 import { IconButton } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import MenuCategoryNavigationDialog from "@/components/menu-category-navigation/MenuCategoryNavigationDialog";
 import { MenuNavigationCategory } from "@/types/menu.types";
@@ -16,6 +17,8 @@ export default function ShowMoreMenuCategoriesButton({
   menuCategories,
   onSlideClick,
 }: ShowMoreMenuCategoriesButtonProps) {
+  const { t } = useTranslation();
+
   const [
     openMenuCategoryNavigationDialog,
     setOpenMenuCategoryNavigationDialog,
@@ -25,6 +28,7 @@ export default function ShowMoreMenuCategoriesButton({
     <>
       <IconButton
         onClick={() => setOpenMenuCategoryNavigationDialog(true)}
+        aria-label={t("restaurant.menuCategories")}
         color="inherit"
         sx={{
           bgcolor: grey[200],
@@ -40,7 +44,7 @@ export default function ShowMoreMenuCategoriesButton({
       <MenuCategoryNavigationDialog
         menuCategories={menuCategories}
         openMenuCategoryNavigationDialog={openMenuCategoryNavigationDialog}
-        title="Menu categories"
+        title={t("restaurant.menuCategories")}
         setOpenMenuCategoryNavigationDialog={
           setOpenMenuCategoryNavigationDialog
         }

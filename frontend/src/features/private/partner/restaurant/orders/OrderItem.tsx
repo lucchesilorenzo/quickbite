@@ -9,20 +9,24 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
-import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 
 import UpdateOrderStatusButton from "./UpdateOrderStatusButton";
 import ViewOrderDialog from "./ViewOrderDialog";
 
 import { OrderResource } from "@/api/backend/models";
 import OrderStatusBadge from "@/components/common/OrderStatusBadge";
-import { formatCurrency } from "@/lib/utils/formatting.utils";
+import {
+  formatCurrency,
+  formatLocalizedDate,
+} from "@/lib/utils/formatting.utils";
 
 type OrderItemProps = {
   order: OrderResource;
 };
 
 export default function OrderItem({ order }: OrderItemProps) {
+  const { t } = useTranslation();
   const [openViewOrderDialog, setOpenViewOrderDialog] = useState(false);
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
@@ -47,7 +51,7 @@ export default function OrderItem({ order }: OrderItemProps) {
                 variant={isMobile ? "body1" : "h6"}
                 sx={{ fontWeight: 700 }}
               >
-                Order # {order.order_code}
+                {t("partner.orders.orderNumber", { code: order.order_code })}
               </Typography>
 
               <OrderStatusBadge orderStatus={order.status} />
@@ -60,7 +64,16 @@ export default function OrderItem({ order }: OrderItemProps) {
 
               <Typography variant="body2">
                 {order.created_at &&
-                  format(new Date(order.created_at), "d MMMM yyyy 'at' HH:mm")}
+                  t("common.dateAt", {
+                    date: formatLocalizedDate(
+                      new Date(order.created_at),
+                      "d MMMM yyyy",
+                    ),
+                    time: formatLocalizedDate(
+                      new Date(order.created_at),
+                      "HH:mm",
+                    ),
+                  })}
               </Typography>
 
               <Typography variant="body2" gutterBottom>
@@ -81,13 +94,15 @@ export default function OrderItem({ order }: OrderItemProps) {
           sx={{ justifyContent: isMobile ? "space-between" : "" }}
         >
           <Button
-            aria-label={`View details for order ${order.order_code}`}
+            aria-label={t("partner.orders.viewDetails", {
+              code: order.order_code,
+            })}
             variant="contained"
             color="success"
             onClick={() => setOpenViewOrderDialog(true)}
             fullWidth
           >
-            View order
+            {t("partner.orders.viewOrder")}
           </Button>
 
           <UpdateOrderStatusButton order={order} />

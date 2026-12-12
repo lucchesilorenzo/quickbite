@@ -19,6 +19,7 @@ import {
 } from "@/features/private/shared/lib/data/job-posts.data";
 import { vehicles } from "@/features/private/shared/lib/data/vehicles.data";
 import env from "@/lib/env";
+import i18n from "@/lib/i18n";
 
 vi.mock("@partner/contexts/RestaurantProvider", () => ({
   useRestaurant: vi.fn(),
@@ -28,7 +29,7 @@ vi.mock("../job-description-editor/JobPostEditor", () => ({
   default: ({ value, onChange, setValue, descriptionError }: any) => (
     <div>
       <textarea
-        aria-label="description"
+        aria-label={i18n.t("partner.menu.description")}
         role="textbox"
         value={value || ""}
         onChange={(e) => {
@@ -37,7 +38,7 @@ vi.mock("../job-description-editor/JobPostEditor", () => ({
         }}
       />
 
-      {descriptionError && <div role="alert">{descriptionError}</div>}
+      {descriptionError && <div role="alert">{i18n.t(descriptionError)}</div>}
     </div>
   ),
 }));
@@ -108,7 +109,9 @@ describe("EditJobPostForm", () => {
 
             if (employmentTypeLabel) {
               await user.click(
-                screen.getByRole("option", { name: employmentTypeLabel }),
+                screen.getByRole("option", {
+                  name: i18n.t(employmentTypeLabel),
+                }),
               );
             }
           }
@@ -122,7 +125,7 @@ describe("EditJobPostForm", () => {
 
             if (vehicleTypeLabel) {
               await user.click(
-                screen.getByRole("option", { name: vehicleTypeLabel }),
+                screen.getByRole("option", { name: i18n.t(vehicleTypeLabel) }),
               );
             }
           }
@@ -140,7 +143,7 @@ describe("EditJobPostForm", () => {
 
             if (statusLabel) {
               await user.click(
-                screen.getByRole("option", { name: statusLabel }),
+                screen.getByRole("option", { name: i18n.t(statusLabel) }),
               );
             }
           }
@@ -201,16 +204,18 @@ describe("EditJobPostForm", () => {
 
     if (employmentTypeLabel) {
       expect(inputs.employmentType).toHaveTextContent(
-        employmentTypeLabel.toString(),
+        i18n.t(employmentTypeLabel).toString(),
       );
     }
 
     if (vehicleTypeLabel) {
-      expect(inputs.vehicleType).toHaveTextContent(vehicleTypeLabel.toString());
+      expect(inputs.vehicleType).toHaveTextContent(
+        i18n.t(vehicleTypeLabel).toString(),
+      );
     }
 
     if (statusLabel) {
-      expect(inputs.status).toHaveTextContent(statusLabel.toString());
+      expect(inputs.status).toHaveTextContent(i18n.t(statusLabel).toString());
     }
 
     if (jobPostResponse.data.salary) {
@@ -230,7 +235,9 @@ describe("EditJobPostForm", () => {
     await user.click(employmentType);
 
     employmentTypes.forEach(({ label }) => {
-      expect(screen.getByRole("option", { name: label })).toBeInTheDocument();
+      expect(
+        screen.getByRole("option", { name: i18n.t(label) }),
+      ).toBeInTheDocument();
     });
   });
 
@@ -241,7 +248,9 @@ describe("EditJobPostForm", () => {
     await user.click(vehicleType);
 
     vehicles.forEach(({ label }) => {
-      expect(screen.getByRole("option", { name: label })).toBeInTheDocument();
+      expect(
+        screen.getByRole("option", { name: i18n.t(label) }),
+      ).toBeInTheDocument();
     });
   });
 

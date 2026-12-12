@@ -8,6 +8,7 @@ import JobPostDetails from "./JobPostDetails";
 import { JobPostResource } from "@/api/backend/models";
 import { employmentTypes } from "@/features/private/shared/lib/data/job-posts.data";
 import { vehicles } from "@/features/private/shared/lib/data/vehicles.data";
+import i18n from "@/lib/i18n";
 
 vi.mock("../JobPostDescription", () => ({
   default: () => <div data-testid="job-post-description" />,
@@ -85,10 +86,10 @@ describe("JobPostDetails", () => {
         within(jobPostDetails).queryByText(/\/ year/i),
       ).not.toBeInTheDocument();
       expect(
-        within(jobPostDetails).getByText(employmentType!),
+        within(jobPostDetails).getByText(i18n.t(employmentType!)),
       ).toBeInTheDocument();
       expect(
-        within(jobPostDetails).getByText(vehicleType!),
+        within(jobPostDetails).getByText(i18n.t(vehicleType!)),
       ).toBeInTheDocument();
       expect(
         within(jobPostDetails).getByTestId("job-post-description"),

@@ -6,6 +6,7 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Stack, TextField } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 
@@ -16,6 +17,8 @@ type OrderNotesFormProps = {
 export default function OrderNotesForm({
   setOpenOrderNotesDialog,
 }: OrderNotesFormProps) {
+  const { t } = useTranslation();
+
   const { checkoutData, restaurantId, setCheckoutData } = useCheckout();
 
   const {
@@ -56,8 +59,8 @@ export default function OrderNotesForm({
             {...field}
             multiline
             autoComplete="off"
-            label="Add a note (optional)"
-            placeholder='For example: "Very spicy, please" or "Leave the order on the porch".'
+            label={t("customer.checkout.addNote")}
+            placeholder={t("customer.checkout.notePlaceholder")}
             maxRows={4}
             error={!!errors.notes}
             helperText={
@@ -74,10 +77,10 @@ export default function OrderNotesForm({
       <Button
         type="submit"
         loading={isSubmitting}
-        loadingIndicator="Saving..."
+        loadingIndicator={t("common.saving")}
         variant="contained"
       >
-        Save
+        {t("common.save")}
       </Button>
     </Stack>
   );

@@ -12,6 +12,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
+import { Trans, useTranslation } from "react-i18next";
 
 import { CartItemResource, MenuItemResource } from "@/api/backend/models";
 import { useRestaurant } from "@/contexts/RestaurantProvider";
@@ -31,6 +32,7 @@ export default function MenuItemInfoDialog({
   setOpenMenuItemDialog,
   setOpenMenuItemInfoDialog,
 }: MenuItemInfoDialogProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
@@ -51,7 +53,7 @@ export default function MenuItemInfoDialog({
             <Stack direction="row" spacing={2}>
               <IconButton
                 color="inherit"
-                aria-label="close"
+                aria-label={t("common.close")}
                 onClick={() => {
                   setOpenMenuItemInfoDialog(false);
                   setOpenMenuItemDialog(true);
@@ -66,7 +68,7 @@ export default function MenuItemInfoDialog({
                 variant={isMobile ? "h6" : "h5"}
                 sx={{ p: 0, fontWeight: 700 }}
               >
-                Item Info
+                {t("restaurant.itemInfo")}
               </DialogTitle>
             </Stack>
           )}
@@ -81,16 +83,19 @@ export default function MenuItemInfoDialog({
             </Typography>
 
             <Typography component="div">
-              If you have a food allergy or intolerance (or someone you're
-              ordering for has), phone the restaurant on{" "}
-              <Link
-                href={`tel:${restaurantData.data.phone_number}`}
-                color="inherit"
-                sx={{ textDecoration: "underline" }}
-              >
-                {restaurantData.data.phone_number}
-              </Link>
-              . Do not order if you cannot get the allergy information you need.
+              <Trans
+                i18nKey="restaurant.allergyWarning"
+                values={{ phone: restaurantData.data.phone_number }}
+                components={{
+                  phone: (
+                    <Link
+                      href={`tel:${restaurantData.data.phone_number}`}
+                      color="inherit"
+                      sx={{ textDecoration: "underline" }}
+                    />
+                  ),
+                }}
+              />
             </Typography>
           </DialogContent>
 
@@ -103,7 +108,7 @@ export default function MenuItemInfoDialog({
                 setOpenMenuItemDialog(true);
               }}
             >
-              Close
+              {t("common.close")}
             </Button>
           </DialogActions>
         </Stack>
@@ -133,12 +138,12 @@ export default function MenuItemInfoDialog({
                 variant={isMobile ? "h6" : "h5"}
                 sx={{ p: 0, fontWeight: 700 }}
               >
-                Do you have a food allergy?
+                {t("restaurant.foodAllergyQuestion")}
               </DialogTitle>
 
               <IconButton
                 color="inherit"
-                aria-label="close"
+                aria-label={t("common.close")}
                 onClick={() => setOpenMenuItemInfoDialog(false)}
                 sx={{ p: 0 }}
               >
@@ -149,16 +154,19 @@ export default function MenuItemInfoDialog({
 
           <DialogContent sx={{ p: 0 }}>
             <Typography component="div">
-              If you have a food allergy or intolerance (or someone you're
-              ordering for has), phone the restaurant on{" "}
-              <Link
-                href={`tel:${restaurantData.data.phone_number}`}
-                color="inherit"
-                sx={{ textDecoration: "underline" }}
-              >
-                {restaurantData.data.phone_number}
-              </Link>
-              . Do not order if you cannot get the allergy information you need.
+              <Trans
+                i18nKey="restaurant.allergyWarning"
+                values={{ phone: restaurantData.data.phone_number }}
+                components={{
+                  phone: (
+                    <Link
+                      href={`tel:${restaurantData.data.phone_number}`}
+                      color="inherit"
+                      sx={{ textDecoration: "underline" }}
+                    />
+                  ),
+                }}
+              />
             </Typography>
           </DialogContent>
 
@@ -168,7 +176,7 @@ export default function MenuItemInfoDialog({
               fullWidth
               onClick={() => setOpenMenuItemInfoDialog(false)}
             >
-              Close
+              {t("common.close")}
             </Button>
           </DialogActions>
         </Stack>

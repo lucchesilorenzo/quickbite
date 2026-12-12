@@ -6,10 +6,14 @@ import {
   Text,
   View,
 } from "@react-pdf/renderer";
-import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 
 import { OrderResource } from "@/api/backend/models";
-import { formatCurrency } from "@/lib/utils/formatting.utils";
+import i18n from "@/lib/i18n";
+import {
+  formatCurrency,
+  formatLocalizedDate,
+} from "@/lib/utils/formatting.utils";
 
 type OrderReceiptToPDFProps = {
   order: OrderResource;
@@ -20,13 +24,18 @@ export default function OrderReceiptToPDF({
   order,
   base64Logo,
 }: OrderReceiptToPDFProps) {
+  const { t } = useTranslation();
+
   const paymentMethod =
     order.payment_method === "cash"
-      ? order.payment_method
+      ? t("checkout.cash")
       : order.payment_method_type;
 
   return (
-    <Document language="en" title={`Order # ${order.order_code} Receipt`}>
+    <Document
+      language={i18n.resolvedLanguage}
+      title={t("viewOrder.orderReceipt", { code: order.order_code })}
+    >
       <Page size="A4" style={styles.page}>
         {/* Header */}
         <View style={styles.section}>
@@ -35,34 +44,47 @@ export default function OrderReceiptToPDF({
             <Text style={styles.subtitle}>{order.restaurant?.name}</Text>
           </View>
 
-          <Text>Address: {order.restaurant?.full_address}</Text>
-          <Text>Email: {order.restaurant?.email}</Text>
+          <Text>
+            {t("viewOrder.address")}: {order.restaurant?.full_address}
+          </Text>
+          <Text>
+            {t("viewOrder.email")}: {order.restaurant?.email}
+          </Text>
         </View>
 
         {/* Order Info */}
         <View style={styles.section}>
-          <Text style={styles.subtitle}>Order # {order.order_code}</Text>
-
-          <Text>
-            Customer: {order.first_name} {order.last_name}
+          <Text style={styles.subtitle}>
+            {t("viewOrder.orderReceipt", { code: order.order_code })}
           </Text>
 
           <Text>
-            Delivery time:{" "}
-            {format(new Date(order.delivery_time), "dd/MM/yyyy, HH:mm")}
+            {t("viewOrder.customer")}: {order.first_name} {order.last_name}
+          </Text>
+
+          <Text>
+            {t("customer.checkout.deliveryTime")}:{" "}
+            {formatLocalizedDate(
+              new Date(order.delivery_time),
+              "dd/MM/yyyy, HH:mm",
+            )}
           </Text>
 
           <View style={{ flexDirection: "row", gap: 2 }}>
-            <Text>Payment method:</Text>
+            <Text>{t("customer.checkout.payment")}:</Text>
             <Text style={{ textTransform: "capitalize" }}>{paymentMethod}</Text>
           </View>
 
-          {order.notes && <Text>Notes: {order.notes}</Text>}
+          {order.notes && (
+            <Text>
+              {t("viewOrder.notes")}: {order.notes}
+            </Text>
+          )}
         </View>
 
         {/* Items */}
         <View style={styles.section}>
-          <Text style={styles.subtitle}>Your items</Text>
+          <Text style={styles.subtitle}>{t("common.items")}</Text>
 
           {(order.order_items ?? []).map((item) => (
             <View key={item.id} style={styles.itemRow}>
@@ -77,32 +99,32 @@ export default function OrderReceiptToPDF({
 
         {/* Fees and Totals */}
         <View style={styles.section}>
-          <Text style={styles.subtitle}>Fees and discounts</Text>
+          <Text style={styles.subtitle}>{t("viewOrder.feesAndDiscounts")}</Text>
 
           <View style={styles.row}>
-            <Text>Subtotal</Text>
+            <Text>{t("common.subtotal")}</Text>
             <Text>{formatCurrency(order.subtotal)}</Text>
           </View>
 
           <View style={styles.row}>
-            <Text>Delivery fee</Text>
+            <Text>{t("common.deliveryFee")}</Text>
             <Text>
               {order.delivery_fee > 0
                 ? formatCurrency(order.delivery_fee)
-                : "Free"}
+                : t("common.free")}
             </Text>
           </View>
 
           {order.service_fee > 0 && (
             <View style={styles.row}>
-              <Text>Service fee</Text>
+              <Text>{t("common.serviceFee")}</Text>
               <Text>{formatCurrency(order.service_fee)}</Text>
             </View>
           )}
 
           {order.discount > 0 && (
             <View style={styles.row}>
-              <Text>Discount</Text>
+              <Text>{t("viewOrder.discount")}</Text>
               <Text>-{formatCurrency(order.discount)}</Text>
             </View>
           )}
@@ -112,7 +134,7 @@ export default function OrderReceiptToPDF({
 
         {/* Total */}
         <View style={styles.row}>
-          <Text style={styles.bold}>Total</Text>
+          <Text style={styles.bold}>{t("common.total")}</Text>
           <Text style={styles.bold}>{formatCurrency(order.total)}</Text>
         </View>
       </Page>

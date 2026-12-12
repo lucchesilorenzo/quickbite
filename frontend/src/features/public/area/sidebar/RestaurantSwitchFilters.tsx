@@ -1,13 +1,16 @@
 import { Stack, Switch, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 const switchFilters = [
-  { label: "Open Now", key: "open_now" },
-  { label: "New", key: "new" },
-  { label: "Free Delivery", key: "free_delivery" },
+  { label: "area.openNow", key: "open_now" },
+  { label: "area.newBadge", key: "new" },
+  { label: "area.freeDelivery", key: "free_delivery" },
 ];
 
 export default function RestaurantSwitchFilters() {
+  const { t } = useTranslation();
+
   const [searchParams, setSearchParams] = useSearchParams();
 
   const currentFilters = searchParams.getAll("filter");
@@ -37,7 +40,7 @@ export default function RestaurantSwitchFilters() {
           sx={{ alignItems: "center", justifyContent: "space-between" }}
         >
           <Typography component="span" variant="h6" sx={{ fontWeight: 700 }}>
-            {filter.label}
+            {t(filter.label)}
           </Typography>
 
           <Switch

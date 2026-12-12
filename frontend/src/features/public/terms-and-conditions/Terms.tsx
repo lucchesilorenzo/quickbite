@@ -1,8 +1,13 @@
 import { Box, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
-import { termsOfService } from "@/lib/data/content.data";
+import { getTermsOfService } from "@/lib/data/content.data";
 
 export default function Terms() {
+  const { t } = useTranslation();
+
+  const termsOfService = getTermsOfService(t);
+
   return (
     <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0 }}>
       {termsOfService.map(({ title, content }, titleIndex) => (

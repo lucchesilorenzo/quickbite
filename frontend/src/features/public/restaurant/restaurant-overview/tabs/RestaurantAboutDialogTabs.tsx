@@ -5,6 +5,7 @@ import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
 import { useMediaQuery } from "@mui/material";
 import Tab from "@mui/material/Tab";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import InfoTab from "./info/InfoTab";
@@ -17,6 +18,7 @@ import { restaurantTabs } from "@/lib/data/restaurants.data";
 import { RestaurantTab } from "@/types/restaurants/restaurant.types";
 
 export default function RestaurantAboutDialogTabs() {
+  const { t } = useTranslation();
   const { tabToOpen, setTabToOpen } = useRestaurant();
   const { offersData } = useOffers();
 
@@ -53,7 +55,7 @@ export default function RestaurantAboutDialogTabs() {
     <TabContext value={tabToOpen}>
       <TabList
         onChange={handleChange}
-        aria-label="Restaurant About Tabs"
+        aria-label={t("restaurant.about.ariaLabel")}
         textColor="inherit"
         sx={{
           ".MuiTabs-indicator": {
@@ -61,10 +63,10 @@ export default function RestaurantAboutDialogTabs() {
           },
         }}
       >
-        <Tab label="Reviews" value="reviews" />
-        <Tab label="Info" value="info" />
+        <Tab label={t("restaurant.about.reviews")} value="reviews" />
+        <Tab label={t("restaurant.about.info")} value="info" />
         {offersData && offersData.data.length > 0 && (
-          <Tab label="Offers" value="offers" />
+          <Tab label={t("restaurant.about.offers")} value="offers" />
         )}
       </TabList>
 

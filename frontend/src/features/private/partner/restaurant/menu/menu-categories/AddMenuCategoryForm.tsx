@@ -7,6 +7,7 @@ import {
   addMenuCategoryFormSchema,
 } from "@partner/schemas/menu.schema";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 
@@ -17,6 +18,7 @@ type AddMenuCategoryFormProps = {
 export default function AddMenuCategoryForm({
   setOpenAddMenuCategoryDialog,
 }: AddMenuCategoryFormProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const { mutate: createMenuCategory, isPending: isCreating } =
@@ -56,8 +58,8 @@ export default function AddMenuCategoryForm({
           <TextField
             {...field}
             required
-            label="Name"
-            placeholder="Enter menu category name"
+            label={t("partner.menu.name")}
+            placeholder={t("partner.menu.enterMenuCategoryName")}
             error={!!errors.name}
             helperText={
               errors.name?.message && (
@@ -78,8 +80,8 @@ export default function AddMenuCategoryForm({
             {...field}
             multiline
             minRows={3}
-            label="Description"
-            placeholder="Enter menu category description"
+            label={t("partner.menu.description")}
+            placeholder={t("partner.menu.enterDescription")}
             error={!!errors.description}
             helperText={
               errors.description?.message && (
@@ -95,10 +97,10 @@ export default function AddMenuCategoryForm({
       <Button
         type="submit"
         loading={isSubmitting || isCreating}
-        loadingIndicator="Saving..."
+        loadingIndicator={t("common.saving")}
         variant="contained"
       >
-        Save
+        {t("common.save")}
       </Button>
     </Stack>
   );

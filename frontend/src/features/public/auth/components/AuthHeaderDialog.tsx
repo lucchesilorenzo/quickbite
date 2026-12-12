@@ -18,6 +18,7 @@ import Stack from "@mui/material/Stack";
 import { grey } from "@mui/material/colors";
 import { useLogout as usePartnerLogout } from "@partner/hooks/auth/useLogout";
 import { useLogout as useRiderLogout } from "@rider/hooks/auth/useLogout";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import { useAuth } from "@/contexts/AuthProvider";
@@ -25,6 +26,7 @@ import { useMultiCart } from "@/contexts/MultiCartProvider";
 import { isCustomer, isPartner, isRider } from "@/lib/utils/auth.utils";
 
 export default function AuthHeaderDialog() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { emptyCarts } = useMultiCart();
 
@@ -79,7 +81,11 @@ export default function AuthHeaderDialog() {
 
   return (
     <>
-      <IconButton color="inherit" aria-label="menu" onClick={handleMainDialog}>
+      <IconButton
+        color="inherit"
+        aria-label={t("common.menu")}
+        onClick={handleMainDialog}
+      >
         <MenuIcon />
       </IconButton>
 
@@ -100,7 +106,7 @@ export default function AuthHeaderDialog() {
 
             <IconButton
               color="inherit"
-              aria-label="close"
+              aria-label={t("common.close")}
               onClick={handleCloseDialog}
               sx={{ p: 0, alignSelf: "flex-start" }}
             >
@@ -114,7 +120,7 @@ export default function AuthHeaderDialog() {
                 <ListItemIcon sx={{ color: grey[900] }}>
                   <PowerSettingsNewIcon />
                 </ListItemIcon>
-                <ListItemText primary="Log out" />
+                <ListItemText primary={t("authDialog.logOut")} />
               </ListItemButton>
             </ListItem>
           </List>

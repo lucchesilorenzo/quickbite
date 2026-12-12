@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
 import { Box, CircularProgress, Stack, useMediaQuery } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 
 import RestaurantCard from "./RestaurantCard";
@@ -10,6 +11,7 @@ import SimpleHeadingWithDialog from "@/components/common/SimpleHeadingWithDialog
 import { useRestaurants } from "@/contexts/RestaurantsProvider";
 
 export default function RestaurantsList() {
+  const { t } = useTranslation();
   const {
     restaurantsData,
     totalRestaurants,
@@ -30,10 +32,10 @@ export default function RestaurantsList() {
   return (
     <Stack>
       <SimpleHeadingWithDialog
-        headingText={`Order from ${totalRestaurants} restaurants`}
-        content="Search results are based on a variety of different factors to give you the best experience. Want to know how it works?"
-        title="Our search results"
-        actionText="Find out more"
+        headingText={t("area.orderFrom", { count: totalRestaurants })}
+        content={t("area.searchResultsDescription")}
+        title={t("area.ourSearchResults")}
+        actionText={t("area.findOutMore")}
       />
 
       <Stack spacing={2} component="ul" sx={{ listStyle: "none", pl: 0 }}>

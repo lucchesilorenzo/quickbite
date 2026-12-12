@@ -4,6 +4,7 @@ import { Box, MobileStepper as MuiMobileStepper, Stack } from "@mui/material";
 import Button from "@mui/material/Button";
 import { TRegisterFormSchema } from "@rider/schemas/auth.schema";
 import { useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import AccountSecurityStep from "../../steps/account-security/AccountSecurityStep";
 import FinishYourRegistrationStep from "../../steps/finish-your-registration/FinishYourRegistrationStep";
@@ -29,6 +30,7 @@ export default function MobileStepper({
   onBack,
   onSubmit,
 }: MobileStepperProps) {
+  const { t } = useTranslation();
   const {
     handleSubmit,
     formState: { isSubmitting },
@@ -51,7 +53,7 @@ export default function MobileStepper({
             onClick={onNext}
             disabled={isLastStep}
           >
-            Next
+            {t("common.next")}
           </Button>
         }
         backButton={
@@ -61,7 +63,7 @@ export default function MobileStepper({
             onClick={onBack}
             disabled={activeStep === 0}
           >
-            Back
+            {t("common.back")}
           </Button>
         }
       />
@@ -88,9 +90,9 @@ export default function MobileStepper({
               size="large"
               sx={{ px: 5, fontWeight: 700 }}
               loading={isPending}
-              loadingIndicator="Submitting..."
+              loadingIndicator={t("rider.register.submitting")}
             >
-              Submit
+              {t("rider.register.submit")}
             </Button>
           </Box>
         )}

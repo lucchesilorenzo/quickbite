@@ -12,47 +12,47 @@ export const addJobPostFormSchema = z.object({
   title: z
     .string()
     .trim()
-    .min(1, "Please fill out your job post title.")
-    .max(50, "Job post title is too long."),
+    .min(1, "validation.fillJobPostTitle")
+    .max(50, "validation.jobPostTitleTooLong"),
   description_html: z.string(),
   description_text: z
     .string()
     .trim()
-    .min(1, "Please fill out your job post description.")
-    .max(2000, "Description is too long."),
+    .min(1, "validation.fillJobPostDescription")
+    .max(2000, "validation.descriptionTooLong"),
   employment_type: z
     .enum(
       employmentTypes.map((type) => type.value),
       {
-        error: "The option you selected is not valid.",
+        error: "validation.invalidOption",
       },
     )
     .or(z.literal(""))
     .refine((data) => data !== "", {
-      error: "Please select an employment type.",
+      error: "validation.selectEmploymentType",
     }),
   vehicle_type: z
     .enum(
       vehicles.map((type) => type.value),
       {
-        error: "The option you selected is not valid.",
+        error: "validation.invalidOption",
       },
     )
     .or(z.literal(""))
     .refine((data) => data !== "", {
-      error: "Please select a vehicle type.",
+      error: "validation.selectVehicleType",
     }),
   salary: z
     .string()
     .trim()
     .refine(
       (data) => data === "" || (!isNaN(Number(data)) && Number(data) > 0),
-      "Salary must be a valid number.",
+      "validation.salaryValidNumber",
     )
     .transform((data) => (data === "" ? null : Number(data)))
     .refine(
       (data) => data === null || (data >= MIN_SALARY && data <= MAX_SALARY),
-      "Salary must be between €10,000 and €100,000 per year.",
+      "validation.salaryRange",
     ),
 });
 
@@ -63,7 +63,7 @@ export const editJobPostFormSchema = z.object({
     z.enum(
       jobPostStatuses.map((status) => status.value),
       {
-        error: "The option you selected is not valid.",
+        error: "validation.invalidOption",
       },
     ),
   ),

@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useDeleteOffer } from "@partner/hooks/restaurants/offers/useDeleteOffer";
+import { useTranslation } from "react-i18next";
 
 import { OfferResource } from "@/api/backend/models";
 
@@ -25,6 +26,7 @@ export default function DeleteOfferDialog({
   openDeleteOfferDialog,
   setOpenDeleteOfferDialog,
 }: DeleteOfferDialogProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const { mutate: deleteOffer, isPending: isDeleting } = useDeleteOffer({
@@ -49,11 +51,13 @@ export default function DeleteOfferDialog({
     >
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>Delete offer</DialogTitle>
+          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
+            {t("partner.offers.deleteOffer")}
+          </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenDeleteOfferDialog(false)}
             sx={{ p: 0 }}
           >
@@ -62,22 +66,22 @@ export default function DeleteOfferDialog({
         </Stack>
 
         <DialogContent sx={{ p: 0 }}>
-          Are you sure you want to delete this offer?
+          {t("partner.offers.areYouSureDeleteOffer")}
         </DialogContent>
 
         <DialogActions>
           <Button onClick={() => setOpenDeleteOfferDialog(false)}>
-            Cancel
+            {t("common.cancel")}
           </Button>
 
           <Button
             onClick={handleDeleteOffer}
             disabled={isDeleting}
             loading={isDeleting}
-            loadingIndicator="Deleting..."
+            loadingIndicator={t("partner.offers.deleting")}
             autoFocus
           >
-            Confirm
+            {t("common.confirm")}
           </Button>
         </DialogActions>
       </Stack>

@@ -7,6 +7,7 @@ import {
   Stack,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import EditProfileContainer from "./profile/EditProfileContainer";
@@ -18,6 +19,7 @@ type PersonalInfoDialogProps = {
 export default function PersonalInfoDialog({
   openPersonalInfoDialog,
 }: PersonalInfoDialogProps) {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   function handleCloseDialog() {
@@ -48,7 +50,7 @@ export default function PersonalInfoDialog({
         <Stack direction="row" spacing={2}>
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={handleGoBack}
             sx={{ p: 0 }}
           >
@@ -60,7 +62,7 @@ export default function PersonalInfoDialog({
             variant={isMobile ? "h6" : "h5"}
             sx={{ p: 0, fontWeight: 700 }}
           >
-            Edit profile
+            {t("customer.header.viewProfile")}
           </DialogTitle>
         </Stack>
 

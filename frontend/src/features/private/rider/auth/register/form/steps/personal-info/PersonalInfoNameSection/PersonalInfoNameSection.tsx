@@ -1,10 +1,12 @@
 import { Box, Stack, TextField, Typography } from "@mui/material";
 import { TRegisterFormSchema } from "@rider/schemas/auth.schema";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 
 export default function PersonalInfoNameSection() {
+  const { t } = useTranslation();
   const {
     control,
     formState: { errors },
@@ -13,7 +15,7 @@ export default function PersonalInfoNameSection() {
   return (
     <Box>
       <Typography variant="h5" sx={{ fontWeight: 600, mb: 3 }}>
-        What's your name?
+        {t("rider.register.whatsYourName")}
       </Typography>
 
       <Stack spacing={4}>
@@ -25,8 +27,8 @@ export default function PersonalInfoNameSection() {
               {...field}
               required
               autoComplete="off"
-              label="First name"
-              placeholder="eg. Mario"
+              label={t("auth.name")}
+              placeholder={t("common.exampleFirstName")}
               error={!!errors.first_name}
               helperText={
                 errors.first_name?.message && (
@@ -46,8 +48,8 @@ export default function PersonalInfoNameSection() {
             <TextField
               {...field}
               required
-              label="Last name"
-              placeholder="eg. Rossi"
+              label={t("auth.lastName")}
+              placeholder={t("common.exampleLastName")}
               error={!!errors.last_name}
               helperText={
                 errors.last_name?.message && (

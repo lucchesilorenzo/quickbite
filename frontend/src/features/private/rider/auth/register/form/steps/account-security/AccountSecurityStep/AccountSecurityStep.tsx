@@ -12,12 +12,14 @@ import {
 } from "@mui/material";
 import { TRegisterFormSchema } from "@rider/schemas/auth.schema";
 import { Controller, useFormContext, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import PasswordStrengthIndicator from "@/components/common/PasswordStrengthIndicator";
 import { calculatePasswordStrength } from "@/lib/utils/validation.utils";
 
 export default function AccountSecurityStep() {
+  const { t } = useTranslation();
   const {
     control,
     formState: { errors },
@@ -36,7 +38,7 @@ export default function AccountSecurityStep() {
         variant="h5"
         sx={{ textAlign: "center", fontWeight: 600, mb: 3 }}
       >
-        Choose a password to secure your account
+        {t("rider.register.choosePassword")}
       </Typography>
 
       <Stack spacing={4}>
@@ -48,7 +50,7 @@ export default function AccountSecurityStep() {
               {...field}
               type={showPassword ? "text" : "password"}
               required
-              label="Password"
+              label={t("auth.password")}
               error={!!errors.password}
               helperText={
                 errors.password?.message && (
@@ -88,7 +90,7 @@ export default function AccountSecurityStep() {
               {...field}
               type={showPasswordConfirmation ? "text" : "password"}
               required
-              label="Confirm password"
+              label={t("auth.confirmPassword")}
               error={!!errors.password_confirmation}
               helperText={
                 errors.password_confirmation?.message && (

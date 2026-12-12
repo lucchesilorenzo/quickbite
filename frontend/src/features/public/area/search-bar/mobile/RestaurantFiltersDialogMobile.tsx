@@ -9,11 +9,13 @@ import RestaurantOfferFilters from "@public/area/sidebar/RestaurantOfferFilters"
 import RestaurantRatingFilter from "@public/area/sidebar/RestaurantRatingFilter";
 import RestaurantSwitchFilters from "@public/area/sidebar/RestaurantSwitchFilters";
 import RestaurantHeadingContainerMobile from "@public/area/sidebar/mobile/RestaurantHeadingContainerMobile";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import RestaurantSort from "../RestaurantSort";
 
 export default function RestaurantFiltersDialogMobile() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const [openRestaurantFiltersDialog, setOpenRestaurantFiltersDialog] =
     useState(false);
@@ -28,7 +30,7 @@ export default function RestaurantFiltersDialogMobile() {
       <IconButton
         size="small"
         color="primary"
-        aria-label="menu"
+        aria-label={t("common.menu")}
         onClick={() => setOpenRestaurantFiltersDialog(true)}
         sx={{ p: 0 }}
       >
@@ -54,11 +56,13 @@ export default function RestaurantFiltersDialogMobile() {
       >
         <Stack spacing={2} sx={{ p: 2 }}>
           <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-            <DialogTitle sx={{ p: 0, fontWeight: 700 }}>Filters</DialogTitle>
+            <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
+              {t("common.filters")}
+            </DialogTitle>
 
             <IconButton
               color="inherit"
-              aria-label="close"
+              aria-label={t("common.close")}
               onClick={() => setOpenRestaurantFiltersDialog(false)}
               sx={{ p: 0 }}
             >

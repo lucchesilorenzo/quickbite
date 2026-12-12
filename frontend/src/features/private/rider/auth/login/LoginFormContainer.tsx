@@ -1,10 +1,13 @@
 import { Box, Button, Container, Divider, Typography } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import LoginForm from "./LoginForm";
 
 export default function LoginFormContainer() {
+  const { t } = useTranslation();
+
   return (
     <Container
       maxWidth="xs"
@@ -18,7 +21,7 @@ export default function LoginFormContainer() {
       }}
     >
       <Typography variant="h5" sx={{ fontWeight: 700, mb: 3 }}>
-        Log in
+        {t("auth.login")}
       </Typography>
 
       <LoginForm />
@@ -26,7 +29,7 @@ export default function LoginFormContainer() {
       <Divider sx={{ my: 4 }} />
 
       <Typography variant="h6" sx={{ fontWeight: 700 }}>
-        Don't have an account yet?
+        {t("rider.auth.dontHaveAccountYet")}
       </Typography>
 
       <Box sx={{ mt: 4 }}>
@@ -41,7 +44,7 @@ export default function LoginFormContainer() {
             fontWeight: 700,
           }}
         >
-          Create an account
+          {t("auth.createAccount")}
         </Button>
       </Box>
     </Container>

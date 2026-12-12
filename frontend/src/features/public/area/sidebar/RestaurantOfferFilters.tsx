@@ -1,12 +1,14 @@
 import { useMemo } from "react";
 
 import { Box, Checkbox, FormControlLabel, FormGroup } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import HeadingWithTooltip from "@/components/common/HeadingWithTooltip";
 import { useRestaurants } from "@/contexts/RestaurantsProvider";
 
 export default function RestaurantOfferFilters() {
+  const { t } = useTranslation();
   const { offerCounts } = useRestaurants();
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -16,7 +18,7 @@ export default function RestaurantOfferFilters() {
   const offerFilters = useMemo(
     () => [
       {
-        label: "Deals",
+        label: "area.deals",
         key: "with_discounts",
         count: offerCounts?.with_discounts,
       },
@@ -43,15 +45,15 @@ export default function RestaurantOfferFilters() {
   return (
     <Box>
       <HeadingWithTooltip
-        headingText="Offers"
-        tooltipMessage="Filter by Offers to find a delicious deal."
+        headingText={t("area.offers")}
+        tooltipMessage={t("area.filterByOffers")}
       />
 
       <FormGroup>
         {offerFilters.map((filter) => (
           <FormControlLabel
             key={filter.key}
-            label={`${filter.label} (${filter.count})`}
+            label={`${t(filter.label)} (${filter.count})`}
             control={
               <Checkbox
                 name={filter.key}

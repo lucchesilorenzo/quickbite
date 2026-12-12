@@ -3,6 +3,7 @@ import { useState } from "react";
 import ShoppingBasketOutlinedIcon from "@mui/icons-material/ShoppingBasketOutlined";
 import { Badge, Button, Paper } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import RestaurantCartDialogMobile from "./RestaurantCartDialogMobile";
 
@@ -13,6 +14,7 @@ import { formatCurrency } from "@/lib/utils/formatting.utils";
 import { getBestRestaurantOfferGivenSubtotal } from "@/lib/utils/restaurants.utils";
 
 export default function RestaurantCartMobile() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const { offersData } = useOffers();
   const { cartTotal, totalItems } = useMultiCart();
@@ -67,7 +69,7 @@ export default function RestaurantCartMobile() {
           >
             <ShoppingBasketOutlinedIcon sx={{ mr: 1 }} />
           </Badge>
-          Cart ({formatCurrency(total)})
+          {t("restaurant.cartWithTotal", { total: formatCurrency(total) })}
         </Button>
       </Paper>
 

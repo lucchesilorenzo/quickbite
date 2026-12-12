@@ -1,25 +1,22 @@
 import { z } from "zod";
 
 export const forgotPasswordFormSchema = z.object({
-  email: z.email({ error: "Please enter a valid email address." }),
+  email: z.email({ error: "validation.invalidEmail" }),
 });
 
 export const resetPasswordFormSchema = z
   .object({
-    email: z.email({ error: "Please enter a valid email address." }),
+    email: z.email({ error: "validation.invalidEmail" }),
     password: z
       .string()
       .trim()
-      .min(
-        8,
-        "Your password should be at least 8 characters long, contain both lower and upper-case letters, and include either a number or a symbol.",
-      )
-      .max(50, "Password is too long.")
+      .min(8, "validation.passwordRequirements")
+      .max(50, "validation.passwordTooLong")
       .check((ctx) => {
         if (!/[A-Z]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one uppercase letter.",
+            message: "validation.passwordUppercase",
             input: ctx.value,
           });
         }
@@ -27,7 +24,7 @@ export const resetPasswordFormSchema = z
         if (!/[a-z]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one lowercase letter.",
+            message: "validation.passwordLowercase",
             input: ctx.value,
           });
         }
@@ -35,7 +32,7 @@ export const resetPasswordFormSchema = z
         if (!/[0-9]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one number.",
+            message: "validation.passwordNumber",
             input: ctx.value,
           });
         }
@@ -43,7 +40,7 @@ export const resetPasswordFormSchema = z
         if (!/[^A-Za-z0-9]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one special character.",
+            message: "validation.passwordSpecial",
             input: ctx.value,
           });
         }
@@ -51,16 +48,13 @@ export const resetPasswordFormSchema = z
     password_confirmation: z
       .string()
       .trim()
-      .min(
-        8,
-        "Your password should be at least 8 characters long, contain both lower and upper-case letters, and include either a number or a symbol.",
-      )
-      .max(50, "Password is too long.")
+      .min(8, "validation.passwordRequirements")
+      .max(50, "validation.passwordTooLong")
       .check((ctx) => {
         if (!/[A-Z]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one uppercase letter.",
+            message: "validation.passwordUppercase",
             input: ctx.value,
           });
         }
@@ -68,7 +62,7 @@ export const resetPasswordFormSchema = z
         if (!/[a-z]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one lowercase letter.",
+            message: "validation.passwordLowercase",
             input: ctx.value,
           });
         }
@@ -76,7 +70,7 @@ export const resetPasswordFormSchema = z
         if (!/[0-9]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one number.",
+            message: "validation.passwordNumber",
             input: ctx.value,
           });
         }
@@ -84,14 +78,14 @@ export const resetPasswordFormSchema = z
         if (!/[^A-Za-z0-9]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one special character.",
+            message: "validation.passwordSpecial",
             input: ctx.value,
           });
         }
       }),
   })
   .refine((data) => data.password === data.password_confirmation, {
-    error: "Passwords do not match.",
+    error: "validation.passwordsDoNotMatch",
     path: ["password_confirmation"],
   });
 

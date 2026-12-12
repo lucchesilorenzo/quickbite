@@ -11,6 +11,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import ProfileMenu from "../profile/ProfileMenu";
@@ -18,6 +19,7 @@ import RestaurantDrawer from "./RestaurantDrawer";
 import RestaurantNavigation from "./RestaurantNavigation";
 
 export default function RestaurantHeader() {
+  const { t } = useTranslation();
   const { notificationsData, restaurantData } = useRestaurant();
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
@@ -55,11 +57,11 @@ export default function RestaurantHeader() {
           spacing={isMobile ? 1 : 2}
           sx={{ alignItems: "center" }}
         >
-          <Tooltip title="Notifications">
+          <Tooltip title={t("nav.notifications")}>
             <Link
               to={`/partner/restaurants/${restaurantData.data.id}/notifications`}
             >
-              <IconButton aria-label="notifications">
+              <IconButton aria-label={t("common.notifications")}>
                 <Badge
                   badgeContent={notificationsData?.unread_count}
                   color="error"

@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import RequirementsStep from "./RequirementsStep";
 
 import { requirements } from "@/features/private/rider/lib/data/register-wizard/requirements.data";
+import i18n from "@/lib/i18n";
 
 describe("RequirementsStep", () => {
   function renderComponent() {
@@ -15,8 +16,8 @@ describe("RequirementsStep", () => {
     expect(screen.getByText("Requirements")).toBeInTheDocument();
     expect(screen.getByText(/to apply/i)).toBeInTheDocument();
     requirements.forEach(({ title, description }) => {
-      expect(screen.getByText(title)).toBeInTheDocument();
-      expect(screen.getByText(description)).toBeInTheDocument();
+      expect(screen.getByText(i18n.t(title))).toBeInTheDocument();
+      expect(screen.getByText(i18n.t(description))).toBeInTheDocument();
     });
   });
 });

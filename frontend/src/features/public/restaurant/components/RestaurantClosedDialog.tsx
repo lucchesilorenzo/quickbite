@@ -10,6 +10,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import { useRestaurant } from "@/contexts/RestaurantProvider";
@@ -24,21 +25,27 @@ export default function RestaurantClosedDialog({
   openRestaurantClosedDialog,
   setOpenRestaurantClosedDialog,
 }: RestaurantClosedDialogProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const openingTime = getRestaurantOpeningTime(restaurantData.data);
 
   const availabilityTitle = restaurantData.data.force_close
-    ? `${restaurantData.data.name} is temporarily closed`
+    ? t("restaurant.closedTemporarily", { name: restaurantData.data.name })
     : openingTime
-      ? `${restaurantData.data.name} starts delivering at ${openingTime}`
-      : `${restaurantData.data.name} is closed for delivery`;
+      ? t("restaurant.startsDeliveringAt", {
+          name: restaurantData.data.name,
+          time: openingTime,
+        })
+      : t("restaurant.closedForDeliveryTitle", {
+          name: restaurantData.data.name,
+        });
 
   const availabilityContent = restaurantData.data.force_close
-    ? "This restaurant is temporarily unavailable"
+    ? t("restaurant.temporarilyUnavailable")
     : openingTime
-      ? `Delivery from ${openingTime}`
-      : "Closed for delivery";
+      ? t("restaurant.deliveryFrom", { time: openingTime })
+      : t("restaurant.closedForDelivery");
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
@@ -61,7 +68,7 @@ export default function RestaurantClosedDialog({
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenRestaurantClosedDialog(false)}
             sx={{ p: 0 }}
           >
@@ -86,7 +93,7 @@ export default function RestaurantClosedDialog({
               borderRadius: 5,
             }}
           >
-            See other places
+            {t("restaurant.seeOtherPlaces")}
           </Button>
         </DialogActions>
       </Stack>

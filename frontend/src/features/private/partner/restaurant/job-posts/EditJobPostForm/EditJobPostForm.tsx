@@ -18,6 +18,7 @@ import {
   editJobPostFormSchema,
 } from "@partner/schemas/job-posts.schema";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import JobPostEditor from "../job-description-editor/JobPostEditor";
 
@@ -43,6 +44,7 @@ export default function EditJobPostForm({
   jobPost,
   setOpenEditJobPostDialog,
 }: EditJobPostFormProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const { mutate: updateJobPost, isPending: isUpdating } = useUpdateJobPost({
@@ -98,8 +100,8 @@ export default function EditJobPostForm({
             <TextField
               {...field}
               required
-              label="Title"
-              placeholder="Enter title"
+              label={t("partner.jobPosts.title")}
+              placeholder={t("common.enterTitle")}
               error={!!errors.title}
               helperText={
                 errors.title?.message && (
@@ -130,17 +132,19 @@ export default function EditJobPostForm({
           control={control}
           render={({ field }) => (
             <FormControl fullWidth error={!!errors.status} required>
-              <InputLabel id="status-label">Status</InputLabel>
+              <InputLabel id="status-label">
+                {t("partner.jobPosts.status")}
+              </InputLabel>
 
               <Select
                 {...field}
                 labelId="status-label"
                 id="status"
-                label="Status"
+                label={t("partner.jobPosts.status")}
               >
                 {jobPostStatuses.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
-                    {option.label}
+                    {t(option.label)}
                   </MenuItem>
                 ))}
               </Select>
@@ -160,18 +164,18 @@ export default function EditJobPostForm({
           render={({ field }) => (
             <FormControl fullWidth error={!!errors.employment_type} required>
               <InputLabel id="employment-type-label">
-                Employment type
+                {t("partner.jobPosts.employmentType")}
               </InputLabel>
 
               <Select
                 {...field}
                 labelId="employment-type-label"
                 id="employment-type"
-                label="Employment type"
+                label={t("partner.jobPosts.employmentType")}
               >
                 {employmentTypes.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
-                    {option.label}
+                    {t(option.label)}
                   </MenuItem>
                 ))}
               </Select>
@@ -192,17 +196,19 @@ export default function EditJobPostForm({
           control={control}
           render={({ field }) => (
             <FormControl fullWidth error={!!errors.vehicle_type} required>
-              <InputLabel id="vehicle-type-label">Vehicle type</InputLabel>
+              <InputLabel id="vehicle-type-label">
+                {t("partner.jobPosts.vehicleType")}
+              </InputLabel>
 
               <Select
                 {...field}
                 labelId="vehicle-type-label"
                 id="vehicle-type"
-                label="Vehicle type"
+                label={t("partner.jobPosts.vehicleType")}
               >
                 {vehicles.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
-                    {option.label}
+                    {t(option.label)}
                   </MenuItem>
                 ))}
               </Select>
@@ -222,8 +228,8 @@ export default function EditJobPostForm({
           render={({ field }) => (
             <TextField
               {...field}
-              label="Salary"
-              placeholder="Enter salary"
+              label={t("partner.jobPosts.salary")}
+              placeholder={t("common.enterSalary")}
               error={!!errors.salary}
               helperText={
                 errors.salary?.message && (
@@ -247,10 +253,10 @@ export default function EditJobPostForm({
       <Button
         type="submit"
         loading={isSubmitting || isUpdating}
-        loadingIndicator="Editing..."
+        loadingIndicator={t("common.editing")}
         variant="contained"
       >
-        Edit job post
+        {t("partner.jobPosts.editJobPost")}
       </Button>
     </Stack>
   );

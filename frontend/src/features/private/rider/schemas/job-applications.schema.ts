@@ -5,23 +5,23 @@ export const jobApplicationFormSchema = z.object({
   first_name: z
     .string()
     .trim()
-    .min(1, "Please fill out your first name.")
-    .max(50, "First name is too long."),
+    .min(1, "validation.fillFirstName")
+    .max(50, "validation.firstNameTooLong"),
   last_name: z
     .string()
     .trim()
-    .min(1, "Please fill out your last name.")
-    .max(50, "Last name is too long."),
-  email: z.email({ error: "Please enter a valid email address." }),
+    .min(1, "validation.fillLastName")
+    .max(50, "validation.lastNameTooLong"),
+  email: z.email({ error: "validation.invalidEmail" }),
   phone_number: z
     .string()
     .trim()
-    .min(1, "Please fill out your phone number.")
+    .min(1, "validation.fillPhoneNumber")
     .refine(
       (phone_number) =>
         matchIsValidTel(phone_number, { onlyCountries: ["IT"] }),
       {
-        error: "Please enter a valid phone number.",
+        error: "validation.invalidPhoneNumber",
       },
     ),
   resume: z
@@ -37,7 +37,7 @@ export const jobApplicationFormSchema = z.object({
       if (files.length === 0) {
         ctx.issues.push({
           code: "custom",
-          message: "Please upload your resume.",
+          message: "validation.uploadResume",
           input: ctx.value,
         });
         return;
@@ -46,13 +46,13 @@ export const jobApplicationFormSchema = z.object({
       if (files[0].type !== "application/pdf") {
         ctx.issues.push({
           code: "custom",
-          message: "Only PDF files are allowed.",
+          message: "validation.onlyPdfAllowed",
           input: ctx.value,
         });
       }
     }),
   declaration_accepted_at: z.boolean().refine((value) => value, {
-    error: "Declaration is required.",
+    error: "validation.declarationRequired",
   }),
 });
 

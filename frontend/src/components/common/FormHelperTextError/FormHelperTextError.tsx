@@ -1,5 +1,6 @@
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import { Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 type FormHelperTextErrorProps = {
   message: string;
@@ -8,6 +9,8 @@ type FormHelperTextErrorProps = {
 export default function FormHelperTextError({
   message,
 }: FormHelperTextErrorProps) {
+  const { t } = useTranslation();
+
   return (
     <Typography
       role="alert"
@@ -17,7 +20,7 @@ export default function FormHelperTextError({
       sx={{ display: "flex", alignItems: "center", gap: 1 }}
     >
       <ErrorOutlineIcon fontSize="small" />
-      {message}
+      {t(message, { defaultValue: message })}
     </Typography>
   );
 }

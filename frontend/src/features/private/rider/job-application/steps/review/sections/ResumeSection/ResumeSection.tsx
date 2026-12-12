@@ -3,6 +3,7 @@ import { Box, Button, Card, Stack, Typography } from "@mui/material";
 import ResumePreview from "@rider/job-application/steps/resume/ResumePreview";
 import { TJobApplicationFormSchema } from "@rider/schemas/job-applications.schema";
 import { useFormContext, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import { handleDownload } from "@/lib/utils/files.utils";
 
@@ -11,6 +12,7 @@ type ResumeSectionProps = {
 };
 
 export default function ResumeSection({ onBack }: ResumeSectionProps) {
+  const { t } = useTranslation();
   const { control } = useFormContext<TJobApplicationFormSchema>();
 
   const resume = useWatch({ control, name: "resume" });
@@ -27,7 +29,7 @@ export default function ResumeSection({ onBack }: ResumeSectionProps) {
           color="textSecondary"
           sx={{ fontWeight: 500 }}
         >
-          Resume
+          {t("rider.jobApplication.resume")}
         </Typography>
 
         <Box>
@@ -37,7 +39,7 @@ export default function ResumeSection({ onBack }: ResumeSectionProps) {
             variant="text"
             sx={{ fontWeight: 500, textTransform: "none" }}
           >
-            Download
+            {t("common.download")}
           </Button>
 
           <Button
@@ -45,7 +47,7 @@ export default function ResumeSection({ onBack }: ResumeSectionProps) {
             variant="text"
             sx={{ fontWeight: 500, textTransform: "none" }}
           >
-            Edit
+            {t("common.edit")}
           </Button>
         </Box>
       </Stack>
@@ -65,7 +67,7 @@ export default function ResumeSection({ onBack }: ResumeSectionProps) {
               </Button>
 
               <Typography variant="body2" color="textSecondary">
-                Just uploaded
+                {t("rider.jobApplication.justUploaded")}
               </Typography>
             </Box>
           </Stack>

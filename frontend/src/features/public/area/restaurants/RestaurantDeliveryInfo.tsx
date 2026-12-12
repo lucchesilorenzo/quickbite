@@ -3,6 +3,7 @@ import ScheduleIcon from "@mui/icons-material/Schedule";
 import ShoppingBagIcon from "@mui/icons-material/ShoppingBag";
 import { Stack, Typography } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import { RestaurantResource } from "@/api/backend/models";
 import { formatCurrency } from "@/lib/utils/formatting.utils";
@@ -14,12 +15,14 @@ type RestaurantDeliveryInfoProps = {
 export default function RestaurantDeliveryInfo({
   restaurant,
 }: RestaurantDeliveryInfoProps) {
+  const { t } = useTranslation();
+
   const hasFreeDelivery = restaurant.delivery_fee === 0;
   const hasSameDeliveryTime =
     restaurant.min_delivery_time === restaurant.max_delivery_time;
   const deliveryTime = hasSameDeliveryTime
-    ? `${restaurant.min_delivery_time} min`
-    : `${restaurant.min_delivery_time}-${restaurant.max_delivery_time} min`;
+    ? `${restaurant.min_delivery_time} ${t("common.minutesShort")}`
+    : `${restaurant.min_delivery_time}-${restaurant.max_delivery_time} ${t("common.minutesShort")}`;
 
   return (
     <>
@@ -49,8 +52,10 @@ export default function RestaurantDeliveryInfo({
 
           <Typography variant="body2" component="span" color="textPrimary">
             {restaurant.delivery_fee > 0
-              ? `${formatCurrency(restaurant.delivery_fee)} Delivery`
-              : "Free delivery"}
+              ? `${formatCurrency(restaurant.delivery_fee)} ${t(
+                  "restaurant.delivery",
+                )}`
+              : t("restaurant.freeDelivery")}
           </Typography>
         </Stack>
 
@@ -67,8 +72,10 @@ export default function RestaurantDeliveryInfo({
 
           <Typography variant="body2" component="span" color="textPrimary">
             {restaurant.min_amount > 0
-              ? `Min. ${formatCurrency(restaurant.min_amount)}`
-              : "No min. order"}
+              ? t("restaurant.minOrder", {
+                  amount: formatCurrency(restaurant.min_amount),
+                })
+              : t("restaurant.noMinOrder")}
           </Typography>
         </Stack>
       </Stack>
@@ -82,8 +89,10 @@ export default function RestaurantDeliveryInfo({
 
         <Typography variant="body2" component="span" color="textPrimary">
           {restaurant.min_amount > 0
-            ? `Min. ${formatCurrency(restaurant.min_amount)}`
-            : "No min. order"}
+            ? t("restaurant.minOrder", {
+                amount: formatCurrency(restaurant.min_amount),
+              })
+            : t("restaurant.noMinOrder")}
         </Typography>
       </Stack>
     </>

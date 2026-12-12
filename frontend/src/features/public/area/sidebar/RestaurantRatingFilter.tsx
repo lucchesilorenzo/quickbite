@@ -1,6 +1,7 @@
 import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
 import { Rating, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 const ratings: Record<number, string> = {
@@ -12,6 +13,8 @@ const ratings: Record<number, string> = {
 };
 
 export default function RestaurantRatingFilter() {
+  const { t } = useTranslation();
+
   const [searchParams, setSearchParams] = useSearchParams();
 
   const currentFilters = searchParams.getAll("filter");
@@ -67,7 +70,7 @@ export default function RestaurantRatingFilter() {
   return (
     <Stack spacing={1}>
       <Typography variant="h6" component="span" sx={{ fontWeight: 700 }}>
-        Rating
+        {t("area.rating")}
       </Typography>
 
       <Rating

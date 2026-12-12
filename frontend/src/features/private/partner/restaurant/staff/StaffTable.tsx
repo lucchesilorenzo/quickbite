@@ -12,12 +12,14 @@ import {
 } from "@mui/x-data-grid";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useNotifications } from "@toolpad/core/useNotifications";
+import { useTranslation } from "react-i18next";
 
 import { useGetStaffMembers } from "../../hooks/restaurants/staff/useGetStaffMembers";
 import DeleteStaffDialog from "./DeleteStaffDialog";
 import ViewProfileDialog from "./ViewProfileDialog";
 
 export default function StaffTable() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null);
@@ -49,17 +51,17 @@ export default function StaffTable() {
   const columns: GridColDef[] = [
     {
       field: "first_name",
-      headerName: "First name",
+      headerName: t("partner.staff.firstName"),
       flex: 1,
     },
     {
       field: "last_name",
-      headerName: "Last name",
+      headerName: t("partner.staff.lastName"),
       flex: 1,
     },
     {
       field: "actions",
-      headerName: "Actions",
+      headerName: t("partner.staff.actions"),
       width: 200,
       filterable: false,
       sortable: false,
@@ -69,9 +71,9 @@ export default function StaffTable() {
       type: "actions",
       renderCell: ({ row }) => (
         <>
-          <Tooltip title="View profile">
+          <Tooltip title={t("partner.staff.viewProfile")}>
             <IconButton
-              aria-label="View profile"
+              aria-label={t("common.viewProfile")}
               size="small"
               onClick={() => {
                 setSelectedStaffId(row.id);
@@ -82,9 +84,9 @@ export default function StaffTable() {
             </IconButton>
           </Tooltip>
 
-          <Tooltip title="Terminate collaboration">
+          <Tooltip title={t("partner.staff.terminateCollaboration")}>
             <IconButton
-              aria-label="terminate collaboration"
+              aria-label={t("partner.staff.terminateCollaboration")}
               size="small"
               color="error"
               onClick={() => {
@@ -119,7 +121,7 @@ export default function StaffTable() {
   return (
     <>
       <DataGrid
-        aria-label="Staff table"
+        aria-label={t("partner.staff.ariaLabel")}
         sx={{
           "& .MuiDataGrid-cell:focus": { outline: "none" },
           "& .MuiDataGrid-cell:focus-within": { outline: "none" },

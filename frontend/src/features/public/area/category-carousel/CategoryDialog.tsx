@@ -17,6 +17,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import CategoryDialogItem from "./CategoryDialogItem";
 
@@ -28,6 +29,7 @@ type CategoryDialogProps = {
 };
 
 export default function CategoryDialog({ categories }: CategoryDialogProps) {
+  const { t } = useTranslation();
   const { openCategoriesDialog, setOpenCategoriesDialog } =
     useCategoryFilters();
 
@@ -60,7 +62,7 @@ export default function CategoryDialog({ categories }: CategoryDialogProps) {
           fontWeight: 700,
         }}
       >
-        Show more
+        {t("area.showMore")}
       </Button>
 
       <Dialog
@@ -73,12 +75,12 @@ export default function CategoryDialog({ categories }: CategoryDialogProps) {
         <Stack spacing={2} sx={{ p: 2 }}>
           <Stack direction="row" sx={{ justifyContent: "space-between" }}>
             <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-              All categories
+              {t("area.allCategories")}
             </DialogTitle>
 
             <IconButton
               color="inherit"
-              aria-label="close"
+              aria-label={t("common.close")}
               onClick={() => setOpenCategoriesDialog(false)}
               sx={{ p: 0 }}
             >
@@ -91,7 +93,7 @@ export default function CategoryDialog({ categories }: CategoryDialogProps) {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               id="category-search"
-              label="Search for a category"
+              label={t("area.searchCategory")}
               variant="standard"
               fullWidth
               slotProps={{

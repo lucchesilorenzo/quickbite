@@ -10,6 +10,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import MenuItemsEmpty from "./MenuItemsEmpty";
 import MenuItemsList from "./MenuItemsList";
@@ -18,6 +19,7 @@ import { useMenu } from "@/contexts/MenuProvider";
 import { useRestaurant } from "@/contexts/RestaurantProvider";
 
 export default function MenuCategoryNavigationSearch() {
+  const { t } = useTranslation();
   const { restaurantData, searchTerm, setSearchTerm } = useRestaurant();
   const { menuData } = useMenu();
 
@@ -40,7 +42,9 @@ export default function MenuCategoryNavigationSearch() {
       <TextField
         autoComplete="off"
         size={isMobile ? "small" : "medium"}
-        placeholder={`Search in ${restaurantData.data.name}`}
+        placeholder={t("restaurant.searchIn", {
+          name: restaurantData.data.name,
+        })}
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         sx={{

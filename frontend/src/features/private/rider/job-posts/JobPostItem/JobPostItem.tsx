@@ -10,6 +10,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useJobPosts } from "@rider/contexts/JobPostsProvider";
+import { useTranslation } from "react-i18next";
 
 import { JobPostResource } from "@/api/backend/models";
 import { employmentTypes } from "@/features/private/shared/lib/data/job-posts.data";
@@ -20,11 +21,12 @@ type JobPostItemProps = {
 };
 
 export default function JobPostItem({ jobPost }: JobPostItemProps) {
+  const { t } = useTranslation();
   const { jobPostId, handleJobPostChange } = useJobPosts();
 
-  const employmentType = employmentTypes.find(
-    (option) => option.value === jobPost.employment_type,
-  )?.label;
+  const employmentType =
+    employmentTypes.find((option) => option.value === jobPost.employment_type)
+      ?.label ?? "";
 
   return (
     <Card
@@ -35,7 +37,7 @@ export default function JobPostItem({ jobPost }: JobPostItemProps) {
         <CardContent sx={{ p: 2 }}>
           <Chip
             color="info"
-            label="New job post"
+            label={t("rider.jobPosts.newJobPost")}
             size="small"
             sx={{ fontWeight: 500 }}
           />
@@ -57,7 +59,9 @@ export default function JobPostItem({ jobPost }: JobPostItemProps) {
           <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
             {jobPost.salary && (
               <Chip
-                label={`${formatCurrency(jobPost.salary)} / year`}
+                label={t("rider.jobPosts.salaryYear", {
+                  amount: formatCurrency(jobPost.salary),
+                })}
                 size="small"
                 sx={{ fontWeight: 500 }}
               />
@@ -65,7 +69,7 @@ export default function JobPostItem({ jobPost }: JobPostItemProps) {
 
             <Chip
               color="success"
-              label={employmentType}
+              label={t(employmentType)}
               size="small"
               icon={<CheckIcon />}
               sx={{ fontWeight: 500 }}
@@ -80,7 +84,7 @@ export default function JobPostItem({ jobPost }: JobPostItemProps) {
             <SendIcon color="info" fontSize="small" />
 
             <Typography color="textSecondary" variant="body2" component="div">
-              Apply now
+              {t("rider.jobPosts.applyNow")}
             </Typography>
           </Stack>
         </CardContent>

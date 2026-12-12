@@ -9,12 +9,14 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { useLogout } from "@rider/hooks/auth/useLogout";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import { useAuth } from "@/contexts/AuthProvider";
 import { getColorByName } from "@/lib/utils/colors.utils";
 
 export default function ProfileMenu() {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   const { mutate: logoutRider, isPending: isLoggingOut } = useLogout();
@@ -66,7 +68,7 @@ export default function ProfileMenu() {
           </ListItemIcon>
 
           <Typography variant={isMobile ? "body2" : "body1"}>
-            Settings
+            {t("rider.profile.settings")}
           </Typography>
         </MenuItem>
 
@@ -77,7 +79,9 @@ export default function ProfileMenu() {
             <Logout fontSize="small" />
           </ListItemIcon>
 
-          <Typography variant={isMobile ? "body2" : "body1"}>Logout</Typography>
+          <Typography variant={isMobile ? "body2" : "body1"}>
+            {t("rider.profile.logout")}
+          </Typography>
         </MenuItem>
       </Menu>
     </Box>

@@ -21,6 +21,7 @@ import {
 } from "@mui/material";
 import { EmploymentTypeWithAll } from "@private/shared/types/job-posts/job-post.types";
 import { useJobPosts } from "@rider/contexts/JobPostsProvider";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import {
@@ -31,6 +32,7 @@ import {
 import { formatCurrency } from "@/lib/utils/formatting.utils";
 
 export default function JobPostFilters() {
+  const { t } = useTranslation();
   const [, setSearchParams] = useSearchParams();
   const { filters } = useJobPosts();
 
@@ -70,7 +72,7 @@ export default function JobPostFilters() {
         <TextField
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Title"
+          placeholder={t("rider.jobPosts.title")}
           size="small"
           sx={{ minWidth: 150 }}
           fullWidth
@@ -83,7 +85,10 @@ export default function JobPostFilters() {
               ),
               endAdornment: search && (
                 <InputAdornment position="end">
-                  <IconButton aria-label="clear" onClick={() => setSearch("")}>
+                  <IconButton
+                    aria-label={t("common.clear")}
+                    onClick={() => setSearch("")}
+                  >
                     <ClearIcon />
                   </IconButton>
                 </InputAdornment>
@@ -101,7 +106,7 @@ export default function JobPostFilters() {
                   onChange={(e) => setSalaryEnabled(e.target.checked)}
                 />
               }
-              label="Filter by salary"
+              label={t("rider.jobPosts.filterBySalary")}
             />
           </Box>
 
@@ -120,21 +125,23 @@ export default function JobPostFilters() {
         </Box>
 
         <FormControl fullWidth size="small">
-          <InputLabel id="employment-type-label">Employment type</InputLabel>
+          <InputLabel id="employment-type-label">
+            {t("rider.jobPosts.employmentType")}
+          </InputLabel>
 
           <Select
             labelId="employment-type-label"
-            label="Employment type"
+            label={t("rider.jobPosts.employmentType")}
             value={employmentType}
             onChange={(e) =>
               setEmploymentType(e.target.value as EmploymentTypeWithAll)
             }
           >
-            <MenuItem value="all">All</MenuItem>
+            <MenuItem value="all">{t("common.all")}</MenuItem>
 
             {employmentTypes.map((type) => (
               <MenuItem key={type.value} value={type.value}>
-                {type.label}
+                {t(type.label)}
               </MenuItem>
             ))}
           </Select>
@@ -142,10 +149,12 @@ export default function JobPostFilters() {
 
         <ButtonGroup
           variant="contained"
-          aria-label="job post filter buttons"
+          aria-label={t("rider.jobPosts.filterButtons")}
           fullWidth
         >
-          <Button onClick={handleApplyFilters}>Apply</Button>
+          <Button onClick={handleApplyFilters}>
+            {t("rider.jobPosts.apply")}
+          </Button>
 
           <Button
             sx={{
@@ -155,7 +164,7 @@ export default function JobPostFilters() {
             }}
             onClick={handleResetFilters}
           >
-            Reset
+            {t("rider.jobPosts.reset")}
           </Button>
         </ButtonGroup>
       </Stack>

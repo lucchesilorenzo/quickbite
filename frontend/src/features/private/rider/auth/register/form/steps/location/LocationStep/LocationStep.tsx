@@ -1,10 +1,12 @@
 import { Box, Stack, TextField, Typography } from "@mui/material";
 import { TRegisterFormSchema } from "@rider/schemas/auth.schema";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 
 export default function LocationStep() {
+  const { t } = useTranslation();
   const {
     control,
     formState: { errors },
@@ -13,7 +15,7 @@ export default function LocationStep() {
   return (
     <Box>
       <Typography variant="h5" sx={{ fontWeight: 600, mb: 3 }}>
-        What's your location?
+        {t("rider.register.whatsYourLocation")}
       </Typography>
 
       <Stack spacing={4}>
@@ -29,7 +31,7 @@ export default function LocationStep() {
                 {...field}
                 required
                 autoComplete="off"
-                label="Street address"
+                label={t("rider.profile.streetAddress")}
                 error={!!errors.street_address}
                 helperText={
                   errors.street_address?.message && (
@@ -51,7 +53,7 @@ export default function LocationStep() {
               <TextField
                 {...field}
                 required
-                label="Building number"
+                label={t("rider.profile.buildingNumber")}
                 error={!!errors.building_number}
                 helperText={
                   errors.building_number?.message && (
@@ -78,7 +80,7 @@ export default function LocationStep() {
               <TextField
                 {...field}
                 required
-                label="Postcode"
+                label={t("rider.profile.postcode")}
                 error={!!errors.postcode}
                 helperText={
                   errors.postcode?.message && (
@@ -98,7 +100,7 @@ export default function LocationStep() {
               <TextField
                 {...field}
                 required
-                label="City"
+                label={t("rider.profile.city")}
                 error={!!errors.city}
                 helperText={
                   errors.city?.message && (
@@ -118,7 +120,7 @@ export default function LocationStep() {
               <TextField
                 {...field}
                 required
-                label="State"
+                label={t("rider.profile.state")}
                 error={!!errors.state}
                 helperText={
                   errors.state?.message && (

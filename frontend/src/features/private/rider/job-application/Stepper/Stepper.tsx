@@ -11,6 +11,7 @@ import {
 import Button from "@mui/material/Button";
 import { TJobApplicationFormSchema } from "@rider/schemas/job-applications.schema";
 import { useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import RestaurantInfoPanel from "../RestaurantInfoPanel";
 import ContactInfoStep from "../steps/contact-info/ContactInfoStep";
@@ -34,6 +35,7 @@ export default function Stepper({
   onBack,
   onSubmit,
 }: StepperProps) {
+  const { t } = useTranslation();
   const {
     handleSubmit,
     formState: { isSubmitting },
@@ -70,7 +72,7 @@ export default function Stepper({
                 onClick={onNext}
                 disabled={isLastStep}
               >
-                Next
+                {t("common.next")}
               </Button>
             }
             backButton={
@@ -80,7 +82,7 @@ export default function Stepper({
                 onClick={() => onBack(1)}
                 disabled={activeStep === 0}
               >
-                Back
+                {t("common.back")}
               </Button>
             }
           />
@@ -104,9 +106,9 @@ export default function Stepper({
                 color="primary"
                 sx={{ px: 5, fontWeight: 700 }}
                 loading={isPending}
-                loadingIndicator="Submitting..."
+                loadingIndicator={t("rider.jobApplication.submitting")}
               >
-                Submit your application
+                {t("rider.jobApplication.submitYourApplication")}
               </Button>
             </Box>
           )}

@@ -5,22 +5,22 @@ export const personalInfoFormSchema = z.object({
   first_name: z
     .string()
     .trim()
-    .min(1, "Please fill out your first name.")
-    .max(50, "First name is too long."),
+    .min(1, "validation.fillFirstName")
+    .max(50, "validation.firstNameTooLong"),
   last_name: z
     .string()
     .trim()
-    .min(1, "Please fill out your last name.")
-    .max(50, "Last name is too long."),
+    .min(1, "validation.fillLastName")
+    .max(50, "validation.lastNameTooLong"),
   phone_number: z
     .string()
     .trim()
-    .min(1, "Please fill out your phone number.")
+    .min(1, "validation.fillPhoneNumber")
     .refine(
       (phone_number) =>
         matchIsValidTel(phone_number, { onlyCountries: ["IT"] }),
       {
-        error: "Please enter a valid phone number.",
+        error: "validation.invalidPhoneNumber",
       },
     ),
 });
@@ -29,28 +29,28 @@ export const addressInfoFormSchema = z.object({
   street_address: z
     .string()
     .trim()
-    .min(1, "Please fill out your street address.")
-    .max(50, "Street address is too long."),
+    .min(1, "validation.fillStreetAddress")
+    .max(50, "validation.streetAddressTooLong"),
   building_number: z
     .string()
     .trim()
-    .min(1, "Please fill out your building number.")
-    .max(50, "Building number is too long."),
+    .min(1, "validation.fillBuildingNumber")
+    .max(50, "validation.buildingNumberTooLong"),
   postcode: z
     .string()
     .trim()
-    .min(1, "Please fill out your postcode.")
-    .max(50, "Postcode is too long."),
+    .min(1, "validation.fillPostcode")
+    .max(50, "validation.postcodeTooLong"),
   city: z
     .string()
     .trim()
-    .min(1, "Please fill out your city.")
-    .max(50, "City is too long."),
+    .min(1, "validation.fillCity")
+    .max(50, "validation.cityTooLong"),
   state: z
     .string()
     .trim()
-    .min(1, "Please fill out your state.")
-    .max(50, "State is too long."),
+    .min(1, "validation.fillState")
+    .max(50, "validation.stateTooLong"),
 });
 
 export const deliveryTimeFormSchema = z
@@ -63,23 +63,23 @@ export const deliveryTimeFormSchema = z
       data.delivery_type === "asap" ||
       (data.delivery_type === "schedule" && data.delivery_time),
     {
-      message: "Please select a delivery time.",
+      message: "validation.selectDeliveryTime",
       path: ["delivery_time"],
     },
   );
 
 export const orderNotesFormSchema = z.object({
-  notes: z.string().trim().max(160, "Order notes is too long."),
+  notes: z.string().trim().max(160, "validation.orderNotesTooLong"),
 });
 
 export const paymentMethodFormSchema = z.object({
   payment_method: z
     .enum(["cash", "online"], {
-      error: "The option you selected is not valid.",
+      error: "validation.invalidOption",
     })
     .optional()
     .refine((val) => val !== undefined, {
-      message: "Please select a payment method.",
+      message: "validation.selectPaymentMethod",
     }),
 });
 

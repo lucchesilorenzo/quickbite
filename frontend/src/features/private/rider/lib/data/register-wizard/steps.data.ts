@@ -6,33 +6,33 @@ export const steps: {
   fields: (keyof TRegisterFormSchema)[];
 }[] = [
   {
-    title: "Step 1",
-    subtitle: "Requirements",
+    title: "rider.register.requirements",
+    subtitle: "rider.register.requirements",
     fields: [],
   },
   {
-    title: "Step 2",
-    subtitle: "Personal info",
+    title: "rider.register.personalInfo",
+    subtitle: "rider.register.personalInfo",
     fields: ["first_name", "last_name", "email", "phone_number"],
   },
   {
-    title: "Step 3",
-    subtitle: "Location",
+    title: "rider.register.location",
+    subtitle: "rider.register.location",
     fields: ["street_address", "building_number", "postcode", "city", "state"],
   },
   {
-    title: "Step 4",
-    subtitle: "Vehicle",
+    title: "rider.register.vehicle",
+    subtitle: "rider.register.vehicle",
     fields: ["vehicle_type"],
   },
   {
-    title: "Step 5",
-    subtitle: "Account security",
+    title: "rider.register.accountSecurity",
+    subtitle: "rider.register.accountSecurity",
     fields: ["password", "password_confirmation"],
   },
   {
-    title: "Step 6",
-    subtitle: "Finish your registration",
+    title: "rider.register.finishYourRegistration",
+    subtitle: "rider.register.finishYourRegistration",
     fields: [],
   },
 ];

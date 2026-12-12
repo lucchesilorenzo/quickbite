@@ -1,6 +1,42 @@
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import { useTranslation } from "react-i18next";
 
-import { termsOfService } from "@/lib/data/content.data";
+import { getTermsOfService } from "@/lib/data/content.data";
+
+export default function TermsAndConditionsToPDF() {
+  const { t, i18n } = useTranslation();
+
+  const termsOfService = getTermsOfService(t);
+
+  return (
+    <Document
+      language={i18n.resolvedLanguage}
+      title={t("nav.termsAndConditions")}
+    >
+      <Page size="A4" style={styles.page}>
+        <Text style={styles.title}>{t("nav.termsAndConditions")}</Text>
+
+        {termsOfService.map(({ title, content }, titleIndex) => (
+          <View key={titleIndex} style={styles.section}>
+            <View style={styles.headingRow}>
+              <Text style={styles.headingNumber}>{titleIndex + 1}.</Text>
+              <Text style={styles.headingText}>{title}</Text>
+            </View>
+
+            {content.map((paragraph, paragraphIndex) => (
+              <View key={paragraphIndex} style={styles.paragraphRow}>
+                <Text style={styles.paragraphNumber}>
+                  {titleIndex + 1}.{paragraphIndex + 1}.
+                </Text>
+                <Text style={styles.paragraphText}>{paragraph}</Text>
+              </View>
+            ))}
+          </View>
+        ))}
+      </Page>
+    </Document>
+  );
+}
 
 const styles = StyleSheet.create({
   page: {
@@ -40,31 +76,3 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 });
-
-export default function TermsAndConditionsToPDF() {
-  return (
-    <Document language="en" title="Terms and Conditions">
-      <Page size="A4" style={styles.page}>
-        <Text style={styles.title}>Terms and Conditions</Text>
-
-        {termsOfService.map(({ title, content }, titleIndex) => (
-          <View key={titleIndex} style={styles.section}>
-            <View style={styles.headingRow}>
-              <Text style={styles.headingNumber}>{titleIndex + 1}.</Text>
-              <Text style={styles.headingText}>{title}</Text>
-            </View>
-
-            {content.map((paragraph, paragraphIndex) => (
-              <View key={paragraphIndex} style={styles.paragraphRow}>
-                <Text style={styles.paragraphNumber}>
-                  {titleIndex + 1}.{paragraphIndex + 1}.
-                </Text>
-                <Text style={styles.paragraphText}>{paragraph}</Text>
-              </View>
-            ))}
-          </View>
-        ))}
-      </Page>
-    </Document>
-  );
-}

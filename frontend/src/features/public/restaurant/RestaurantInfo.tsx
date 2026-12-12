@@ -6,10 +6,12 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { useRestaurant } from "@/contexts/RestaurantProvider";
 
 export default function RestaurantInfo() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
@@ -24,7 +26,7 @@ export default function RestaurantInfo() {
         <ApartmentOutlinedIcon />
 
         <Typography component="h3" variant="h6" sx={{ fontWeight: 700 }}>
-          Restaurant details
+          {t("restaurant.details")}
         </Typography>
       </Stack>
 

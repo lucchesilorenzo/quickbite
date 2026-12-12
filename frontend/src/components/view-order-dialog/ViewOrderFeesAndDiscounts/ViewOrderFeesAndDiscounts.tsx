@@ -1,4 +1,5 @@
 import { Box, Divider, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { OrderResource } from "@/api/backend/models";
 import { formatCurrency } from "@/lib/utils/formatting.utils";
@@ -10,10 +11,12 @@ type ViewOrderFeesAndDiscountsProps = {
 export default function ViewOrderFeesAndDiscounts({
   order,
 }: ViewOrderFeesAndDiscountsProps) {
+  const { t } = useTranslation();
+
   return (
     <Box sx={{ mt: 2 }}>
       <Typography variant="h6" sx={{ fontWeight: 700, mb: 2 }}>
-        Fees and discounts
+        {t("viewOrder.feesAndDiscounts")}
       </Typography>
 
       <Stack
@@ -21,7 +24,7 @@ export default function ViewOrderFeesAndDiscounts({
         sx={{ justifyContent: "space-between", alignItems: "center" }}
       >
         <Typography variant="body1" sx={{ fontWeight: 500 }}>
-          Subtotal
+          {t("common.subtotal")}
         </Typography>
 
         <Typography variant="body1" sx={{ fontWeight: 500 }}>
@@ -33,10 +36,12 @@ export default function ViewOrderFeesAndDiscounts({
         direction="row"
         sx={{ justifyContent: "space-between", alignItems: "center" }}
       >
-        <Typography variant="body1">Delivery fee</Typography>
+        <Typography variant="body1">{t("common.deliveryFee")}</Typography>
 
         <Typography variant="body1">
-          {order.delivery_fee > 0 ? formatCurrency(order.delivery_fee) : "Free"}
+          {order.delivery_fee > 0
+            ? formatCurrency(order.delivery_fee)
+            : t("common.free")}
         </Typography>
       </Stack>
 
@@ -47,7 +52,7 @@ export default function ViewOrderFeesAndDiscounts({
           data-testid="service-fee-section"
         >
           <Typography variant="body1" component="div">
-            Service fee
+            {t("common.serviceFee")}
           </Typography>
 
           <Typography variant="body1" component="div">
@@ -63,7 +68,9 @@ export default function ViewOrderFeesAndDiscounts({
           data-testid="discount-section"
         >
           <Typography variant="body1" component="div">
-            {order.discount_rate * 100}% off
+            {t("viewOrder.discountPercent", {
+              percent: order.discount_rate * 100,
+            })}
           </Typography>
 
           <Typography variant="body1" component="div">
@@ -79,7 +86,7 @@ export default function ViewOrderFeesAndDiscounts({
         sx={{ justifyContent: "space-between", alignItems: "center" }}
       >
         <Typography variant="body1" sx={{ fontWeight: 600 }}>
-          Total
+          {t("common.total")}
         </Typography>
 
         <Typography variant="body1" sx={{ fontWeight: 600 }}>

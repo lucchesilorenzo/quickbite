@@ -1,5 +1,6 @@
 import { Button } from "@mui/material";
 import { yellow } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import { OfferResource } from "@/api/backend/models";
 import { useRestaurant } from "@/contexts/RestaurantProvider";
@@ -12,6 +13,7 @@ type RestaurantOfferButtonProps = {
 export default function RestaurantOfferButton({
   offer,
 }: RestaurantOfferButtonProps) {
+  const { t } = useTranslation();
   const { setOpenRestaurantAboutDialog, setTabToOpen } = useRestaurant();
 
   function handleOpenAboutDialogAndOffersTab() {
@@ -34,8 +36,10 @@ export default function RestaurantOfferButton({
       onClick={handleOpenAboutDialogAndOffersTab}
       fullWidth
     >
-      {Number(offer.discount_rate) * 100}% off when you spend{" "}
-      {formatCurrency(offer.min_discount_amount)} or more
+      {t("restaurant.offerButton", {
+        rate: Number(offer.discount_rate) * 100,
+        amount: formatCurrency(offer.min_discount_amount),
+      })}
     </Button>
   );
 }

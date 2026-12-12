@@ -7,17 +7,19 @@ import {
 } from "@mui/material";
 import { useStats } from "@partner/contexts/StatsProvider";
 import { PaymentMethodFilter } from "@partner/types/stats/stats.types";
+import { useTranslation } from "react-i18next";
 
 export const paymentMethodOptions: {
   value: PaymentMethodFilter;
   label: string;
 }[] = [
-  { value: "all", label: "All payment methods" },
-  { value: "cash", label: "Cash" },
-  { value: "online", label: "Online" },
+  { value: "all", label: "partner.stats.paymentMethods.all" },
+  { value: "cash", label: "partner.stats.paymentMethods.cash" },
+  { value: "online", label: "partner.stats.paymentMethods.online" },
 ];
 
 export default function AcceptedOrdersPaymentSelect() {
+  const { t } = useTranslation();
   const { paymentMethod, setPaymentMethod } = useStats();
 
   function handlePaymentChange(e: SelectChangeEvent<PaymentMethodFilter>) {
@@ -27,7 +29,7 @@ export default function AcceptedOrdersPaymentSelect() {
   return (
     <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
       <Typography variant="body1" sx={{ fontWeight: 500 }}>
-        Show
+        {t("partner.stats.paymentMethods.show")}
       </Typography>
 
       <Select
@@ -44,7 +46,7 @@ export default function AcceptedOrdersPaymentSelect() {
       >
         {paymentMethodOptions.map(({ value, label }) => (
           <MenuItem key={value} value={value}>
-            {label}
+            {t(label)}
           </MenuItem>
         ))}
       </Select>

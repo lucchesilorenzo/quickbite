@@ -1,15 +1,18 @@
 import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
 import { Card, CardContent, Rating, Typography } from "@mui/material";
-import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 
 import { ReviewResource } from "@/api/backend/models";
+import { formatLocalizedDate } from "@/lib/utils/formatting.utils";
 
 type ReviewProps = {
   review: ReviewResource;
 };
 
 export default function Review({ review }: ReviewProps) {
+  useTranslation();
+
   return (
     <Card variant="outlined">
       <CardContent>
@@ -22,7 +25,8 @@ export default function Review({ review }: ReviewProps) {
           component="div"
           sx={{ fontWeight: 500, mb: 2 }}
         >
-          {review.created_at && format(review.created_at, "EEEE dd MMM yyyy")}
+          {review.created_at &&
+            formatLocalizedDate(review.created_at, "EEEE dd MMM yyyy")}
         </Typography>
 
         <Rating

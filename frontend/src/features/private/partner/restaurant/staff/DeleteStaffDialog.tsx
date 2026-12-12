@@ -10,6 +10,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
+import { useTranslation } from "react-i18next";
 
 import { useDeleteStaffMember } from "../../hooks/restaurants/staff/useDeleteStaffMember";
 
@@ -26,6 +27,7 @@ export default function DeleteStaffDialog({
   openDeleteStaffDialog,
   setOpenDeleteStaffDialog,
 }: DeleteStaffDialogProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const { mutate: deleteJobPost, isPending: isDeleting } = useDeleteStaffMember(
@@ -53,12 +55,12 @@ export default function DeleteStaffDialog({
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
           <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-            Terminate collaboration
+            {t("partner.staff.terminateCollaboration")}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenDeleteStaffDialog(false)}
             sx={{ p: 0 }}
           >
@@ -67,21 +69,22 @@ export default function DeleteStaffDialog({
         </Stack>
 
         <DialogContent sx={{ p: 0 }}>
-          Are you sure you want to terminate collaboration with{" "}
-          {staffMember?.first_name} {staffMember?.last_name}?
+          {t("partner.staff.areYouSureTerminate", {
+            name: `${staffMember?.first_name} ${staffMember?.last_name}`,
+          })}
         </DialogContent>
 
         <DialogActions>
           <Button onClick={() => setOpenDeleteStaffDialog(false)}>
-            Cancel
+            {t("common.cancel")}
           </Button>
 
           <Button
             onClick={handleDeleteJobPost}
             loading={isDeleting}
-            loadingIndicator="Deleting..."
+            loadingIndicator={t("partner.staff.deleting")}
           >
-            Confirm
+            {t("common.confirm")}
           </Button>
         </DialogActions>
       </Stack>

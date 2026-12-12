@@ -1,15 +1,10 @@
 import CloseIcon from "@mui/icons-material/Close";
-import {
-  Box,
-  IconButton,
-  Stack,
-  Typography,
-  useMediaQuery,
-} from "@mui/material";
+import { IconButton, Stack, Typography, useMediaQuery } from "@mui/material";
 import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
+import { Trans, useTranslation } from "react-i18next";
 
 import EditLocationForm from "../EditLocationForm";
 
@@ -24,6 +19,7 @@ export default function EditLocationDialog({
   openEditLocationDialog,
   onCloseDialogs,
 }: EditLocationDialogProps) {
+  const { t } = useTranslation();
   const { currentAddress } = useAddress();
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
@@ -39,12 +35,12 @@ export default function EditLocationDialog({
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
           <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-            Help us find you
+            {t("common.helpUsFindYou")}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={onCloseDialogs}
             sx={{ p: 0 }}
           >
@@ -55,14 +51,15 @@ export default function EditLocationDialog({
         <DialogContent sx={{ p: 0 }}>
           <Stack spacing={1}>
             <DialogContentText>
-              To get more accurate search results and delivery times and costs,
-              add more details to your address:
-              <Box component="span" sx={{ ml: 1 }}>
-                <Typography component="span" sx={{ fontWeight: 700 }}>
-                  {`"${currentAddress?.display_name}"`}
-                </Typography>
-                .
-              </Box>
+              <Trans
+                i18nKey="common.editLocationDescription"
+                values={{ address: currentAddress?.display_name }}
+                components={{
+                  bold: (
+                    <Typography component="span" sx={{ fontWeight: 700 }} />
+                  ),
+                }}
+              />
             </DialogContentText>
 
             <EditLocationForm onCloseDialogs={onCloseDialogs} />

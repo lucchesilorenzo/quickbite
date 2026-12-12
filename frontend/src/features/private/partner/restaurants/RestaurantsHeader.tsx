@@ -11,6 +11,8 @@ import { Link, useLocation } from "react-router-dom";
 import ProfileDrawer from "../profile/ProfileDrawer";
 import ProfileMenu from "../profile/ProfileMenu";
 
+import LanguageSwitchPicker from "@/components/common/LanguageSwitchPicker";
+
 export default function RestaurantsHeader() {
   const { pathname } = useLocation();
 
@@ -43,7 +45,10 @@ export default function RestaurantsHeader() {
           </Stack>
         </Stack>
 
-        <ProfileMenu />
+        <Stack direction="row" sx={{ gap: 1, alignItems: "center" }}>
+          <LanguageSwitchPicker />
+          <ProfileMenu />
+        </Stack>
       </Toolbar>
     </AppBar>
   );

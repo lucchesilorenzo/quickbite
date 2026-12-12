@@ -1,5 +1,9 @@
 import { useState } from "react";
 
+import FormatAlignCenterIcon from "@mui/icons-material/FormatAlignCenter";
+import FormatAlignJustifyIcon from "@mui/icons-material/FormatAlignJustify";
+import FormatAlignLeftIcon from "@mui/icons-material/FormatAlignLeft";
+import FormatAlignRightIcon from "@mui/icons-material/FormatAlignRight";
 import { Box } from "@mui/material";
 import CharacterCount from "@tiptap/extension-character-count";
 import TextAlign from "@tiptap/extension-text-align";
@@ -19,6 +23,7 @@ import {
   RichTextEditor,
 } from "mui-tiptap";
 import { FieldValues, Path, UseFormSetValue } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import CharacterCountDisplay from "./CharacterCountDisplay";
 
@@ -35,6 +40,8 @@ export default function JobPostEditor<TForm extends FieldValues>({
   onChange,
   setValue,
 }: JobPostEditorProps<TForm>) {
+  const { t } = useTranslation();
+
   const [characterCount, setCharacterCount] = useState(0);
 
   return (
@@ -64,30 +71,76 @@ export default function JobPostEditor<TForm extends FieldValues>({
         }}
         renderControls={() => (
           <MenuControlsContainer>
-            <MenuSelectHeading />
+            <MenuSelectHeading
+              labels={{
+                paragraph: t("partner.jobPosts.editor.paragraph"),
+                heading1: t("partner.jobPosts.editor.heading1"),
+                heading2: t("partner.jobPosts.editor.heading2"),
+                heading3: t("partner.jobPosts.editor.heading3"),
+                heading4: t("partner.jobPosts.editor.heading4"),
+                heading5: t("partner.jobPosts.editor.heading5"),
+                heading6: t("partner.jobPosts.editor.heading6"),
+                empty: t("partner.jobPosts.editor.changeTo"),
+              }}
+            />
 
             <MenuDivider />
 
-            <MenuButtonBold />
-            <MenuButtonItalic />
+            <MenuButtonBold tooltipLabel={t("partner.jobPosts.editor.bold")} />
+            <MenuButtonItalic
+              tooltipLabel={t("partner.jobPosts.editor.italic")}
+            />
 
             <MenuDivider />
 
-            <MenuButtonEditLink />
+            <MenuButtonEditLink
+              tooltipLabel={t("partner.jobPosts.editor.link")}
+            />
 
             <MenuDivider />
 
-            <MenuSelectTextAlign />
+            <MenuSelectTextAlign
+              options={[
+                {
+                  value: "left",
+                  label: t("partner.jobPosts.editor.alignLeft"),
+                  shortcutKeys: ["mod", "Shift", "L"],
+                  IconComponent: FormatAlignLeftIcon,
+                },
+                {
+                  value: "center",
+                  label: t("partner.jobPosts.editor.alignCenter"),
+                  shortcutKeys: ["mod", "Shift", "E"],
+                  IconComponent: FormatAlignCenterIcon,
+                },
+                {
+                  value: "right",
+                  label: t("partner.jobPosts.editor.alignRight"),
+                  shortcutKeys: ["mod", "Shift", "R"],
+                  IconComponent: FormatAlignRightIcon,
+                },
+                {
+                  value: "justify",
+                  label: t("partner.jobPosts.editor.alignJustify"),
+                  shortcutKeys: ["mod", "Shift", "J"],
+                  IconComponent: FormatAlignJustifyIcon,
+                },
+              ]}
+            />
 
             <MenuDivider />
 
-            <MenuButtonOrderedList />
-            <MenuButtonBulletedList />
+            <MenuButtonOrderedList
+              tooltipLabel={t("partner.jobPosts.editor.orderedList")}
+            />
+            <MenuButtonBulletedList
+              tooltipLabel={t("partner.jobPosts.editor.bulletedList")}
+            />
 
             <MenuDivider />
 
-            <MenuButtonUndo />
-            <MenuButtonRedo />
+            <MenuButtonUndo tooltipLabel={t("partner.jobPosts.editor.undo")} />
+            <MenuButtonRedo tooltipLabel={t("partner.jobPosts.editor.redo")} />
           </MenuControlsContainer>
         )}
       />

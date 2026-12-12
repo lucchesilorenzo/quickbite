@@ -1,11 +1,13 @@
 import { Box, Stack, Typography } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
+import { useTranslation } from "react-i18next";
 
 import NotificationItem from "./NotificationItem";
 
 import CustomPagination from "@/components/common/CustomPagination";
 
 export default function NotificationsList() {
+  const { t } = useTranslation();
   const { notificationsData, page, setPage } = useRestaurant();
 
   const notifications = notificationsData?.data ?? [];
@@ -14,7 +16,7 @@ export default function NotificationsList() {
     <Stack spacing={2} sx={{ my: 3 }}>
       {!notifications.length ? (
         <Typography variant="body1" sx={{ textAlign: "center" }}>
-          No notifications yet.
+          {t("partner.notifications.noNotificationsYet")}
         </Typography>
       ) : (
         <Stack spacing={2}>

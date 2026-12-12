@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import { useNotifications } from "@toolpad/core/useNotifications";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import EditLocationDialog from "@/components/common/EditLocationDialog";
@@ -27,6 +28,7 @@ export default function LocationSearchArea({
   openLocationSearchDialog,
   setOpenLocationSearchDialog,
 }: LocationSearchAreaProps) {
+  const { t } = useTranslation();
   const { setCurrentAddress } = useAddress();
 
   const [addresses, setAddresses] = useState<Address[]>([]);
@@ -49,7 +51,7 @@ export default function LocationSearchArea({
 
         setAddresses(data);
       } catch {
-        notifications.show("There was an error fetching addresses.", {
+        notifications.show(t("common.errorFetchingAddresses"), {
           key: "address-search-error",
           severity: "error",
         });
@@ -100,7 +102,7 @@ export default function LocationSearchArea({
           return;
         }
       } catch {
-        notifications.show("There was an error fetching your location.", {
+        notifications.show(t("common.errorFetchingLocation"), {
           key: "geolocation-error",
           severity: "error",
         });
@@ -130,7 +132,7 @@ export default function LocationSearchArea({
         renderInput={(params) => (
           <TextField
             {...params}
-            placeholder="Complete address"
+            placeholder={t("common.completeAddress")}
             margin="normal"
             autoComplete="off"
           />
@@ -138,7 +140,7 @@ export default function LocationSearchArea({
       />
 
       <Button variant="contained" onClick={handleGeolocation}>
-        Current position
+        {t("common.currentPosition")}
       </Button>
     </Box>
   );

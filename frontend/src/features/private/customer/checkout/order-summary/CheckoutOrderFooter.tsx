@@ -15,6 +15,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useNotifications } from "@toolpad/core/useNotifications";
+import { Trans, useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 
 import DeliveryFeeDialog from "./DeliveryFeeDialog";
@@ -26,6 +27,7 @@ import { formatCurrency } from "@/lib/utils/formatting.utils";
 import { getBestRestaurantOfferGivenSubtotal } from "@/lib/utils/restaurants.utils";
 
 export default function CheckoutOrderFooter() {
+  const { t } = useTranslation();
   const { cartData, checkoutData, restaurantId, offersData, offersError } =
     useCheckout();
 
@@ -89,7 +91,7 @@ export default function CheckoutOrderFooter() {
       !restaurantCheckoutData.delivery_time ||
       !restaurantCheckoutData.payment_method
     ) {
-      notifications.show("Please fill in all the required fields.", {
+      notifications.show(t("common.missingRequiredFields"), {
         key: "checkout-error",
         severity: "error",
       });
@@ -160,7 +162,7 @@ export default function CheckoutOrderFooter() {
         sx={{ justifyContent: "space-between", alignItems: "center" }}
       >
         <Typography variant="body2" sx={{ fontWeight: 500 }}>
-          Subtotal
+          {t("common.subtotal")}
         </Typography>
 
         <Typography variant="body2" sx={{ fontWeight: 500 }}>
@@ -173,7 +175,7 @@ export default function CheckoutOrderFooter() {
         sx={{ justifyContent: "space-between", alignItems: "center" }}
       >
         <Stack direction="row" sx={{ alignItems: "center" }}>
-          <Typography variant="body2">Delivery fee</Typography>
+          <Typography variant="body2">{t("common.deliveryFee")}</Typography>
 
           <IconButton
             color="inherit"
@@ -188,7 +190,7 @@ export default function CheckoutOrderFooter() {
         <Typography variant="body2">
           {!isDeliveryFeeFree
             ? formatCurrency(cartData.data.restaurant.delivery_fee)
-            : "Free"}
+            : t("common.free")}
         </Typography>
       </Stack>
 
@@ -199,7 +201,7 @@ export default function CheckoutOrderFooter() {
         >
           <Stack direction="row" sx={{ alignItems: "center" }}>
             <Typography variant="body2" component="div">
-              Service fee
+              {t("common.serviceFee")}
             </Typography>
 
             <IconButton
@@ -224,7 +226,9 @@ export default function CheckoutOrderFooter() {
           sx={{ alignItems: "center", justifyContent: "space-between" }}
         >
           <Typography variant="body2" component="div">
-            {Number(bestOffer.discount_rate) * 100}% off
+            {t("customer.checkout.percentOff", {
+              percent: Number(bestOffer.discount_rate) * 100,
+            })}
           </Typography>
 
           <Typography variant="body2" component="div">
@@ -240,7 +244,7 @@ export default function CheckoutOrderFooter() {
         sx={{ justifyContent: "space-between", alignItems: "center" }}
       >
         <Typography variant="body1" sx={{ fontWeight: 600 }}>
-          Total
+          {t("common.total")}
         </Typography>
 
         <Typography variant="body1" sx={{ fontWeight: 600 }}>
@@ -254,10 +258,10 @@ export default function CheckoutOrderFooter() {
           size="large"
           fullWidth
           loading={isCreating || isDeleting}
-          loadingIndicator="Placing order..."
+          loadingIndicator={t("common.placingOrder")}
           onClick={handleOrderCheckout}
         >
-          Order and pay
+          {t("common.orderAndPay")}
         </Button>
 
         {cardPayment && (
@@ -275,38 +279,42 @@ export default function CheckoutOrderFooter() {
           color="textSecondary"
           sx={{ mt: 2, textAlign: "justify" }}
         >
-          By clicking on "Order and pay" you confirm the content of the cart,
-          the data you have filled in, accepting{" "}
-          <Typography
-            component={Link}
-            to="/privacy-policy"
-            variant="body2"
-            color="textPrimary"
-            sx={{
-              cursor: "pointer",
-              textDecoration: "underline",
-              mr: 0.5,
-              "&:hover": { textDecoration: "none" },
+          <Trans
+            i18nKey="customer.checkout.legalNotice"
+            values={{
+              button: t("common.orderAndPay"),
+              privacy: t("common.privacyPolicy"),
+              terms: t("common.termsOfUse"),
             }}
-          >
-            the privacy policy
-          </Typography>
-          and
-          <Typography
-            component={Link}
-            to="/terms-and-conditions"
-            variant="body2"
-            color="textPrimary"
-            sx={{
-              cursor: "pointer",
-              textDecoration: "underline",
-              ml: 0.5,
-              "&:hover": { textDecoration: "none" },
+            components={{
+              privacy: (
+                <Typography
+                  component={Link}
+                  to="/privacy-policy"
+                  variant="body2"
+                  color="textPrimary"
+                  sx={{
+                    cursor: "pointer",
+                    textDecoration: "underline",
+                    "&:hover": { textDecoration: "none" },
+                  }}
+                />
+              ),
+              terms: (
+                <Typography
+                  component={Link}
+                  to="/terms-and-conditions"
+                  variant="body2"
+                  color="textPrimary"
+                  sx={{
+                    cursor: "pointer",
+                    textDecoration: "underline",
+                    "&:hover": { textDecoration: "none" },
+                  }}
+                />
+              ),
             }}
-          >
-            terms of use
-          </Typography>
-          .
+          />
         </Typography>
       </Box>
 

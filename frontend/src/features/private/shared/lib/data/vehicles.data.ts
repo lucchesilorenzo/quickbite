@@ -10,6 +10,6 @@ export const vehicles: {
   value: VehicleType;
   icon: VehicleIcon;
 }[] = [
-  { label: "Scooter", value: "scooter", icon: MopedIcon },
-  { label: "Car", value: "car", icon: DirectionsCarIcon },
+  { label: "rider.vehicles.scooter", value: "scooter", icon: MopedIcon },
+  { label: "rider.vehicles.car", value: "car", icon: DirectionsCarIcon },
 ];

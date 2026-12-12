@@ -6,6 +6,7 @@ import FormWrapper from "@tests/FormWrapper";
 import Stepper from "./Stepper";
 
 import { steps } from "@/features/private/rider/lib/data/register-wizard/steps.data";
+import i18n from "@/lib/i18n";
 
 vi.mock("../steps/requirements/RequirementsStep", () => ({
   default: () => <div data-testid="requirements-step" />,
@@ -68,7 +69,7 @@ describe("Stepper", () => {
       mockOnNext,
       mockOnBack,
       mockOnSubmit,
-      getBackButton: () => screen.queryByRole("button", { name: /previous/i }),
+      getBackButton: () => screen.queryByRole("button", { name: /back/i }),
       getNextButton: () => screen.queryByRole("button", { name: /next/i }),
       getSubmitButton: () => screen.queryByRole("button", { name: /submit/i }),
     };
@@ -78,8 +79,8 @@ describe("Stepper", () => {
     renderComponent();
 
     steps.forEach(({ title, subtitle }) => {
-      expect(screen.getByText(title)).toBeInTheDocument();
-      expect(screen.getByText(subtitle)).toBeInTheDocument();
+      expect(screen.getAllByText(i18n.t(title)).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(i18n.t(subtitle)).length).toBeGreaterThan(0);
     });
   });
 
@@ -152,6 +153,7 @@ describe("Stepper", () => {
       vehicle_type: "scooter",
       password: "JohnDoe1111!",
       password_confirmation: "JohnDoe1111!",
+      locale: "en",
     });
 
     await user.click(getSubmitButton()!);

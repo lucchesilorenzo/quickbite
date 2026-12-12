@@ -1,4 +1,5 @@
 import { Box, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import OrderItem from "./OrderItem";
 
@@ -18,10 +19,12 @@ export default function OrdersList({
   page,
   setPage,
 }: OrdersListProps) {
+  const { t } = useTranslation();
+
   return (
     <Box sx={{ maxHeight: 650, overflowY: "auto", p: 2 }}>
       <Typography variant="h6" sx={{ mb: 2, fontWeight: 700 }}>
-        Order history
+        {t("customer.orders.orderHistory")}
       </Typography>
 
       <Stack spacing={4}>

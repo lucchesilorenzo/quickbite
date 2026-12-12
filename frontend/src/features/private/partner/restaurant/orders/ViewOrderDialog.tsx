@@ -8,6 +8,7 @@ import {
   Stack,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { OrderResource } from "@/api/backend/models";
 import ViewOrderFeesAndDiscounts from "@/components/view-order-dialog/ViewOrderFeesAndDiscounts";
@@ -25,6 +26,7 @@ export default function ViewOrderDialog({
   openViewOrderDialog,
   setOpenViewOrderDialog,
 }: ViewOrderDialogProps) {
+  const { t } = useTranslation();
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
   return (
@@ -38,12 +40,12 @@ export default function ViewOrderDialog({
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
           <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-            Order # {order.order_code}
+            {t("partner.orders.orderNumber", { code: order.order_code })}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenViewOrderDialog(false)}
             sx={{ p: 0 }}
           >

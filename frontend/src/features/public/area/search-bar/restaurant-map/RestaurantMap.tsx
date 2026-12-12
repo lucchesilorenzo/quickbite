@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Button, useMediaQuery } from "@mui/material";
 import RestaurantCardMobile from "@public/area/restaurants/mobile/RestaurantCardMobile";
 import { Icon, LatLngTuple } from "leaflet";
+import { useTranslation } from "react-i18next";
 import {
   CircleMarker,
   LayerGroup,
@@ -22,6 +23,7 @@ import { useAddress } from "@/contexts/AddressProvider";
 import { useRestaurants } from "@/contexts/RestaurantsProvider";
 
 export default function RestaurantMap() {
+  const { t } = useTranslation();
   const { restaurantsData } = useRestaurants();
   const { currentAddress } = useAddress();
 
@@ -41,7 +43,7 @@ export default function RestaurantMap() {
 
   const restaurantMarkers = restaurantsData?.map((r) => ({
     geocode: [r.latitude, r.longitude] as LatLngTuple,
-    tooltip: `Marker on the map: ${r.name}.`,
+    tooltip: t("restaurant.markerTooltip", { name: r.name }),
   }));
 
   const customMarkerIcon = new Icon({
@@ -101,7 +103,7 @@ export default function RestaurantMap() {
         size="small"
         onClick={handleReturnToList}
       >
-        Return to list
+        {t("common.returnToList")}
       </Button>
 
       {selectedRestaurant && isMobile ? (

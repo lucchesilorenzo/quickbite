@@ -16,6 +16,7 @@ import {
   restaurantSettingsOffersFormSchema,
 } from "@partner/schemas/restaurant-settings.schema";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import { discountRates } from "@/features/private/partner/lib/data/offers.data";
@@ -27,6 +28,7 @@ type AddOfferFormProps = {
 export default function AddOfferForm({
   setOpenAddOfferDialog,
 }: AddOfferFormProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const { mutate: createOffer, isPending: isAdding } = useCreateOffer({
@@ -71,9 +73,9 @@ export default function AddOfferForm({
           control={control}
           render={({ field }) => (
             <FormControl fullWidth error={!!errors.discount_rate} required>
-              <InputLabel>Discount rate</InputLabel>
+              <InputLabel>{t("partner.offers.discountRate")}</InputLabel>
 
-              <Select {...field} label="Discount rate">
+              <Select {...field} label={t("partner.offers.discountRate")}>
                 {discountRates.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
                     {option.label}
@@ -97,8 +99,8 @@ export default function AddOfferForm({
             <TextField
               {...field}
               required
-              label="Minimum discount amount"
-              placeholder="Enter minimum discount amount"
+              label={t("partner.offers.minimumDiscountAmount")}
+              placeholder={t("partner.offers.enterMinimumDiscountAmount")}
               error={!!errors.min_discount_amount}
               helperText={
                 errors.min_discount_amount?.message && (
@@ -118,10 +120,10 @@ export default function AddOfferForm({
         type="submit"
         disabled={isSubmitting || isAdding}
         loading={isSubmitting || isAdding}
-        loadingIndicator="Adding..."
+        loadingIndicator={t("partner.offers.adding")}
         variant="contained"
       >
-        Add offer
+        {t("partner.offers.addOffer")}
       </Button>
     </Stack>
   );

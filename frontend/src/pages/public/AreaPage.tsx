@@ -4,6 +4,7 @@ import { Container } from "@mui/material";
 import AreaLayoutDesktop from "@public/area/layouts/AreaLayoutDesktop";
 import AreaLayoutMobile from "@public/area/layouts/AreaLayoutMobile";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import { useAddress } from "@/contexts/AddressProvider";
@@ -12,6 +13,7 @@ import env from "@/lib/env";
 import { Address } from "@/types/address.types";
 
 export default function AreaPage() {
+  const { t, i18n } = useTranslation();
   const {
     totalRestaurants,
     isRestaurantsLoading,
@@ -26,8 +28,13 @@ export default function AreaPage() {
   const hasNoResults = !totalRestaurants || restaurantsError || addressError;
 
   useEffect(() => {
-    document.title = `Restaurants and takeaways in ${currentAddress?.address.city || currentAddress?.address.postcode || "your area"} | QuickBite`;
-  }, [currentAddress]);
+    const location =
+      currentAddress?.address.city ||
+      currentAddress?.address.postcode ||
+      t("area.yourArea");
+
+    document.title = `${t("area.documentTitle", { location })} | QuickBite`;
+  }, [currentAddress, t, i18n.resolvedLanguage]);
 
   useEffect(() => {
     const lat = searchParams.get("lat");

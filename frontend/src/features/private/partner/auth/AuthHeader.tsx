@@ -9,11 +9,13 @@ import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import RegisterFormDialog from "./register/RegisterFormDialog";
 
 export default function AuthHeader() {
+  const { t } = useTranslation();
   const [openRegisterFormDialog, setOpenRegisterFormDialog] = useState(false);
 
   const { pathname } = useLocation();
@@ -63,7 +65,7 @@ export default function AuthHeader() {
                 transition: "0.3s ease-in-out",
               }}
             >
-              Log in
+              {t("header.logIn")}
             </Button>
 
             <Button
@@ -73,7 +75,7 @@ export default function AuthHeader() {
               sx={{ fontWeight: 700 }}
               onClick={() => setOpenRegisterFormDialog(true)}
             >
-              Get Started
+              {t("partner.auth.getStarted")}
             </Button>
 
             <RegisterFormDialog

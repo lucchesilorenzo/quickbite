@@ -5,13 +5,14 @@ import HomeHero from "@public/homepage/HomeHero";
 import DownloadApp from "@public/homepage/download-app/DownloadApp";
 import HowToOrder from "@public/homepage/how-to-order/HowToOrder";
 import WhyChooseUs from "@public/homepage/why-choose-us/WhyChooseUs";
-
-import env from "@/lib/env";
+import { useTranslation } from "react-i18next";
 
 export default function HomePage() {
+  const { t, i18n } = useTranslation();
+
   useEffect(() => {
-    document.title = env.VITE_APP_NAME;
-  }, []);
+    document.title = t("homepage.documentTitle");
+  }, [t, i18n.resolvedLanguage]);
 
   return (
     <Box component="main">

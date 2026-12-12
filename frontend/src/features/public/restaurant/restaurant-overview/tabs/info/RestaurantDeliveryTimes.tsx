@@ -1,11 +1,12 @@
 import ScheduleIcon from "@mui/icons-material/Schedule";
 import { Box, Card, Stack, Typography, useMediaQuery } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import { useRestaurant } from "@/contexts/RestaurantProvider";
-import { capitalize } from "@/lib/utils/formatting.utils";
 
 export default function RestaurantDeliveryTimes() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
@@ -20,7 +21,7 @@ export default function RestaurantDeliveryTimes() {
           component="div"
           sx={{ fontWeight: 700 }}
         >
-          Delivery times
+          {t("partner.settings.deliveryTimes")}
         </Typography>
       </Stack>
 
@@ -32,7 +33,7 @@ export default function RestaurantDeliveryTimes() {
             sx={{ alignItems: "center", justifyContent: "space-between" }}
           >
             <Typography variant={isMobile ? "body2" : "body1"} component="div">
-              {capitalize(d.day)}
+              {t(`common.days.${d.day}`)}
             </Typography>
 
             <Typography
@@ -42,7 +43,7 @@ export default function RestaurantDeliveryTimes() {
             >
               {d.start_time && d.end_time
                 ? `${d.start_time.slice(0, 5)} - ${d.end_time.slice(0, 5)}`
-                : "Closed"}
+                : t("common.closed")}
             </Typography>
           </Stack>
         ))}

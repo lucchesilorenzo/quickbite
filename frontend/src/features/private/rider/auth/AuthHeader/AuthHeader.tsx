@@ -7,9 +7,11 @@ import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 export default function AuthHeader() {
+  const { t } = useTranslation();
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
@@ -25,7 +27,10 @@ export default function AuthHeader() {
           to="/"
           sx={{ alignItems: "center", textDecoration: "none" }}
         >
-          <IconButton aria-label="back" onClick={() => navigate(-1)}>
+          <IconButton
+            aria-label={t("common.back")}
+            onClick={() => navigate(-1)}
+          >
             <KeyboardArrowLeftIcon color="primary" />
           </IconButton>
 
@@ -57,7 +62,7 @@ export default function AuthHeader() {
                 transition: "0.3s ease-in-out",
               }}
             >
-              Log in
+              {t("auth.login")}
             </Button>
           </Stack>
         )}

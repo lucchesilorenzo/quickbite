@@ -12,6 +12,7 @@ import {
   Typography,
 } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import MenuItemDialog from "../menu-category-navigation/MenuItemDialog";
 
@@ -29,6 +30,7 @@ export default function RestaurantCartItem({
   item,
   index,
 }: RestaurantCartItemProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const {
     isCartUpdating,
@@ -81,7 +83,7 @@ export default function RestaurantCartItem({
         >
           <IconButton
             color="inherit"
-            aria-label="remove"
+            aria-label={t("common.remove")}
             onClick={() =>
               decrementItemQuantity(restaurantData.data.id, item.id)
             }
@@ -100,7 +102,7 @@ export default function RestaurantCartItem({
 
           <IconButton
             color="inherit"
-            aria-label="add"
+            aria-label={t("common.add")}
             onClick={() =>
               incrementItemQuantity(restaurantData.data.id, item.id)
             }

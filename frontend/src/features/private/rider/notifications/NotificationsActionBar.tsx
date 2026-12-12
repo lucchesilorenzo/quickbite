@@ -1,11 +1,13 @@
 import { useState } from "react";
 
 import { Button, Stack } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { useNotifications } from "../contexts/NotificationsProvider";
 import MarkNotificationsAsReadDialog from "./MarkNotificationsAsReadDialog";
 
 export default function NotificationsActionBar() {
+  const { t } = useTranslation();
   const { notificationsData } = useNotifications();
 
   const [
@@ -20,7 +22,7 @@ export default function NotificationsActionBar() {
           sx={{ ml: "auto" }}
           onClick={() => setOpenMarkNotificationsAsReadDialog(true)}
         >
-          Mark all as read
+          {t("rider.notifications.markAllAsRead")}
         </Button>
       )}
 

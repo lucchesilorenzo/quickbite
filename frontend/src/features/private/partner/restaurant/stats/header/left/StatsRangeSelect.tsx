@@ -1,11 +1,13 @@
 import { Box, MenuItem, Select, SelectChangeEvent } from "@mui/material";
 import { useStats } from "@partner/contexts/StatsProvider";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import { statRanges } from "@/features/private/partner/lib/data/stats.data";
 import { StatRangeWithAll } from "@/features/private/partner/types/stats/stats.types";
 
 export default function StatsRangeSelect() {
+  const { t } = useTranslation();
   const { range } = useStats();
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -34,7 +36,7 @@ export default function StatsRangeSelect() {
       >
         {statRanges.map(({ value, label }) => (
           <MenuItem key={value} value={value}>
-            {label}
+            {t(label)}
           </MenuItem>
         ))}
       </Select>

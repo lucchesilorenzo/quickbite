@@ -8,6 +8,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import OrderNotesForm from "./OrderNotesForm";
 
@@ -20,6 +21,8 @@ export default function OrderNotesDialog({
   openOrderNotesDialog,
   setOpenOrderNotesDialog,
 }: OrderNotesDialogProps) {
+  const { t } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
   return (
@@ -32,11 +35,13 @@ export default function OrderNotesDialog({
     >
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>Order notes</DialogTitle>
+          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
+            {t("customer.checkout.orderNotes")}
+          </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenOrderNotesDialog(false)}
             sx={{ p: 0 }}
           >
@@ -46,9 +51,7 @@ export default function OrderNotesDialog({
 
         <DialogContent sx={{ p: 0 }}>
           <Typography variant="body1" sx={{ mb: 2 }}>
-            Add a note for your order. If any of the order recipients have food
-            allergies, please contact the restaurant directly. Do not include
-            details about allergies or intolerances in this note.
+            {t("customer.checkout.orderNotesDescription")}
           </Typography>
 
           <OrderNotesForm setOpenOrderNotesDialog={setOpenOrderNotesDialog} />

@@ -1,13 +1,19 @@
 import { Alert, Box, Paper, Skeleton, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { useJobApplication } from "../../contexts/JobApplicationProvider";
 
 export default function RestaurantInfoPanel() {
+  const { t } = useTranslation();
   const { jobPostData, isLoadingJobPost, jobPostError } = useJobApplication();
 
   if (isLoadingJobPost) {
     return (
-      <Box role="region" aria-busy="true" aria-label="Restaurant info loading">
+      <Box
+        role="region"
+        aria-busy="true"
+        aria-label={t("rider.jobApplication.restaurantInfoLoading")}
+      >
         <Skeleton height={100} animation="wave" variant="rectangular" />
       </Box>
     );

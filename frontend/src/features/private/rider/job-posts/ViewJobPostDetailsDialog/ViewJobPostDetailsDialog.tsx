@@ -9,12 +9,14 @@ import {
 } from "@mui/material";
 import { useJobPosts } from "@rider/contexts/JobPostsProvider";
 import { useGetJobPost } from "@rider/hooks/job-posts/useGetJobPost";
+import { useTranslation } from "react-i18next";
 
 import JobPostDetails from "../JobPostDetails";
 
 import Spinner from "@/components/common/Spinner";
 
 export default function ViewJobPostDetailsDialog() {
+  const { t } = useTranslation();
   const { jobPostId, handleJobPostChange } = useJobPosts();
 
   const {
@@ -33,12 +35,12 @@ export default function ViewJobPostDetailsDialog() {
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
           <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-            Job post details
+            {t("rider.jobPosts.jobPostDetails")}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => handleJobPostChange(null)}
             sx={{ p: 0 }}
           >

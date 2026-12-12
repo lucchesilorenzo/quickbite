@@ -2,19 +2,22 @@ import { useEffect } from "react";
 
 import { Container } from "@mui/material";
 import DeliveryTimesTabs from "@partner/restaurant/settings/delivery-times/DeliveryTimesTabs";
+import { useTranslation } from "react-i18next";
 
 import HeadingBlock from "@/components/common/HeadingBlock";
 
 export default function PartnerSettingsDeliveryTimesPage() {
+  const { t, i18n } = useTranslation();
+
   useEffect(() => {
-    document.title = "Delivery times | QuickBite";
-  }, []);
+    document.title = `${t("partner.settings.deliveryTimes")} | QuickBite`;
+  }, [t, i18n.resolvedLanguage]);
 
   return (
     <Container component="main" maxWidth="md" sx={{ mt: 4 }}>
       <HeadingBlock
-        title="Delivery times"
-        description="These are the delivery times for which you will receive orders"
+        title={t("partner.settings.deliveryTimes")}
+        description={t("partner.settings.deliveryTimesPageDescription")}
         backButton
       />
       <DeliveryTimesTabs />

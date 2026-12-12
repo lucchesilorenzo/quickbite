@@ -7,6 +7,7 @@ import {
   Stack,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import AddJobPostForm from "../AddJobPostForm";
 
@@ -19,6 +20,8 @@ export default function AddJobPostDialog({
   openAddJobPostDialog,
   setOpenAddJobPostDialog,
 }: AddJobPostDialogProps) {
+  const { t } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
   return (
@@ -31,11 +34,13 @@ export default function AddJobPostDialog({
     >
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>Add job post</DialogTitle>
+          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
+            {t("partner.jobPosts.addJobPost")}
+          </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenAddJobPostDialog(false)}
             sx={{ p: 0 }}
           >

@@ -1,18 +1,21 @@
 import { Box, MenuItem, Stack, TextField, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import { RestaurantSortBy } from "@/api/backend/models";
 
 const sortOptions = [
-  { value: "best-match", label: "Best match" },
-  { value: "review_rating", label: "Reviews" },
-  { value: "distance", label: "Distance" },
-  { value: "minimum_order_value", label: "Minimum order amount" },
-  { value: "delivery_time", label: "Estimated delivery time" },
-  { value: "delivery_fee", label: "Delivery costs" },
+  { value: "best-match", label: "area.bestMatch" },
+  { value: "review_rating", label: "area.reviewsShort" },
+  { value: "distance", label: "area.distance" },
+  { value: "minimum_order_value", label: "area.minimumOrderAmount" },
+  { value: "delivery_time", label: "area.estimatedDeliveryTime" },
+  { value: "delivery_fee", label: "area.deliveryCosts" },
 ];
 
 export default function RestaurantSort() {
+  const { t } = useTranslation();
+
   const [searchParams, setSearchParams] = useSearchParams();
 
   const value =
@@ -40,7 +43,7 @@ export default function RestaurantSort() {
         sx={{ alignItems: "center", display: { xs: "none", lg: "flex" } }}
       >
         <Typography variant="subtitle2" component="h3" noWrap sx={{ pl: 1 }}>
-          Sort by
+          {t("area.sortBy")}
         </Typography>
 
         <Box>
@@ -67,7 +70,7 @@ export default function RestaurantSort() {
                     value !== "best-match" ? "text.primary" : "text.secondary",
                 }}
               >
-                {option.label}
+                {t(option.label)}
               </MenuItem>
             ))}
           </TextField>
@@ -76,7 +79,7 @@ export default function RestaurantSort() {
 
       <Box sx={{ display: { xs: "block", lg: "none" } }}>
         <Typography variant="subtitle2" component="h3" gutterBottom>
-          Sort by
+          {t("area.sortBy")}
         </Typography>
 
         <TextField
@@ -101,7 +104,7 @@ export default function RestaurantSort() {
                   value !== "best-match" ? "text.primary" : "text.secondary",
               }}
             >
-              {option.label}
+              {t(option.label)}
             </MenuItem>
           ))}
         </TextField>

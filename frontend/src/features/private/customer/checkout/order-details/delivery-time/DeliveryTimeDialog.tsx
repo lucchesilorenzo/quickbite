@@ -1,4 +1,3 @@
-import { useCheckout } from "@customer/contexts/CheckoutProvider";
 import CloseIcon from "@mui/icons-material/Close";
 import {
   Alert,
@@ -8,7 +7,9 @@ import {
   IconButton,
   Stack,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
+import { useCheckout } from "../../../contexts/CheckoutProvider";
 import DeliveryTimeForm from "./DeliveryTimeForm";
 
 import Spinner from "@/components/common/Spinner";
@@ -22,6 +23,7 @@ export default function DeliveryTimeDialog({
   openDeliveryTimeDialog,
   setOpenDeliveryTimeDialog,
 }: DeliveryTimeDialogProps) {
+  const { t } = useTranslation();
   const { isLoadingDeliverySlots, deliverySlotsError } = useCheckout();
 
   return (
@@ -34,12 +36,12 @@ export default function DeliveryTimeDialog({
       <Stack spacing={2}>
         <Stack direction="row" sx={{ justifyContent: "space-between", p: 2 }}>
           <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-            Delivery time
+            {t("customer.checkout.deliveryTime")}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenDeliveryTimeDialog(false)}
             sx={{ p: 0 }}
           >

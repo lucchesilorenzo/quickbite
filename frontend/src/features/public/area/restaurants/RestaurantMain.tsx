@@ -1,4 +1,5 @@
 import { Stack } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import RestaurantSearchContainer from "../search-bar/RestaurantSearchContainer";
 import RestaurantMap from "../search-bar/restaurant-map/RestaurantMap";
@@ -17,6 +18,7 @@ export default function RestaurantMain({
   isLoading,
   hasNoResults,
 }: RestaurantMainProps) {
+  const { t } = useTranslation();
   const { viewMap } = useRestaurants();
 
   // Render the correct content
@@ -28,8 +30,8 @@ export default function RestaurantMain({
     if (hasNoResults) {
       return (
         <FullPageErrorMessage
-          message="No restaurants found in this area"
-          secondaryMessage="Try adjusting your filters or searching a different location."
+          message={t("area.noRestaurantsFound")}
+          secondaryMessage={t("area.adjustFilters")}
         />
       );
     }

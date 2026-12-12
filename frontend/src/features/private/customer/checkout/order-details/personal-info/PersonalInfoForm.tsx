@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Stack, TextField } from "@mui/material";
 import { MuiTelInput } from "mui-tel-input";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import { useAuth } from "@/contexts/AuthProvider";
@@ -18,6 +19,7 @@ type PersonalInfoFormProps = {
 export default function PersonalInfoForm({
   setOpenPersonalInfoDialog,
 }: PersonalInfoFormProps) {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { checkoutData, restaurantId, setCheckoutData } = useCheckout();
 
@@ -70,7 +72,7 @@ export default function PersonalInfoForm({
             {...field}
             required
             autoComplete="off"
-            label="First name"
+            label={t("auth.name")}
             error={!!errors.first_name}
             helperText={
               errors.first_name?.message && (
@@ -90,7 +92,7 @@ export default function PersonalInfoForm({
           <TextField
             {...field}
             required
-            label="Last name"
+            label={t("auth.lastName")}
             error={!!errors.last_name}
             helperText={
               errors.last_name?.message && (
@@ -110,7 +112,7 @@ export default function PersonalInfoForm({
           <MuiTelInput
             {...field}
             required
-            label="Phone number"
+            label={t("customer.profile.phoneNumber")}
             defaultCountry="IT"
             onlyCountries={["IT"]}
             forceCallingCode
@@ -128,10 +130,10 @@ export default function PersonalInfoForm({
       <Button
         type="submit"
         loading={isSubmitting}
-        loadingIndicator="Saving..."
+        loadingIndicator={t("common.saving")}
         variant="contained"
       >
-        Save
+        {t("common.save")}
       </Button>
     </Stack>
   );

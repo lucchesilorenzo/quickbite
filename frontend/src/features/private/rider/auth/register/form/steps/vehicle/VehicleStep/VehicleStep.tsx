@@ -9,11 +9,13 @@ import {
 import { grey } from "@mui/material/colors";
 import { TRegisterFormSchema } from "@rider/schemas/auth.schema";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import { vehicles } from "@/features/private/shared/lib/data/vehicles.data";
 
 export default function VehicleStep() {
+  const { t } = useTranslation();
   const {
     control,
     formState: { errors },
@@ -25,7 +27,7 @@ export default function VehicleStep() {
         variant="h5"
         sx={{ textAlign: "center", fontWeight: 600, mb: 3 }}
       >
-        Choose the vehicle you would like to use
+        {t("rider.register.chooseVehicle")}
       </Typography>
 
       <Controller
@@ -60,7 +62,9 @@ export default function VehicleStep() {
                           }}
                         >
                           <Typography variant="h6">
-                            Own {vehicle.label}
+                            {t("rider.vehicles.ownVehicle", {
+                              vehicle: t(vehicle.label),
+                            })}
                           </Typography>
 
                           <vehicle.icon
@@ -86,21 +90,15 @@ export default function VehicleStep() {
 
       <Stack spacing={3} sx={{ textAlign: "center", mt: 3 }}>
         <Typography variant="body2" sx={{ fontWeight: 600 }}>
-          Vehicles
+          {t("rider.vehicles.vehicleInfoTitle")}
         </Typography>
 
         <Typography variant="body2" sx={{ textDecoration: "underline" }}>
-          If your vehicle does not appear as an option, it means we are
-          currently not recruiting riders for that type of vehicle in your area.
+          {t("rider.vehicles.vehicleInfo")}
         </Typography>
 
         <Typography variant="body2">
-          If the option "My vehicle" is available for this city and you have the
-          intention of selecting it, ensure that your vehicle is robust and can
-          withstand multiple trips and deliveries. Your safety is the top
-          priority: your vehicle must be able to sustain the weight and force
-          necessary to transport orders and provide the necessary power to
-          overcome obstacles.
+          {t("rider.vehicles.myVehicleInfo")}
         </Typography>
       </Stack>
     </Box>

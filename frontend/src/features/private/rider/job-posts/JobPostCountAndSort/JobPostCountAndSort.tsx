@@ -1,7 +1,9 @@
 import { Box, Link, Stack, Typography } from "@mui/material";
 import { useJobPosts } from "@rider/contexts/JobPostsProvider";
+import { useTranslation } from "react-i18next";
 
 export default function JobPostCountAndSort() {
+  const { t } = useTranslation();
   const { jobPostPages, sortBy, handleApplySort } = useJobPosts();
 
   const isAsc = sortBy === "asc";
@@ -15,7 +17,7 @@ export default function JobPostCountAndSort() {
         color="textSecondary"
         sx={{ mb: 2 }}
       >
-        Search results
+        {t("rider.jobPosts.searchResults")}
       </Typography>
 
       <Stack
@@ -24,7 +26,7 @@ export default function JobPostCountAndSort() {
         sx={{ alignItems: "center", justifyContent: "space-between" }}
       >
         <Stack direction="row" spacing={1}>
-          <Typography variant="body2">Sort by:</Typography>
+          <Typography variant="body2">{t("rider.jobPosts.sortBy")}</Typography>
 
           <Link
             component="button"
@@ -38,7 +40,7 @@ export default function JobPostCountAndSort() {
               cursor: isDesc ? "default" : "pointer",
             }}
           >
-            Latest
+            {t("rider.jobPosts.latest")}
           </Link>
 
           <Typography
@@ -61,15 +63,14 @@ export default function JobPostCountAndSort() {
               cursor: isAsc ? "default" : "pointer",
             }}
           >
-            Oldest
+            {t("rider.jobPosts.oldest")}
           </Link>
         </Stack>
 
         {jobPostPages && jobPostPages.length > 0 && (
           <Box>
             <Typography variant="body2" color="textSecondary">
-              {jobPostPages.length} job post
-              {jobPostPages.length === 1 ? "" : "s"}
+              {t("rider.jobPosts.jobPost", { count: jobPostPages.length })}
             </Typography>
           </Box>
         )}

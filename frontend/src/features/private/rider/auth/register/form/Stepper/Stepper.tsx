@@ -11,6 +11,7 @@ import {
 import { steps } from "@rider/lib/data/register-wizard/steps.data";
 import { TRegisterFormSchema } from "@rider/schemas/auth.schema";
 import { useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import AccountSecurityStep from "../steps/account-security/AccountSecurityStep";
 import FinishYourRegistrationStep from "../steps/finish-your-registration/FinishYourRegistrationStep";
@@ -34,6 +35,7 @@ export default function Stepper({
   onBack,
   onSubmit,
 }: StepperProps) {
+  const { t } = useTranslation();
   const {
     handleSubmit,
     formState: { isSubmitting },
@@ -47,8 +49,8 @@ export default function Stepper({
       <MuiStepper activeStep={activeStep} sx={{ mb: 4 }}>
         {steps.map(({ title, subtitle }) => (
           <Step key={title}>
-            <StepLabel>{title}</StepLabel>
-            <Typography variant="caption">{subtitle}</Typography>
+            <StepLabel>{t(title)}</StepLabel>
+            <Typography variant="caption">{t(subtitle)}</Typography>
           </Step>
         ))}
       </MuiStepper>
@@ -74,7 +76,7 @@ export default function Stepper({
               disabled={activeStep === 0}
               onClick={onBack}
             >
-              Previous
+              {t("common.back")}
             </Button>
 
             <Button
@@ -83,10 +85,10 @@ export default function Stepper({
               size="large"
               sx={{ px: 5, fontWeight: 700 }}
               loading={isLastStep && isPending}
-              loadingIndicator="Submitting..."
+              loadingIndicator={t("rider.register.submitting")}
               onClick={isLastStep ? handleSubmit(onSubmit) : onNext}
             >
-              {isLastStep ? "Submit" : "Next"}
+              {isLastStep ? t("rider.register.submit") : t("common.next")}
             </Button>
           </Stack>
         </Stack>

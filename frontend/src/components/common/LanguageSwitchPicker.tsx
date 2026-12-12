@@ -14,7 +14,7 @@ import { languages } from "@/lib/data/languages.data";
 import { changeAppLanguage } from "@/lib/i18n";
 
 export default function LanguageSwitchPicker() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user } = useAuth();
 
   const { mutate: updateLocale } = useUpdateLocale();
@@ -43,7 +43,11 @@ export default function LanguageSwitchPicker() {
 
   return (
     <Box>
-      <IconButton color="inherit" aria-label="menu" onClick={handleMenuClick}>
+      <IconButton
+        color="inherit"
+        aria-label={t("common.changeLanguage")}
+        onClick={handleMenuClick}
+      >
         <LanguageIcon />
       </IconButton>
 

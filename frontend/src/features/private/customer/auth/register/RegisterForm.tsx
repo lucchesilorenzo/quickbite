@@ -25,7 +25,7 @@ import { useMultiCart } from "@/contexts/MultiCartProvider";
 import { calculatePasswordStrength } from "@/lib/utils/validation.utils";
 
 export default function RegisterForm() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { getCarts } = useMultiCart();
 
   const { mutateAsync: registerCustomer, isPending: isRegistering } =
@@ -96,7 +96,7 @@ export default function RegisterForm() {
               {...field}
               required
               autoComplete="off"
-              label="First name"
+              label={t("auth.name")}
               error={!!errors.first_name}
               helperText={
                 errors.first_name?.message && (
@@ -116,7 +116,7 @@ export default function RegisterForm() {
             <TextField
               {...field}
               required
-              label="Last name"
+              label={t("auth.lastName")}
               error={!!errors.last_name}
               helperText={
                 errors.last_name?.message && (
@@ -139,7 +139,7 @@ export default function RegisterForm() {
             type="email"
             autoComplete="off"
             required
-            label="Email address"
+            label={t("auth.email")}
             error={!!errors.email}
             helperText={
               errors.email?.message && (
@@ -161,7 +161,7 @@ export default function RegisterForm() {
               {...field}
               type={showPassword ? "text" : "password"}
               required
-              label="Password"
+              label={t("auth.password")}
               error={!!errors.password}
               helperText={
                 errors.password?.message && (
@@ -194,9 +194,9 @@ export default function RegisterForm() {
             />
           )}
         />
-
-        {password && <PasswordStrengthIndicator strength={strength} />}
       </Stack>
+
+      {password && <PasswordStrengthIndicator strength={strength} />}
 
       <Controller
         name="password_confirmation"
@@ -206,7 +206,7 @@ export default function RegisterForm() {
             {...field}
             type={showPasswordConfirmation ? "text" : "password"}
             required
-            label="Confirm password"
+            label={t("auth.confirmPassword")}
             error={!!errors.password_confirmation}
             helperText={
               errors.password_confirmation?.message && (
@@ -245,10 +245,10 @@ export default function RegisterForm() {
       <Button
         type="submit"
         loading={isSubmitting || isRegistering || isCreating}
-        loadingIndicator="Creating account..."
+        loadingIndicator={t("auth.creatingAccount")}
         variant="contained"
       >
-        Create account
+        {t("auth.createAccount")}
       </Button>
     </Stack>
   );

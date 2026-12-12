@@ -16,12 +16,14 @@ import {
   TextField,
 } from "@mui/material";
 import { Controller, useForm, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import PasswordStrengthIndicator from "@/components/common/PasswordStrengthIndicator";
 import { calculatePasswordStrength } from "@/lib/utils/validation.utils";
 
 export default function EditPersonalInfoPasswordForm() {
+  const { t } = useTranslation();
   const { mutate: updatePassword, isPending: isUpdating } =
     useUpdatePersonalInfo();
 
@@ -64,7 +66,7 @@ export default function EditPersonalInfoPasswordForm() {
             <TextField
               {...field}
               type={showPassword ? "text" : "password"}
-              label="Password"
+              label={t("auth.password")}
               error={!!errors.password}
               helperText={
                 errors.password?.message && (
@@ -108,7 +110,7 @@ export default function EditPersonalInfoPasswordForm() {
           <TextField
             {...field}
             type={showPasswordConfirmation ? "text" : "password"}
-            label="Confirm password"
+            label={t("auth.confirmPassword")}
             error={!!errors.password_confirmation}
             helperText={
               errors.password_confirmation?.message && (
@@ -148,10 +150,10 @@ export default function EditPersonalInfoPasswordForm() {
         <Button
           type="submit"
           loading={isSubmitting || isUpdating}
-          loadingIndicator="Updating..."
+          loadingIndicator={t("common.updating")}
           variant="contained"
         >
-          Update password
+          {t("customer.profile.updatePassword")}
         </Button>
       )}
     </Stack>

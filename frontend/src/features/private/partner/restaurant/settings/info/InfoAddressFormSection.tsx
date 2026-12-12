@@ -2,10 +2,12 @@ import { Stack, TextField, Typography } from "@mui/material";
 import { useInfo } from "@partner/restaurant/settings/contexts/InfoProvider";
 import { TRestaurantSettingsInfoFormSchema } from "@partner/schemas/restaurant-settings.schema";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 
 export default function InfoAddressFormSection() {
+  const { t } = useTranslation();
   const { editMode } = useInfo();
 
   const {
@@ -15,7 +17,7 @@ export default function InfoAddressFormSection() {
 
   return (
     <Stack spacing={2}>
-      <Typography variant="h6">Address info</Typography>
+      <Typography variant="h6">{t("partner.settings.addressInfo")}</Typography>
 
       <Stack spacing={2} direction={{ xs: "column", sm: "row" }}>
         <Controller
@@ -27,7 +29,7 @@ export default function InfoAddressFormSection() {
               required
               variant="filled"
               autoComplete="off"
-              label="Street address"
+              label={t("partner.settings.streetAddress")}
               error={!!errors.street_address}
               helperText={
                 errors.street_address?.message && (
@@ -58,7 +60,7 @@ export default function InfoAddressFormSection() {
               maxRows={5}
               variant="filled"
               autoComplete="off"
-              label="Building number"
+              label={t("partner.settings.buildingNumber")}
               error={!!errors.building_number}
               helperText={
                 errors.building_number?.message && (
@@ -89,7 +91,7 @@ export default function InfoAddressFormSection() {
               variant="filled"
               autoComplete="off"
               required
-              label="Postcode"
+              label={t("partner.settings.postcode")}
               error={!!errors.postcode}
               helperText={
                 errors.postcode?.message && (
@@ -116,7 +118,7 @@ export default function InfoAddressFormSection() {
               variant="filled"
               autoComplete="off"
               required
-              label="City"
+              label={t("partner.settings.city")}
               error={!!errors.city}
               helperText={
                 errors.city?.message && (
@@ -143,7 +145,7 @@ export default function InfoAddressFormSection() {
               variant="filled"
               autoComplete="off"
               required
-              label="State"
+              label={t("partner.settings.state")}
               error={!!errors.state}
               helperText={
                 errors.state?.message && (

@@ -9,6 +9,7 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import RestaurantCartDeliveryFeeDialog from "./RestaurantCartDeliveryFeeDialog";
@@ -23,6 +24,7 @@ import { formatCurrency } from "@/lib/utils/formatting.utils";
 import { getBestRestaurantOfferGivenSubtotal } from "@/lib/utils/restaurants.utils";
 
 export default function RestaurantCartFooter() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { restaurantData } = useRestaurant();
   const { offersData } = useOffers();
@@ -73,7 +75,7 @@ export default function RestaurantCartFooter() {
         sx={{ alignItems: "center", justifyContent: "space-between" }}
       >
         <Typography variant="body2" component="div">
-          Subtotal
+          {t("common.subtotal")}
         </Typography>
 
         <Typography variant="body2" component="div">
@@ -87,7 +89,7 @@ export default function RestaurantCartFooter() {
       >
         <Stack direction="row" sx={{ alignItems: "center" }}>
           <Typography variant="body2" component="div">
-            Delivery fee
+            {t("common.deliveryFee")}
           </Typography>
 
           <IconButton
@@ -103,7 +105,7 @@ export default function RestaurantCartFooter() {
         <Typography variant="body2" component="div">
           {!isDeliveryFeeFree
             ? formatCurrency(restaurantData.data.delivery_fee)
-            : "Free"}
+            : t("common.free")}
         </Typography>
       </Stack>
 
@@ -114,7 +116,7 @@ export default function RestaurantCartFooter() {
         >
           <Stack direction="row" sx={{ alignItems: "center" }}>
             <Typography variant="body2" component="div">
-              Service fee
+              {t("common.serviceFee")}
             </Typography>
 
             <IconButton
@@ -139,7 +141,9 @@ export default function RestaurantCartFooter() {
           sx={{ alignItems: "center", justifyContent: "space-between" }}
         >
           <Typography variant="body2" component="div">
-            {Number(bestOffer.discount_rate) * 100}% off
+            {t("cart.percentOff", {
+              percent: Number(bestOffer.discount_rate) * 100,
+            })}
           </Typography>
 
           <Typography variant="body2" component="div">
@@ -155,7 +159,7 @@ export default function RestaurantCartFooter() {
         sx={{ alignItems: "center", justifyContent: "space-between" }}
       >
         <Typography variant="body2" component="div" sx={{ fontWeight: 700 }}>
-          Total
+          {t("common.total")}
         </Typography>
 
         <Typography variant="body2" component="div" sx={{ fontWeight: 700 }}>
@@ -172,7 +176,7 @@ export default function RestaurantCartFooter() {
           sx={{ fontWeight: 700 }}
           disabled={isCheckoutDisabled || isCartUpdating}
         >
-          Checkout ({formatCurrency(total)})
+          {t("cart.checkoutWithTotal", { total: formatCurrency(total) })}
         </Button>
       </Box>
 

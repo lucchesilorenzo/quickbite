@@ -17,13 +17,14 @@ import {
 } from "@partner/schemas/restaurant-settings.schema";
 import { format } from "date-fns";
 import { Controller, useForm, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import { DeliveryDay } from "@/api/backend/models";
 import AntSwitch from "@/components/common/AntSwitch";
 import FormHelperTextError from "@/components/common/FormHelperTextError";
-import { capitalize } from "@/lib/utils/formatting.utils";
 
 export default function DeliveryTimesEditTab() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const { mutate: updateDeliveryTimes, isPending: isUpdating } =
@@ -96,12 +97,12 @@ export default function DeliveryTimesEditTab() {
               variant={isMobile ? "body2" : "body1"}
               sx={{ fontWeight: 500 }}
             >
-              {capitalize(d.day)}
+              {t(`common.days.${d.day}`)}
             </Typography>
 
             <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
               <Typography variant={isMobile ? "body2" : "body1"}>
-                Open/Closed
+                {t("partner.settings.openClosed")}
               </Typography>
 
               <AntSwitch
@@ -119,7 +120,7 @@ export default function DeliveryTimesEditTab() {
               render={({ field }) => (
                 <TimePicker
                   {...field}
-                  label="Start time"
+                  label={t("partner.settings.startTime")}
                   disabled={!deliveryDays[index].enabled}
                   slotProps={{
                     textField: {
@@ -138,7 +139,7 @@ export default function DeliveryTimesEditTab() {
               render={({ field }) => (
                 <TimePicker
                   {...field}
-                  label="End time"
+                  label={t("partner.settings.endTime")}
                   disabled={!deliveryDays[index].enabled}
                   slotProps={{
                     textField: {
@@ -167,11 +168,11 @@ export default function DeliveryTimesEditTab() {
         variant="contained"
         disabled={isSubmitting || isUpdating}
         loading={isSubmitting || isUpdating}
-        loadingIndicator="Saving..."
+        loadingIndicator={t("common.saving")}
         startIcon={<SaveIcon />}
         sx={{ mt: 3 }}
       >
-        Save
+        {t("common.save")}
       </Button>
     </Box>
   );

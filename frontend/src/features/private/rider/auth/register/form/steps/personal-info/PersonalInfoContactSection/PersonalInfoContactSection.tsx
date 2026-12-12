@@ -2,10 +2,12 @@ import { Box, Stack, TextField, Typography } from "@mui/material";
 import { TRegisterFormSchema } from "@rider/schemas/auth.schema";
 import { MuiTelInput } from "mui-tel-input";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 
 export default function PersonalInfoContactSection() {
+  const { t } = useTranslation();
   const {
     control,
     formState: { errors },
@@ -14,7 +16,7 @@ export default function PersonalInfoContactSection() {
   return (
     <Box>
       <Typography variant="h5" sx={{ fontWeight: 600, mb: 3 }}>
-        What's your contact information?
+        {t("rider.register.whatsYourContact")}
       </Typography>
 
       <Stack spacing={4}>
@@ -26,7 +28,7 @@ export default function PersonalInfoContactSection() {
               {...field}
               required
               autoComplete="off"
-              label="Email address"
+              label={t("auth.email")}
               error={!!errors.email}
               helperText={
                 errors.email?.message && (
@@ -46,7 +48,7 @@ export default function PersonalInfoContactSection() {
             <MuiTelInput
               {...field}
               required
-              label="Phone number"
+              label={t("rider.profile.phoneNumber")}
               defaultCountry="IT"
               onlyCountries={["IT"]}
               forceCallingCode

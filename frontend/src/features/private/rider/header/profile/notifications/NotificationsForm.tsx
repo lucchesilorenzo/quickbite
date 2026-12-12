@@ -1,6 +1,7 @@
 import { Divider, Stack, Typography } from "@mui/material";
 import { TProfileNotificationsFormSchema } from "@rider/schemas/profile-notifications.schema";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { Fragment } from "react/jsx-runtime";
 
 import AntSwitch from "@/components/common/AntSwitch";
@@ -8,12 +9,13 @@ import AntSwitch from "@/components/common/AntSwitch";
 const notificationPreferences = [
   {
     value: "new_delivery",
-    title: "New deliveries",
-    subtitle: "Receive a notification when new deliveries are placed",
+    title: "rider.notifications.newDeliveries",
+    subtitle: "rider.notifications.newDeliveriesDescription",
   },
 ] as const;
 
 export default function NotificationsForm() {
+  const { t } = useTranslation();
   const { control } = useFormContext<TProfileNotificationsFormSchema>();
 
   return (
@@ -27,10 +29,10 @@ export default function NotificationsForm() {
           >
             <Stack spacing={0.5}>
               <Typography variant="body1" sx={{ fontWeight: 600 }}>
-                {preference.title}
+                {t(preference.title)}
               </Typography>
 
-              <Typography variant="body2">{preference.subtitle}</Typography>
+              <Typography variant="body2">{t(preference.subtitle)}</Typography>
             </Stack>
 
             <Controller

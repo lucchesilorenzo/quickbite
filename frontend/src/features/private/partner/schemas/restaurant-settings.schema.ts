@@ -7,39 +7,39 @@ const restaurantSettingsFeesFormDeliverySectionSchema = z.object({
   delivery_fee: z.coerce.number({
     error: (issue) =>
       issue.input === undefined
-        ? "Delivery fee is required."
-        : "Delivery fee must be a number.",
+        ? "validation.deliveryFeeRequired"
+        : "validation.deliveryFeeNumber",
   }),
   min_delivery_time: z.coerce
     .number({
       error: (issue) =>
         issue.input === undefined
-          ? "Minimum delivery time is required."
-          : "Minimum delivery time must be a number.",
+          ? "validation.minDeliveryTimeRequired"
+          : "validation.minDeliveryTimeNumber",
     })
-    .positive("Minimum delivery time must be a positive number."),
+    .positive("validation.minDeliveryTimePositive"),
   max_delivery_time: z.coerce
     .number({
       error: (issue) =>
         issue.input === undefined
-          ? "Maximum delivery time is required."
-          : "Maximum delivery time must be a number.",
+          ? "validation.maxDeliveryTimeRequired"
+          : "validation.maxDeliveryTimeNumber",
     })
-    .positive("Maximum delivery time must be a positive number."),
+    .positive("validation.maxDeliveryTimePositive"),
 });
 
 const restaurantSettingsFeesFormDeliveryOtherFeesSchema = z.object({
   service_fee: z.coerce.number({
     error: (issue) =>
       issue.input === undefined
-        ? "Service fee is required."
-        : "Service fee must be a number.",
+        ? "validation.serviceFeeRequired"
+        : "validation.serviceFeeNumber",
   }),
   min_amount: z.coerce.number({
     error: (issue) =>
       issue.input === undefined
-        ? "Minimum order amount is required."
-        : "Minimum order amount must be a number.",
+        ? "validation.minOrderAmountRequired"
+        : "validation.minOrderAmountNumber",
   }),
 });
 
@@ -49,8 +49,7 @@ export const restaurantSettingsFeesFormSchema = z
     ...restaurantSettingsFeesFormDeliveryOtherFeesSchema.shape,
   })
   .refine((data) => data.min_delivery_time <= data.max_delivery_time, {
-    message:
-      "Minimum delivery time must be less or equal than maximum delivery time.",
+    message: "validation.minDeliveryTimeLessOrEqualMax",
     path: ["min_delivery_time"],
   });
 
@@ -68,8 +67,7 @@ export const restaurantSettingsDeliveryTimesFormSchema = z.object({
           (data.enabled && data.start_time && data.end_time) ||
           (!data.enabled && !data.start_time && !data.end_time),
         {
-          message:
-            "Start time and end time must be provided if delivery is enabled.",
+          message: "validation.startEndRequiredWhenEnabled",
           path: ["start_time"],
         },
       )
@@ -79,7 +77,7 @@ export const restaurantSettingsDeliveryTimesFormSchema = z.object({
           data.end_time === null ||
           data.start_time < data.end_time,
         {
-          message: "Start time must be before end time.",
+          message: "validation.startBeforeEnd",
           path: ["start_time"],
         },
       ),
@@ -97,18 +95,17 @@ export function restaurantSettingsOffersFormSchema(minAmount: number) {
         .number({
           error: (issue) =>
             issue.input === undefined
-              ? "Minimum discount amount is required."
-              : "Minimum discount amount must be a number.",
+              ? "validation.minDiscountRequired"
+              : "validation.minDiscountNumber",
         })
-        .positive("Minimum discount amount must be a positive number."),
+        .positive("validation.minDiscountPositive"),
     })
     .refine((data) => data.discount_rate, {
-      message: "Discount rate is required.",
+      message: "validation.discountRateRequired",
       path: ["discount_rate"],
     })
     .refine((data) => data.min_discount_amount >= minAmount, {
-      message:
-        "Minimum discount amount must be greater or equal than the minimum order amount.",
+      message: "validation.minDiscountGreaterOrEqualMinOrder",
       path: ["min_discount_amount"],
     });
 }
@@ -117,35 +114,35 @@ export const restaurantSettingsInfoFormSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Please fill out your name.")
-    .max(50, "Name is too long."),
-  description: z.string().trim().max(200, "Description is too long."),
+    .min(1, "validation.fillName")
+    .max(50, "validation.nameTooLong"),
+  description: z.string().trim().max(200, "validation.descriptionTooLong"),
   street_address: z
     .string()
     .trim()
-    .min(1, "Please fill out your street address.")
-    .max(50, "Street address is too long."),
+    .min(1, "validation.fillStreetAddress")
+    .max(50, "validation.streetAddressTooLong"),
   building_number: z
     .string()
     .trim()
-    .min(1, "Please fill out your building number.")
-    .max(50, "Building number is too long."),
+    .min(1, "validation.fillBuildingNumber")
+    .max(50, "validation.buildingNumberTooLong"),
   postcode: z
     .string()
     .trim()
-    .min(1, "Please fill out your postcode.")
-    .max(50, "Postcode is too long."),
+    .min(1, "validation.fillPostcode")
+    .max(50, "validation.postcodeTooLong"),
   city: z
     .string()
     .trim()
-    .min(1, "Please fill out your city.")
-    .max(50, "City is too long."),
+    .min(1, "validation.fillCity")
+    .max(50, "validation.cityTooLong"),
   state: z
     .string()
     .trim()
-    .min(1, "Please fill out your state.")
-    .max(50, "State is too long."),
-  email: z.email({ error: "Please enter a valid email address." }),
+    .min(1, "validation.fillState")
+    .max(50, "validation.stateTooLong"),
+  email: z.email({ error: "validation.invalidEmail" }),
   phone_number: z
     .string()
     .trim()
@@ -153,13 +150,13 @@ export const restaurantSettingsInfoFormSchema = z.object({
       (phone_number) =>
         matchIsValidTel(phone_number, { onlyCountries: ["IT"] }),
       {
-        error: "Please enter a valid phone number.",
+        error: "validation.invalidPhoneNumber",
       },
     ),
   categories: z
     .array(z.uuid())
-    .min(1, "Please select at least one category.")
-    .max(3, "You can select up to 3 categories."),
+    .min(1, "validation.selectAtLeastOneCategory")
+    .max(3, "validation.maxThreeCategories"),
   logo: z.union([z.string(), z.instanceof(FileList)]).nullable(),
   cover: z.union([z.string(), z.instanceof(FileList)]).nullable(),
 });

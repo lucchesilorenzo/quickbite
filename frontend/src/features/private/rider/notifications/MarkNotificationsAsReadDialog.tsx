@@ -10,6 +10,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { useMarkNotificationsAsRead } from "@rider/hooks/notifications/useMarkNotificationsAsRead";
+import { useTranslation } from "react-i18next";
 
 type MarkNotificationsAsReadDialogProps = {
   openMarkNotificationsAsReadDialog: boolean;
@@ -22,12 +23,14 @@ export default function MarkNotificationsAsReadDialog({
   openMarkNotificationsAsReadDialog,
   setOpenMarkNotificationsAsReadDialog,
 }: MarkNotificationsAsReadDialogProps) {
+  const { t } = useTranslation();
+
   const { mutate: markNotificationsAsRead, isPending: isMarking } =
     useMarkNotificationsAsRead({ setOpenMarkNotificationsAsReadDialog });
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
-  function handleDeleteOffer() {
+  function handleMarkAsRead() {
     markNotificationsAsRead();
   }
 
@@ -42,12 +45,12 @@ export default function MarkNotificationsAsReadDialog({
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
           <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-            Mark all as read
+            {t("rider.notifications.markAllAsReadDialog")}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenMarkNotificationsAsReadDialog(false)}
             sx={{ p: 0 }}
           >
@@ -56,22 +59,22 @@ export default function MarkNotificationsAsReadDialog({
         </Stack>
 
         <DialogContent sx={{ p: 0 }}>
-          Are you sure you want to mark all notifications as read?
+          {t("rider.notifications.areYouSureMarkAllRead")}
         </DialogContent>
 
         <DialogActions>
           <Button onClick={() => setOpenMarkNotificationsAsReadDialog(false)}>
-            Cancel
+            {t("common.cancel")}
           </Button>
 
           <Button
-            onClick={handleDeleteOffer}
+            onClick={handleMarkAsRead}
             disabled={isMarking}
             loading={isMarking}
-            loadingIndicator="Marking..."
+            loadingIndicator={t("rider.notifications.marking")}
             autoFocus
           >
-            Confirm
+            {t("common.confirm")}
           </Button>
         </DialogActions>
       </Stack>

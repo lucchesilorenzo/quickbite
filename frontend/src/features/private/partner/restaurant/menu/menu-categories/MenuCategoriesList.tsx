@@ -14,6 +14,7 @@ import { Box, Grid, Typography, debounce } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useUpdateMenuCategoriesOrder } from "@partner/hooks/restaurants/menu/categories/useUpdateMenuCategoriesOrder";
 import { useGetMenu } from "@partner/hooks/restaurants/menu/useGetMenu";
+import { useTranslation } from "react-i18next";
 
 import MenuCategoryItem from "./MenuCategoryItem";
 
@@ -21,6 +22,7 @@ import FullPageErrorMessage from "@/components/common/FullPageErrorMessage";
 import Spinner from "@/components/common/Spinner";
 
 export default function MenuCategoriesList() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const {
@@ -86,7 +88,7 @@ export default function MenuCategoriesList() {
   if (!menuCategories?.length) {
     return (
       <Typography variant="body1" sx={{ textAlign: "center", mt: 3 }}>
-        Start adding your menu categories here.
+        {t("partner.menu.startAddingMenuCategories")}
       </Typography>
     );
   }
@@ -94,8 +96,7 @@ export default function MenuCategoriesList() {
   return (
     <Box sx={{ mt: 3 }}>
       <Typography variant="body2" sx={{ mb: 3 }}>
-        Drag and drop menu categories to change their order. The new order will
-        automatically update in the public restaurant menu
+        {t("partner.menu.dragAndDropMenuCategories")}
       </Typography>
 
       <DndContext sensors={sensors} onDragEnd={handleMenuCategorySort}>

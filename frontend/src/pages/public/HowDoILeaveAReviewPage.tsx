@@ -2,11 +2,14 @@ import { useEffect } from "react";
 
 import { Container, Typography, useMediaQuery } from "@mui/material";
 import Sections from "@public/how-do-i-leave-a-review/Sections";
+import { useTranslation } from "react-i18next";
 
 export default function HowDoILeaveAReviewPage() {
+  const { t, i18n } = useTranslation();
+
   useEffect(() => {
-    document.title = "How do I leave a review? | QuickBite";
-  }, []);
+    document.title = `${t("howDoILeaveAReview.title")} | QuickBite`;
+  }, [t, i18n.resolvedLanguage]);
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
@@ -17,7 +20,7 @@ export default function HowDoILeaveAReviewPage() {
         variant={isMobile ? "h5" : "h4"}
         sx={{ fontWeight: 700, mb: 5 }}
       >
-        How do I leave a review?
+        {t("howDoILeaveAReview.title")}
       </Typography>
 
       <Sections />

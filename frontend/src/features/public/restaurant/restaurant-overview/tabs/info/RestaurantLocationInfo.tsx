@@ -5,6 +5,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { RestaurantResource } from "@/api/backend/models";
 import { getRestaurantOpeningTime } from "@/lib/utils/restaurants.utils";
@@ -16,13 +17,15 @@ type RestaurantLocationInfoProps = {
 export default function RestaurantLocationInfo({
   restaurant,
 }: RestaurantLocationInfoProps) {
+  const { t } = useTranslation();
+
   const openingTime = getRestaurantOpeningTime(restaurant);
 
   const availability = restaurant.force_close
-    ? "Temporarily closed"
+    ? t("common.temporarilyClosed")
     : openingTime
-      ? `From ${openingTime}`
-      : "Closed";
+      ? t("common.fromTime", { time: openingTime })
+      : t("common.closed");
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
@@ -39,7 +42,7 @@ export default function RestaurantLocationInfo({
     >
       <CardContent sx={{ px: 2 }}>
         <Typography variant="body1" component="div" sx={{ fontWeight: 700 }}>
-          Address
+          {t("common.address")}
         </Typography>
 
         <Typography variant="body1" component="div">
@@ -51,7 +54,7 @@ export default function RestaurantLocationInfo({
         </Typography>
 
         {restaurant.is_open ? (
-          <Chip label="Open" color="success" sx={{ mt: 1 }} />
+          <Chip label={t("common.open")} color="success" sx={{ mt: 1 }} />
         ) : (
           <Chip variant="outlined" label={availability} sx={{ mt: 1 }} />
         )}

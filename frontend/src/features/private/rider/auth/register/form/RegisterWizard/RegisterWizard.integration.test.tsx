@@ -241,6 +241,7 @@ describe("RegisterWizard (integration)", () => {
       postcode: "",
       city: "",
       state: "",
+      locale: "en",
     };
     const { user, nextButton } = renderComponent();
 

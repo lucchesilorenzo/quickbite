@@ -4,6 +4,7 @@ import OrderStatusBadge from "./OrderStatusBadge";
 
 import { OrderStatus } from "@/api/backend/models";
 import { orderStatuses } from "@/lib/data/orders.data";
+import i18n from "@/lib/i18n";
 
 describe("OrderStatusBadge", () => {
   function renderComponent(status: OrderStatus) {
@@ -15,7 +16,7 @@ describe("OrderStatusBadge", () => {
     ({ value, label }) => {
       renderComponent(value);
 
-      expect(screen.getByText(label)).toBeInTheDocument();
+      expect(screen.getByText(i18n.t(label))).toBeInTheDocument();
     },
   );
 });

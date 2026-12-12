@@ -1,9 +1,12 @@
 import { Box, Grid, Stack, Typography, useMediaQuery } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import LocationSearch from "@/components/common/LocationSearch";
 
 export default function HomeHero() {
+  const { t } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
   return (
@@ -18,7 +21,7 @@ export default function HomeHero() {
             component="h1"
             sx={{ fontWeight: 700 }}
           >
-            Order food and more
+            {t("homepage.title")}
           </Typography>
 
           <Typography
@@ -26,7 +29,7 @@ export default function HomeHero() {
             component="h2"
             sx={{ fontWeight: 700 }}
           >
-            Restaurants and grocery stores delivering near you
+            {t("homepage.subtitle")}
           </Typography>
 
           <LocationSearch />
@@ -45,7 +48,7 @@ export default function HomeHero() {
           <Box
             component="img"
             src="/quickbite-hero.png"
-            alt="QuickBite Hero"
+            alt={t("homepage.heroImageAlt")}
             sx={{
               height: { xs: "300px", md: "100%" },
             }}

@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useGetJobPost } from "@partner/hooks/restaurants/job-posts/useGetJobPost";
+import { useTranslation } from "react-i18next";
 
 import EditJobPostForm from "../EditJobPostForm";
 
@@ -26,6 +27,7 @@ export default function EditJobPostDialog({
   openEditJobPostDialog,
   setOpenEditJobPostDialog,
 }: EditJobPostDialogProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const {
@@ -51,12 +53,12 @@ export default function EditJobPostDialog({
       <Stack spacing={2} sx={{ p: 0 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between", p: 2 }}>
           <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-            Edit job post
+            {t("partner.jobPosts.editJobPost")}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenEditJobPostDialog(false)}
             sx={{ p: 0 }}
           >

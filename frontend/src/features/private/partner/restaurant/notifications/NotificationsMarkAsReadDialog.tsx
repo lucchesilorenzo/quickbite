@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useMarkNotificationsAsRead } from "@partner/hooks/notifications/useMarkNotificationsAsRead";
+import { useTranslation } from "react-i18next";
 
 type NotificationsMarkAsReadDialogProps = {
   openMarkUserNotificationsAsRead: boolean;
@@ -23,6 +24,7 @@ export default function NotificationsMarkAsReadDialog({
   openMarkUserNotificationsAsRead,
   setOpenMarkUserNotificationsAsRead,
 }: NotificationsMarkAsReadDialogProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const { mutate: markUserNotificationsAsRead, isPending: isMarking } =
@@ -33,7 +35,7 @@ export default function NotificationsMarkAsReadDialog({
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
-  function handleDeleteOffer() {
+  function handleMarkAsRead() {
     markUserNotificationsAsRead();
   }
 
@@ -48,12 +50,12 @@ export default function NotificationsMarkAsReadDialog({
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
           <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-            Mark all as read
+            {t("partner.notifications.markAllAsReadDialog")}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenMarkUserNotificationsAsRead(false)}
             sx={{ p: 0 }}
           >
@@ -62,22 +64,22 @@ export default function NotificationsMarkAsReadDialog({
         </Stack>
 
         <DialogContent sx={{ p: 0 }}>
-          Are you sure you want to mark all notifications as read?
+          {t("partner.notifications.areYouSureMarkAllRead")}
         </DialogContent>
 
         <DialogActions>
           <Button onClick={() => setOpenMarkUserNotificationsAsRead(false)}>
-            Cancel
+            {t("common.cancel")}
           </Button>
 
           <Button
-            onClick={handleDeleteOffer}
+            onClick={handleMarkAsRead}
             disabled={isMarking}
             loading={isMarking}
-            loadingIndicator="Marking..."
+            loadingIndicator={t("partner.notifications.marking")}
             autoFocus
           >
-            Confirm
+            {t("common.confirm")}
           </Button>
         </DialogActions>
       </Stack>

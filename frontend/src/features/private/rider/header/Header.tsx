@@ -10,6 +10,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import { useNotifications } from "../contexts/NotificationsProvider";
@@ -18,6 +19,7 @@ import Navigation from "./Navigation";
 import ProfileMenu from "./profile/ProfileMenu";
 
 export default function Header() {
+  const { t } = useTranslation();
   const { notificationsData } = useNotifications();
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
@@ -55,9 +57,9 @@ export default function Header() {
           spacing={isMobile ? 1 : 2}
           sx={{ alignItems: "center" }}
         >
-          <Tooltip title="Notifications">
+          <Tooltip title={t("nav.notifications")}>
             <Link to="/rider/notifications">
-              <IconButton aria-label="notifications">
+              <IconButton aria-label={t("common.notifications")}>
                 <Badge
                   badgeContent={notificationsData?.unread_count}
                   color="error"

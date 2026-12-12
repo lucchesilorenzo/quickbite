@@ -7,19 +7,11 @@ import { MemoryRouter, useNavigate } from "react-router-dom";
 import Header from "./Header";
 
 vi.mock("../HeaderDialog", () => ({
-  default: () => (
-    <button aria-label="menu" data-testid="header-dialog">
-      HeaderDialog
-    </button>
-  ),
+  default: () => <div data-testid="header-dialog" />,
 }));
 
 vi.mock("@customer/header/CustomerHeaderDialog", () => ({
-  default: () => (
-    <button aria-label="menu" data-testid="customer-header-dialog">
-      CustomerHeaderDialog
-    </button>
-  ),
+  default: () => <div data-testid="customer-header-dialog" />,
 }));
 
 vi.mock("react-router-dom", async (importOriginal) => {

@@ -9,6 +9,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { UserResource } from "@/api/backend/models";
 import { vehicles } from "@/features/private/shared/lib/data/vehicles.data";
@@ -24,6 +25,7 @@ export default function ViewProfileDialog({
   openViewProfileDialog,
   setOpenViewProfileDialog,
 }: ViewProfileDialogProps) {
+  const { t } = useTranslation();
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
   const vehicle = vehicles.find(
@@ -47,7 +49,7 @@ export default function ViewProfileDialog({
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenViewProfileDialog(false)}
             sx={{ p: 0 }}
           >
@@ -58,17 +60,23 @@ export default function ViewProfileDialog({
         <DialogContent sx={{ p: 0 }}>
           <Stack spacing={1}>
             <Box>
-              <Typography sx={{ fontWeight: 600 }}>Email</Typography>
+              <Typography sx={{ fontWeight: 600 }}>
+                {t("partner.staff.email")}
+              </Typography>
               <Typography>{staffMember?.email}</Typography>
             </Box>
 
             <Box>
-              <Typography sx={{ fontWeight: 600 }}>Phone number</Typography>
+              <Typography sx={{ fontWeight: 600 }}>
+                {t("partner.staff.phoneNumber")}
+              </Typography>
               <Typography>{staffMember?.phone_number}</Typography>
             </Box>
 
             <Box>
-              <Typography sx={{ fontWeight: 600 }}>Address</Typography>
+              <Typography sx={{ fontWeight: 600 }}>
+                {t("partner.staff.address")}
+              </Typography>
               <Typography>
                 {staffMember?.street_address} {staffMember?.building_number},{" "}
                 {staffMember?.postcode} {staffMember?.city},{" "}
@@ -77,11 +85,13 @@ export default function ViewProfileDialog({
             </Box>
 
             <Box>
-              <Typography sx={{ fontWeight: 600 }}>Vehicle</Typography>
+              <Typography sx={{ fontWeight: 600 }}>
+                {t("partner.staff.vehicle")}
+              </Typography>
 
               <Stack direction="row" spacing={1}>
                 {VehicleIcon && <VehicleIcon />}
-                <Typography>{vehicle?.label}</Typography>
+                <Typography>{t(vehicle?.label ?? "")}</Typography>
               </Stack>
             </Box>
           </Stack>

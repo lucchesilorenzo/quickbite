@@ -8,8 +8,10 @@ import {
   Typography,
 } from "@mui/material";
 import { useStats } from "@partner/contexts/StatsProvider";
+import { useTranslation } from "react-i18next";
 
 export default function StatsDetailsYearSelect() {
+  const { t } = useTranslation();
   const {
     statsData,
     isLoadingStats,
@@ -36,7 +38,7 @@ export default function StatsDetailsYearSelect() {
   return (
     <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
       <Typography variant="body1" sx={{ fontWeight: 500 }}>
-        Year
+        {t("common.year")}
       </Typography>
 
       {isLoadingStats ? (

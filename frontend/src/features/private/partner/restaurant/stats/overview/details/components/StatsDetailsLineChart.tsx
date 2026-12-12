@@ -1,5 +1,6 @@
 import { LineChart } from "@mui/x-charts";
 import { useStats } from "@partner/contexts/StatsProvider";
+import { useTranslation } from "react-i18next";
 
 import FullPageErrorMessage from "@/components/common/FullPageErrorMessage";
 import { formatCurrency } from "@/lib/utils/formatting.utils";
@@ -15,9 +16,11 @@ export default function StatsDetailsLineChart({
   lineId,
   lineLabel,
 }: StatsDetailsLineChartProps) {
+  const { t } = useTranslation();
   const { statsData, range, isLoadingStats, statsError } = useStats();
 
-  const label = range === "all" ? "Month" : "Day of the month";
+  const label =
+    range === "all" ? t("partner.stats.month") : t("partner.stats.dayOfMonth");
 
   if (statsError) {
     return <FullPageErrorMessage message={statsError.message} />;
@@ -62,10 +65,16 @@ export default function StatsDetailsLineChart({
           label: lineLabel,
           data: statsData?.stats.map((d) => d.value) ?? [],
           valueFormatter: (value, { dataIndex }) => {
-            const orderCount = statsData?.stats[dataIndex]?.total;
-            return `${formatCurrency(value || 0)} (${orderCount} ${
-              lineId === "revenue" ? "delivered" : "rejected"
-            } orders)`;
+            const orderCount = statsData?.stats[dataIndex]?.total ?? 0;
+            const ordersKey =
+              lineId === "revenue"
+                ? "partner.stats.deliveredOrders"
+                : "partner.stats.rejectedOrders";
+
+            return t(ordersKey, {
+              amount: formatCurrency(value || 0),
+              count: orderCount,
+            });
           },
         },
       ]}

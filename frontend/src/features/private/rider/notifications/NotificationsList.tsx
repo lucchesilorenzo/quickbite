@@ -1,4 +1,5 @@
 import { Box, Skeleton, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { useNotifications } from "../contexts/NotificationsProvider";
 import NotificationItem from "./NotificationItem";
@@ -6,6 +7,7 @@ import NotificationItem from "./NotificationItem";
 import CustomPagination from "@/components/common/CustomPagination";
 
 export default function NotificationsList() {
+  const { t } = useTranslation();
   const { notificationsData, isLoadingNotifications, page, setPage } =
     useNotifications();
 
@@ -13,7 +15,7 @@ export default function NotificationsList() {
     return (
       <Stack
         aria-busy="true"
-        aria-label="Loading notifications"
+        aria-label={t("common.loading")}
         spacing={2}
         sx={{ my: 3 }}
       >
@@ -33,7 +35,7 @@ export default function NotificationsList() {
     <Stack spacing={2} sx={{ my: 3 }}>
       {!notificationsData?.data.length ? (
         <Typography variant="body1" sx={{ textAlign: "center" }}>
-          No notifications yet.
+          {t("rider.notifications.noNotificationsYet")}
         </Typography>
       ) : (
         <Stack spacing={2}>

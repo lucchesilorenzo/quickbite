@@ -1,8 +1,11 @@
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import { Box, Button, Stack, Typography, useMediaQuery } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router-dom";
 
 export default function EmptyOrders() {
+  const { t } = useTranslation();
+
   const [searchParams, setSearchParams] = useSearchParams();
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
@@ -35,10 +38,12 @@ export default function EmptyOrders() {
           sx={{ fontWeight: 700 }}
           gutterBottom
         >
-          No orders yet
+          {t("customer.orders.emptyOrders")}
         </Typography>
 
-        <Typography variant="body1">No history available</Typography>
+        <Typography variant="body1">
+          {t("customer.orders.noHistory")}
+        </Typography>
       </Box>
 
       <Button
@@ -49,7 +54,7 @@ export default function EmptyOrders() {
         color="inherit"
         sx={{ border: "1px solid #dbd9d7", fontWeight: 700 }}
       >
-        Explore restaurants
+        {t("customer.orders.exploreRestaurants")}
       </Button>
     </Stack>
   );

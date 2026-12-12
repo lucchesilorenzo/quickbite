@@ -11,11 +11,14 @@ import {
   restaurantSettingsInfoFormSchema,
 } from "@partner/schemas/restaurant-settings.schema";
 import { FormProvider, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 export default function PartnerSettingsInfoPage() {
+  const { t, i18n } = useTranslation();
+
   useEffect(() => {
-    document.title = "Restaurant info | QuickBite";
-  }, []);
+    document.title = `${t("partner.settings.restaurantInfo")} | QuickBite`;
+  }, [t, i18n.resolvedLanguage]);
 
   const { restaurantData } = useRestaurant();
 

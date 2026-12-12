@@ -14,6 +14,7 @@ import {
 } from "@mui/x-data-grid";
 import { useNotifications } from "@toolpad/core/useNotifications";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 
 import { useGetJobApplications } from "../../hooks/restaurants/job-applications/useGetJobApplications";
@@ -22,6 +23,7 @@ import ConfirmJobApplicationDialog from "./ConfirmJobApplicationDialog";
 import env from "@/lib/env";
 
 export default function JobApplicationsTable() {
+  const { t } = useTranslation();
   const { jobPostId } = useParams();
 
   const [openConfirmJobApplicationDialog, setOpenConfirmJobApplicationDialog] =
@@ -77,7 +79,7 @@ export default function JobApplicationsTable() {
 
       URL.revokeObjectURL(url);
     } catch {
-      notifications.show("Failed to download resume.", {
+      notifications.show(t("partner.jobApplications.failedToDownloadResume"), {
         key: "download-resume-error",
         severity: "error",
       });
@@ -89,15 +91,15 @@ export default function JobApplicationsTable() {
     { label: string; color: ChipProps["color"] }
   > = {
     pending: {
-      label: "Pending",
+      label: t("partner.jobApplications.statusPending"),
       color: "default",
     },
     accepted: {
-      label: "Accepted",
+      label: t("partner.jobApplications.statusAccepted"),
       color: "success",
     },
     rejected: {
-      label: "Rejected",
+      label: t("partner.jobApplications.statusRejected"),
       color: "error",
     },
   } as const;
@@ -105,33 +107,33 @@ export default function JobApplicationsTable() {
   const columns: GridColDef[] = [
     {
       field: "first_name",
-      headerName: "First name",
+      headerName: t("partner.jobApplications.firstName"),
       width: 100,
     },
     {
       field: "last_name",
-      headerName: "Last name",
+      headerName: t("partner.jobApplications.lastName"),
       width: 100,
     },
     {
       field: "email",
-      headerName: "Email",
+      headerName: t("partner.jobApplications.email"),
       width: 200,
     },
     {
       field: "phone_number",
-      headerName: "Phone number",
+      headerName: t("partner.jobApplications.phoneNumber"),
       width: 200,
     },
     {
       field: "resume",
-      headerName: "Resume",
+      headerName: t("partner.jobApplications.resume"),
       width: 100,
       renderCell: ({ row }) => (
-        <Tooltip title="Download resume">
+        <Tooltip title={t("partner.jobApplications.downloadResume")}>
           <IconButton
             onClick={() => downloadResume(row.id)}
-            aria-label="Download resume"
+            aria-label={t("partner.jobApplications.downloadResume")}
             size="small"
           >
             <UploadFileOutlinedIcon fontSize="small" />
@@ -141,7 +143,7 @@ export default function JobApplicationsTable() {
     },
     {
       field: "status",
-      headerName: "Status",
+      headerName: t("partner.jobApplications.status"),
       width: 120,
       renderCell: ({ value }) => (
         <Chip
@@ -153,7 +155,7 @@ export default function JobApplicationsTable() {
     },
     {
       field: "actions",
-      headerName: "Actions",
+      headerName: t("partner.jobApplications.actions"),
       filterable: false,
       sortable: false,
       disableExport: true,
@@ -170,9 +172,9 @@ export default function JobApplicationsTable() {
         }
 
         return (
-          <Tooltip title="Confirm application">
+          <Tooltip title={t("partner.jobApplications.confirmApplication")}>
             <IconButton
-              aria-label="Confirm application"
+              aria-label={t("partner.jobApplications.confirmApplication")}
               size="small"
               onClick={() => {
                 setSelectedJobApplicationId(row.id);
@@ -209,7 +211,7 @@ export default function JobApplicationsTable() {
     <Stack spacing={2} sx={{ my: 2 }}>
       <Stack>
         <DataGrid
-          aria-label="Job applications table"
+          aria-label={t("partner.jobApplications.ariaLabel")}
           sx={{
             "& .MuiDataGrid-cell:focus": { outline: "none" },
             "& .MuiDataGrid-cell:focus-within": { outline: "none" },

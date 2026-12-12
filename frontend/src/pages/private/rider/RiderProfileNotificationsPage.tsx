@@ -9,14 +9,17 @@ import {
   profileNotificationsFormSchema,
 } from "@rider/schemas/profile-notifications.schema";
 import { FormProvider, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import HeadingBlock from "@/components/common/HeadingBlock";
 import { useAuth } from "@/contexts/AuthProvider";
 
 export default function RiderProfileNotificationsPage() {
+  const { t, i18n } = useTranslation();
+
   useEffect(() => {
-    document.title = "Notification preferences | QuickBite";
-  }, []);
+    document.title = `${t("common.notificationPreferences")} | QuickBite`;
+  }, [t, i18n.resolvedLanguage]);
 
   const { user } = useAuth();
 
@@ -44,8 +47,8 @@ export default function RiderProfileNotificationsPage() {
   return (
     <FormProvider {...methods}>
       <HeadingBlock
-        title="Notifications"
-        description="Manage your notifications preferences"
+        title={t("rider.profile.notifications")}
+        description={t("rider.profile.notificationsDescription")}
       />
 
       <Stack
@@ -61,7 +64,7 @@ export default function RiderProfileNotificationsPage() {
           <Button
             type="submit"
             loading={isSubmitting || isUpdating}
-            loadingIndicator="Saving..."
+            loadingIndicator={t("common.saving")}
             variant="contained"
             sx={{
               bgcolor: "#212121",
@@ -69,7 +72,7 @@ export default function RiderProfileNotificationsPage() {
               "&:hover": { bgcolor: "#333333" },
             }}
           >
-            Save preferences
+            {t("common.savePreferences")}
           </Button>
         </Stack>
       </Stack>

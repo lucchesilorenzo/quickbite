@@ -9,6 +9,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import PartnerRegisterForm from "./hero/RegisterForm";
@@ -22,6 +23,8 @@ export default function RegisterFormDialog({
   openRegisterFormDialog,
   setOpenRegisterFormDialog,
 }: RegisterFormDialogProps) {
+  const { t } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
   return (
@@ -35,12 +38,12 @@ export default function RegisterFormDialog({
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
           <DialogTitle variant="h6" sx={{ p: 0, fontWeight: 700 }}>
-            Sign up
+            {t("auth.register")}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenRegisterFormDialog(false)}
             sx={{ p: 0 }}
           >
@@ -50,12 +53,12 @@ export default function RegisterFormDialog({
 
         <DialogContent sx={{ p: 0 }}>
           <Typography variant="h6" sx={{ fontWeight: 700 }}>
-            Grow your orders, your customers and your brand
+            {t("partner.auth.growOrders")}
           </Typography>
 
           <Box sx={{ my: 2 }}>
             <Typography variant="body2" component="div">
-              Already have an account?{" "}
+              {t("partner.auth.alreadyHaveAccount")}{" "}
               <Typography
                 component={Link}
                 to="/partner/auth/login"
@@ -63,7 +66,7 @@ export default function RegisterFormDialog({
                 color="info"
                 sx={{ fontWeight: 500, "&:hover": { textDecoration: "none" } }}
               >
-                Log in
+                {t("partner.auth.logInLink")}
               </Typography>
             </Typography>
           </Box>

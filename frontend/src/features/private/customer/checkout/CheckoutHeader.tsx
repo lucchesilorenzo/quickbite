@@ -1,6 +1,7 @@
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import RestaurantMenuIcon from "@mui/icons-material/RestaurantMenu";
 import { AppBar, IconButton, Stack, Toolbar, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 
 import CustomerHeaderDialog from "../header/CustomerHeaderDialog";
@@ -10,6 +11,7 @@ import { useAuth } from "@/contexts/AuthProvider";
 import { isCustomer } from "@/lib/utils/auth.utils";
 
 export default function CheckoutHeader() {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   const navigate = useNavigate();
@@ -41,7 +43,7 @@ export default function CheckoutHeader() {
         </Stack>
 
         <Typography variant="body2" component="div" sx={{ fontWeight: 700 }}>
-          Checkout
+          {t("common.checkout")}
         </Typography>
 
         {isCustomer(user) ? <CustomerHeaderDialog /> : <HeaderDialog />}

@@ -15,6 +15,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import DeleteMenuItemDialog from "./DeleteMenuItemDialog";
 import EditMenuItemDialog from "./EditMenuItemDialog";
@@ -27,6 +28,8 @@ type MenuItemProps = {
 };
 
 export default function MenuItem({ menuItem }: MenuItemProps) {
+  const { t } = useTranslation();
+
   const [openEditMenuItemDialog, setOpenEditMenuItemDialog] = useState(false);
   const [openDeleteMenuItemDialog, setOpenDeleteMenuItemDialog] =
     useState(false);
@@ -48,7 +51,7 @@ export default function MenuItem({ menuItem }: MenuItemProps) {
             size="small"
             color="error"
             onClick={() => setOpenDeleteMenuItemDialog(true)}
-            aria-label="Delete menu item"
+            aria-label={t("partner.menu.deleteMenuItem")}
           >
             <DeleteIcon fontSize="small" />
           </IconButton>
@@ -63,7 +66,7 @@ export default function MenuItem({ menuItem }: MenuItemProps) {
                 bgcolor: grey[200],
               },
             }}
-            aria-label="Drag to reorder"
+            aria-label={t("partner.menu.dragToReorder")}
           >
             <DragIndicatorIcon fontSize="small" />
           </IconButton>
@@ -107,7 +110,7 @@ export default function MenuItem({ menuItem }: MenuItemProps) {
                   >
                     {menuItem.is_available
                       ? formatCurrency(menuItem.price)
-                      : "Unavailable"}
+                      : t("partner.menu.unavailable")}
                   </Typography>
 
                   {menuItem.description && (

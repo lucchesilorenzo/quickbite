@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
 import { Button, Stack, Typography, useMediaQuery } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 type ErrorPageProps = {
@@ -11,14 +12,16 @@ type ErrorPageProps = {
 
 export default function ErrorPage({
   error,
-  secondaryMessage = "But there's loads more to see!",
+  secondaryMessage,
   showExploreButton = true,
 }: ErrorPageProps) {
+  const { t, i18n } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
 
   useEffect(() => {
-    document.title = `${error?.message || "Page not found"} | QuickBite`;
-  }, [error?.message]);
+    document.title = `${error?.message || t("common.pageNotFound")} | QuickBite`;
+  }, [error?.message, t, i18n.resolvedLanguage]);
 
   return (
     <Stack
@@ -35,17 +38,17 @@ export default function ErrorPage({
           component="h2"
           sx={{ fontWeight: 700 }}
         >
-          {error?.message || "We can't find that page."}
+          {error?.message || t("errorPage.cantFindPage")}
         </Typography>
 
         <Typography variant={isMobile ? "h6" : "h5"} component="p">
-          {secondaryMessage}
+          {secondaryMessage ?? t("errorPage.moreToSee")}
         </Typography>
       </Stack>
 
       {showExploreButton && (
         <Button variant="contained" component={Link} to="/">
-          Explore
+          {t("errorPage.explore")}
         </Button>
       )}
     </Stack>

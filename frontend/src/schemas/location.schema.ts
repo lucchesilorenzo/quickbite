@@ -5,12 +5,12 @@ export const editLocationFormSchema = z.object({
     .number({
       error: (issue) => {
         if (issue.code === "invalid_type") {
-          return { message: "House number must be a number." };
+          return { message: "validation.houseNumberNumber" };
         }
       },
     })
-    .int("House number must be an integer.")
-    .positive("House number must be a positive number."),
+    .int("validation.houseNumberInteger")
+    .positive("validation.houseNumberPositive"),
 });
 
 export type TEditLocationFormSchema = z.infer<typeof editLocationFormSchema>;

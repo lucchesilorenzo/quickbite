@@ -1,8 +1,10 @@
 import { Button } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useUpdateRestaurantApprovedStatus } from "@partner/hooks/restaurants/restaurant/useUpdateRestaurantApprovedStatus";
+import { useTranslation } from "react-i18next";
 
 export default function RestaurantApprovalButton() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const { mutate: updateRestaurantApprovedStatus, isPending: isUpdating } =
@@ -19,10 +21,10 @@ export default function RestaurantApprovalButton() {
       variant="outlined"
       disabled={isUpdating}
       loading={isUpdating}
-      loadingIndicator="Checking..."
+      loadingIndicator={t("partner.dashboard.checking")}
       onClick={handleRestaurantApproval}
     >
-      Approve restaurant
+      {t("partner.dashboard.approveRestaurant")}
     </Button>
   );
 }

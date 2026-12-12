@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { Box, Dialog, DialogContent, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 type PreviewImageDialogProps = {
   openPreviewImageDialog: boolean;
@@ -13,6 +14,7 @@ export default function PreviewImageDialog({
   image,
   setOpenPreviewImageDialog,
 }: PreviewImageDialogProps) {
+  const { t } = useTranslation();
   const [lastImage, setLastImage] = useState<File | string | null>(null);
   const [loadError, setLoadError] = useState(false);
 
@@ -43,7 +45,9 @@ export default function PreviewImageDialog({
           }}
         >
           {loadError ? (
-            <Typography color="error">Unable to load image</Typography>
+            <Typography color="error">
+              {t("partner.settings.unableToLoadImage")}
+            </Typography>
           ) : (
             <Box
               component="img"

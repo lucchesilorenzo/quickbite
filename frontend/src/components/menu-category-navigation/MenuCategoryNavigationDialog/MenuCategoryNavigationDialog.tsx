@@ -10,6 +10,7 @@ import {
   Stack,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import MenuCategoryNavigationItem from "../MenuCategoryNavigationItem";
 
@@ -28,10 +29,12 @@ type MenuCategoryNavigationDialogProps = {
 export default function MenuCategoryNavigationDialog({
   menuCategories,
   openMenuCategoryNavigationDialog,
-  title = "Categories",
+  title,
   setOpenMenuCategoryNavigationDialog,
   onSlideClick,
 }: MenuCategoryNavigationDialogProps) {
+  const { t } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
   return (
@@ -44,11 +47,13 @@ export default function MenuCategoryNavigationDialog({
     >
       <Stack spacing={2}>
         <Stack direction="row" sx={{ justifyContent: "space-between", p: 2 }}>
-          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>{title}</DialogTitle>
+          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
+            {title ?? t("common.categories")}
+          </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenMenuCategoryNavigationDialog(false)}
             sx={{ p: 0 }}
           >

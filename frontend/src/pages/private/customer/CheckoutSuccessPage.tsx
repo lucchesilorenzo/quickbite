@@ -4,14 +4,17 @@ import { useGetOrder } from "@customer/hooks/orders/useGetOrder";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import ReportGmailerrorredIcon from "@mui/icons-material/ReportGmailerrorred";
 import { Button, Stack, Typography, useMediaQuery } from "@mui/material";
+import { Trans, useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 
 import FullPageSpinner from "@/components/common/FullPageSpinner";
 
 export default function CheckoutSuccessPage() {
+  const { t, i18n } = useTranslation();
+
   useEffect(() => {
-    document.title = "Checkout success | QuickBite";
-  }, []);
+    document.title = `${t("checkoutSuccess.title")} | QuickBite`;
+  }, [t, i18n.resolvedLanguage]);
 
   const { orderId } = useParams();
 
@@ -44,7 +47,7 @@ export default function CheckoutSuccessPage() {
           component="p"
           sx={{ textAlign: "center" }}
         >
-          {orderError?.message || "Something went wrong."}
+          {orderError?.message || t("common.somethingWentWrong")}
         </Typography>
       </Stack>
     );
@@ -67,20 +70,24 @@ export default function CheckoutSuccessPage() {
           component="p"
           sx={{ textAlign: "center" }}
         >
-          Your order{" "}
-          <Typography
-            variant={isMobile ? "h6" : "h5"}
-            component="span"
-            sx={{ fontWeight: 700 }}
-          >
-            # {orderData?.data.order_code}
-          </Typography>{" "}
-          has been placed successfully!
+          <Trans
+            i18nKey="checkoutSuccess.orderPlaced"
+            values={{ code: orderData?.data.order_code }}
+            components={{
+              strong: (
+                <Typography
+                  variant={isMobile ? "h6" : "h5"}
+                  component="span"
+                  sx={{ fontWeight: 700 }}
+                />
+              ),
+            }}
+          />
         </Typography>
       </Stack>
 
       <Button variant="contained" component={Link} to="/">
-        Back to home page
+        {t("checkoutSuccess.backToHome")}
       </Button>
     </Stack>
   );

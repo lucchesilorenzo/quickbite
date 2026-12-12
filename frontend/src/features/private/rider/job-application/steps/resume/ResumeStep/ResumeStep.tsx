@@ -2,6 +2,7 @@ import UploadFileOutlinedIcon from "@mui/icons-material/UploadFileOutlined";
 import { Box, Button, Stack, Typography } from "@mui/material";
 import { TJobApplicationFormSchema } from "@rider/schemas/job-applications.schema";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import ResumePreview from "../ResumePreview";
 
@@ -9,6 +10,7 @@ import FormHelperTextError from "@/components/common/FormHelperTextError";
 import VisuallyHiddenInput from "@/components/common/VisuallyHiddenInput";
 
 export default function ResumeStep() {
+  const { t } = useTranslation();
   const {
     control,
     formState: { errors },
@@ -26,7 +28,7 @@ export default function ResumeStep() {
   return (
     <Box>
       <Typography variant="h5" sx={{ fontWeight: 600, mb: 3 }}>
-        Add your resume for the employer to review
+        {t("rider.jobApplication.addYourResume")}
       </Typography>
 
       <ResumePreview />
@@ -43,10 +45,12 @@ export default function ResumeStep() {
               fullWidth
               startIcon={<UploadFileOutlinedIcon />}
             >
-              {field.value.length > 0 ? "Upload a new file" : "Upload file"}
+              {field.value.length > 0
+                ? t("common.uploadNewFile")
+                : t("common.uploadFile")}
               <VisuallyHiddenInput
                 type="file"
-                aria-label="Upload resume"
+                aria-label={t("rider.jobApplication.uploadResume")}
                 accept="application/pdf"
                 onChange={(e) => handleFileUpload(e, field.onChange)}
               />

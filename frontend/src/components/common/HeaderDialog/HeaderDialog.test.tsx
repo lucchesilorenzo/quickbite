@@ -6,6 +6,7 @@ import { MemoryRouter } from "react-router-dom";
 import HeaderDialog from "./HeaderDialog";
 
 import { headerDialogOptions } from "@/lib/data/navigation.data";
+import i18n from "@/lib/i18n";
 
 describe("HeaderDialog", () => {
   function renderComponent() {
@@ -48,10 +49,9 @@ describe("HeaderDialog", () => {
     );
 
     headerDialogOptions.forEach((option) => {
-      expect(screen.getByRole("link", { name: option.label })).toHaveAttribute(
-        "href",
-        option.href,
-      );
+      expect(
+        screen.getByRole("link", { name: i18n.t(option.label) }),
+      ).toHaveAttribute("href", option.href);
     });
   });
 

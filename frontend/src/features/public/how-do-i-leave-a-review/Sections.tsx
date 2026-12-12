@@ -1,8 +1,13 @@
 import { Box, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
-import { howDoILeaveAReviewSections } from "@/lib/data/content.data";
+import { getHowDoILeaveAReviewSections } from "@/lib/data/content.data";
 
 export default function Sections() {
+  const { t } = useTranslation();
+
+  const howDoILeaveAReviewSections = getHowDoILeaveAReviewSections(t);
+
   return (
     <Box>
       {howDoILeaveAReviewSections.map(({ title, content }, index) => (

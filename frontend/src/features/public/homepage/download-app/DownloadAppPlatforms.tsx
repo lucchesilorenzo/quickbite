@@ -1,9 +1,12 @@
 import { Box, Stack, useMediaQuery } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import DownloadAppImage from "./DownloadAppImage";
 
 export default function DownloadAppPlatforms() {
+  const { t } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
 
   return (
@@ -17,7 +20,7 @@ export default function DownloadAppPlatforms() {
           <Box
             component="img"
             src="/ios-download.png"
-            alt="App Store"
+            alt={t("homepage.appStore")}
             sx={{
               width: { xs: 120, md: 150 },
               objectFit: "contain",
@@ -33,7 +36,7 @@ export default function DownloadAppPlatforms() {
           <Box
             component="img"
             src="/android-download.png"
-            alt="Google Play"
+            alt={t("homepage.googlePlay")}
             sx={{
               width: { xs: 120, md: 160 },
               objectFit: "contain",

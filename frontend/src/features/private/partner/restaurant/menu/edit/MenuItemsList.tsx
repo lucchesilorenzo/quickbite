@@ -15,6 +15,7 @@ import { useMenu } from "@partner/contexts/MenuProvider";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useUpdateMenuItemsOrder } from "@partner/hooks/restaurants/menu/items/useUpdateMenuItemsOrder";
 import { useGetMenu } from "@partner/hooks/restaurants/menu/useGetMenu";
+import { useTranslation } from "react-i18next";
 
 import MenuItem from "./MenuItem";
 
@@ -23,6 +24,7 @@ import FullPageErrorMessage from "@/components/common/FullPageErrorMessage";
 import Spinner from "@/components/common/Spinner";
 
 export default function MenuItemsList() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const { selectedMenuCategoryId } = useMenu();
 
@@ -95,8 +97,8 @@ export default function MenuItemsList() {
     return (
       <Typography variant="body1" sx={{ textAlign: "center", mt: 4 }}>
         {selectedMenuCategoryId
-          ? "No menu items found. A menu category must have at least one menu item."
-          : "Select a menu category."}
+          ? t("partner.menu.noMenuItemsFound")
+          : t("partner.menu.selectMenuCategory")}
       </Typography>
     );
   }

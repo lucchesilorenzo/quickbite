@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNotifications } from "@toolpad/core/useNotifications";
+import { useTranslation } from "react-i18next";
 
 import { getPublicAuth } from "@/api/backend/endpoints/public-auth/public-auth";
 import {
@@ -17,6 +18,8 @@ type UseForgotPasswordOptions = {
 export function useForgotPassword({
   setOpenForgotPasswordDialog,
 }: UseForgotPasswordOptions) {
+  const { t } = useTranslation();
+
   const queryClient = useQueryClient();
   const notifications = useNotifications();
 
@@ -34,7 +37,7 @@ export function useForgotPassword({
       queryClient.invalidateQueries({ queryKey: ["auth"] });
       setOpenForgotPasswordDialog(false);
 
-      notifications.show("Email sent successfully.", {
+      notifications.show(t("forgotPassword.success"), {
         key: "forgot-password-success",
         severity: "success",
       });

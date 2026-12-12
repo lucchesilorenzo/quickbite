@@ -2,6 +2,7 @@ import CustomerHeaderDialog from "@customer/header/CustomerHeaderDialog";
 import PersonIcon from "@mui/icons-material/Person";
 import RestaurantMenuIcon from "@mui/icons-material/RestaurantMenu";
 import { AppBar, Button, Stack, Toolbar, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import HeaderDialog from "@/components/common/HeaderDialog";
@@ -10,6 +11,7 @@ import { headerDialogOptions } from "@/lib/data/navigation.data";
 import { isCustomer } from "@/lib/utils/auth.utils";
 
 export default function HomeHeader() {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   return (
@@ -48,7 +50,7 @@ export default function HomeHeader() {
                 component={Link}
                 to={route.href}
               >
-                {route.label}
+                {t(route.label)}
               </Button>
             ))}
 
@@ -59,7 +61,7 @@ export default function HomeHeader() {
               component={Link}
               to="/customer/auth/login"
             >
-              Log in
+              {t("header.logIn")}
             </Button>
           )}
 
@@ -78,7 +80,7 @@ export default function HomeHeader() {
               component={Link}
               to="/customer/auth/login"
             >
-              Log in
+              {t("header.logIn")}
             </Button>
           )}
 

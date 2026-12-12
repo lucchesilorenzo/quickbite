@@ -1,20 +1,23 @@
 import { Box, Button, Divider, Typography } from "@mui/material";
+import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import SocialButtonGroup from "../../components/SocialButtonGroup";
 import LoginForm from "../LoginForm";
 
 export default function LoginFormCardMobile() {
+  const { t } = useTranslation();
+
   return (
     <Box sx={{ display: { xs: "block", lg: "none" }, p: 3 }}>
       <Typography variant="h5" sx={{ fontWeight: 700, mb: 4 }}>
-        Log in
+        {t("auth.login")}
       </Typography>
 
       <LoginForm />
 
       <Box sx={{ mt: 4 }}>
-        <Divider sx={{ my: 2 }}>Not registered yet?</Divider>
+        <Divider sx={{ my: 2 }}>{t("customer.auth.notRegisteredYet")}</Divider>
 
         <Button
           component={Link}
@@ -24,7 +27,7 @@ export default function LoginFormCardMobile() {
           fullWidth
           sx={{ border: "1px solid #dbd9d7", fontWeight: 700 }}
         >
-          Create an account
+          {t("auth.createAccount")}
         </Button>
       </Box>
 
@@ -32,27 +35,35 @@ export default function LoginFormCardMobile() {
 
       <Box sx={{ textAlign: "center", mt: 4 }}>
         <Typography variant="caption" component="div">
-          By logging in, you agree to our{" "}
-          <Typography
-            component={Link}
-            to="/terms-and-conditions"
-            variant="caption"
-            color="inherit"
-            sx={{ fontWeight: 500, "&:hover": { textDecoration: "none" } }}
-          >
-            Terms of Service
-          </Typography>{" "}
-          and{" "}
-          <Typography
-            component={Link}
-            to="/privacy-policy"
-            variant="caption"
-            color="inherit"
-            sx={{ fontWeight: 500, "&:hover": { textDecoration: "none" } }}
-          >
-            Privacy Statement
-          </Typography>
-          .
+          <Trans
+            i18nKey="customer.auth.legal"
+            components={{
+              terms: (
+                <Typography
+                  component={Link}
+                  to="/terms-and-conditions"
+                  variant="caption"
+                  color="inherit"
+                  sx={{
+                    fontWeight: 500,
+                    "&:hover": { textDecoration: "none" },
+                  }}
+                />
+              ),
+              privacy: (
+                <Typography
+                  component={Link}
+                  to="/privacy-policy"
+                  variant="caption"
+                  color="inherit"
+                  sx={{
+                    fontWeight: 500,
+                    "&:hover": { textDecoration: "none" },
+                  }}
+                />
+              ),
+            }}
+          />
         </Typography>
       </Box>
     </Box>

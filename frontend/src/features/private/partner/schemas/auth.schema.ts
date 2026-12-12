@@ -9,75 +9,72 @@ export const registerFormSchema = z
     business_name: z
       .string()
       .trim()
-      .min(1, "Please fill out your business name.")
-      .max(50, "Business name is too long."),
+      .min(1, "validation.fillBusinessName")
+      .max(50, "validation.businessNameTooLong"),
     street_address: z
       .string()
       .trim()
-      .min(1, "Please fill out your street address.")
-      .max(50, "Street address is too long."),
+      .min(1, "validation.fillStreetAddress")
+      .max(50, "validation.streetAddressTooLong"),
     building_number: z
       .string()
       .trim()
-      .min(1, "Please fill out your building number.")
-      .max(50, "Building number is too long."),
+      .min(1, "validation.fillBuildingNumber")
+      .max(50, "validation.buildingNumberTooLong"),
     postcode: z
       .string()
       .trim()
-      .min(1, "Please fill out your postcode.")
-      .max(50, "Postcode is too long."),
+      .min(1, "validation.fillPostcode")
+      .max(50, "validation.postcodeTooLong"),
     city: z
       .string()
       .trim()
-      .min(1, "Please fill out your city.")
-      .max(50, "City is too long."),
+      .min(1, "validation.fillCity")
+      .max(50, "validation.cityTooLong"),
     state: z
       .string()
       .trim()
-      .min(1, "Please fill out your state.")
-      .max(50, "State is too long."),
+      .min(1, "validation.fillState")
+      .max(50, "validation.stateTooLong"),
     first_name: z
       .string()
       .trim()
-      .min(1, "Please fill out your first name.")
-      .max(50, "First name is too long."),
+      .min(1, "validation.fillFirstName")
+      .max(50, "validation.firstNameTooLong"),
     last_name: z
       .string()
       .trim()
-      .min(1, "Please fill out your last name.")
-      .max(50, "Last name is too long."),
-    email: z.email({ error: "Please enter a valid email address." }),
+      .min(1, "validation.fillLastName")
+      .max(50, "validation.lastNameTooLong"),
+    email: z.email({ error: "validation.invalidEmail" }),
     phone_number: z
       .string()
       .trim()
-      .min(1, "Please fill out your phone number.")
+      .min(1, "validation.fillPhoneNumber")
       .refine(
         (phone_number) =>
           matchIsValidTel(phone_number, { onlyCountries: ["IT"] }),
         {
-          error: "Please enter a valid phone number.",
+          error: "validation.invalidPhoneNumber",
         },
       ),
     date_of_birth: z
       .string()
       .trim()
-      .min(1, "Please fill out your date of birth.")
+      .min(1, "validation.fillDateOfBirth")
       .refine((data_of_birth) => isAdult(data_of_birth), {
-        error: "You must be at least 18 years old.",
+        error: "validation.mustBeAdult",
       }),
     password: z
       .string()
       .trim()
-      .min(
-        8,
-        "Your password should be at least 8 characters long, contain both lower and upper-case letters, and include either a number or a symbol.",
-      )
-      .max(50, "Password is too long.")
+      .min(8, "validation.passwordRequirements")
+      .max(50, "validation.passwordTooLong")
       .check((ctx) => {
         if (!/[A-Z]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one uppercase letter.",
+            message: "validation.passwordUppercase",
             input: ctx.value,
           });
         }
@@ -85,7 +82,7 @@ export const registerFormSchema = z
         if (!/[a-z]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one lowercase letter.",
+            message: "validation.passwordLowercase",
             input: ctx.value,
           });
         }
@@ -93,7 +90,7 @@ export const registerFormSchema = z
         if (!/[0-9]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one number.",
+            message: "validation.passwordNumber",
             input: ctx.value,
           });
         }
@@ -101,7 +98,7 @@ export const registerFormSchema = z
         if (!/[^A-Za-z0-9]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one special character.",
+            message: "validation.passwordSpecial",
             input: ctx.value,
           });
         }
@@ -109,16 +106,13 @@ export const registerFormSchema = z
     password_confirmation: z
       .string()
       .trim()
-      .min(
-        8,
-        "Your password should be at least 8 characters long, contain both lower and upper-case letters, and include either a number or a symbol.",
-      )
-      .max(50, "Password is too long.")
+      .min(8, "validation.passwordRequirements")
+      .max(50, "validation.passwordTooLong")
       .check((ctx) => {
         if (!/[A-Z]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one uppercase letter.",
+            message: "validation.passwordUppercase",
             input: ctx.value,
           });
         }
@@ -126,7 +120,7 @@ export const registerFormSchema = z
         if (!/[a-z]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one lowercase letter.",
+            message: "validation.passwordLowercase",
             input: ctx.value,
           });
         }
@@ -134,7 +128,7 @@ export const registerFormSchema = z
         if (!/[0-9]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one number.",
+            message: "validation.passwordNumber",
             input: ctx.value,
           });
         }
@@ -142,7 +136,7 @@ export const registerFormSchema = z
         if (!/[^A-Za-z0-9]/.test(ctx.value)) {
           ctx.issues.push({
             code: "custom",
-            message: "Password must contain at least one special character.",
+            message: "validation.passwordSpecial",
             input: ctx.value,
           });
         }
@@ -150,13 +144,13 @@ export const registerFormSchema = z
     locale: z.enum(Object.values(Locale)),
   })
   .refine((data) => data.password === data.password_confirmation, {
-    error: "Passwords do not match.",
+    error: "validation.passwordsDoNotMatch",
     path: ["password_confirmation"],
   });
 
 export const loginFormSchema = z.object({
-  email: z.email({ error: "Please enter a valid email address." }),
-  password: z.string().min(1, "Please fill out your password."),
+  email: z.email({ error: "validation.invalidEmail" }),
+  password: z.string().min(1, "validation.fillPassword"),
 });
 
 export type TRegisterFormSchema = z.infer<typeof registerFormSchema>;

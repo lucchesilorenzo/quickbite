@@ -7,6 +7,7 @@ import {
   Stack,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import LocationSearchArea from "./LocationSearchArea";
 
@@ -19,6 +20,8 @@ export default function LocationSearchDialog({
   openLocationSearchDialog,
   setOpenLocationSearchDialog,
 }: LocationSearchDialogProps) {
+  const { t } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
 
   return (
@@ -32,12 +35,12 @@ export default function LocationSearchDialog({
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
           <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-            Enter your location
+            {t("area.enterLocation")}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="menu"
+            aria-label={t("common.menu")}
             onClick={() => setOpenLocationSearchDialog(false)}
             sx={{ p: 0 }}
           >

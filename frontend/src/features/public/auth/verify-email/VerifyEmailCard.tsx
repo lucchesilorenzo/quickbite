@@ -1,9 +1,11 @@
 import { Button, Paper, Stack, Typography } from "@mui/material";
+import { Trans, useTranslation } from "react-i18next";
 
 import { useAuth } from "@/contexts/AuthProvider";
 import { useEmailVerification } from "@/hooks/auth/useEmailVerification";
 
 export default function VerifyEmailCard() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { mutate: sendVerification, isPending: isVerifying } =
     useEmailVerification();
@@ -16,33 +18,31 @@ export default function VerifyEmailCard() {
     <Paper elevation={3} sx={{ p: 4, maxWidth: 800, mx: "auto" }}>
       <Stack spacing={2}>
         <Typography variant="h5" sx={{ fontWeight: 700 }}>
-          Verify your email
+          {t("verifyEmail.title")}
         </Typography>
 
         <Typography>
-          A verification email has been sent to{" "}
-          <Typography component="span" sx={{ fontWeight: 600 }}>
-            {user?.email}
-          </Typography>
-          . Please check your inbox and click the link to activate your account.
+          <Trans
+            i18nKey="verifyEmail.sentTo"
+            values={{ email: user?.email }}
+            components={{
+              bold: <Typography component="span" sx={{ fontWeight: 600 }} />,
+            }}
+          />
         </Typography>
 
-        <Typography>
-          Didn't receive the email? Make sure to check your Junk/Spam folder.
-        </Typography>
+        <Typography>{t("verifyEmail.didntReceive")}</Typography>
 
-        <Typography>
-          You can also resend the verification email if needed.
-        </Typography>
+        <Typography>{t("verifyEmail.canResend")}</Typography>
 
         <Button
           loading={isVerifying}
-          loadingIndicator="Sending..."
+          loadingIndicator={t("common.sending")}
           variant="contained"
           color="primary"
           onClick={handleSendEmailVerification}
         >
-          Resend
+          {t("verifyEmail.resend")}
         </Button>
       </Stack>
     </Paper>

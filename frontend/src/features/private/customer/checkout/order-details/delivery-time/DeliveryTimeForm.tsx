@@ -22,6 +22,7 @@ import {
 } from "@mui/material";
 import { format } from "date-fns";
 import { Controller, useForm, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 
@@ -32,6 +33,7 @@ type DeliveryTimeFormProps = {
 export default function DeliveryTimeForm({
   setOpenDeliveryTimeDialog,
 }: DeliveryTimeFormProps) {
+  const { t } = useTranslation();
   const { checkoutData, restaurantId, deliverySlotsData, setCheckoutData } =
     useCheckout();
 
@@ -94,7 +96,7 @@ export default function DeliveryTimeForm({
                 onClick={() => field.onChange("asap")}
                 disabled={!deliverySlotsData?.is_asap_available}
               >
-                <ListItemText primary="As soon as possible" />
+                <ListItemText primary={t("customer.checkout.asap")} />
                 <Radio checked={field.value === "asap"} />
               </ListItemButton>
             </ListItem>
@@ -118,7 +120,7 @@ export default function DeliveryTimeForm({
                 }}
                 disabled={!deliverySlotsData?.delivery_slots.length}
               >
-                <ListItemText primary="Schedule for later" />
+                <ListItemText primary={t("customer.checkout.scheduleLater")} />
                 <Radio checked={field.value === "schedule"} />
               </ListItemButton>
             </ListItem>
@@ -175,10 +177,10 @@ export default function DeliveryTimeForm({
               !deliverySlotsData?.delivery_slots.length)
           }
           loading={isSubmitting}
-          loadingIndicator="Saving..."
+          loadingIndicator={t("common.saving")}
           variant="contained"
         >
-          Save
+          {t("common.save")}
         </Button>
       </Stack>
     </Stack>

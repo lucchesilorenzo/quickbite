@@ -45,12 +45,12 @@ api.interceptors.response.use(
       throw new ApiError(
         error instanceof Error
           ? error.message
-          : "An unexpected error occurred.",
+          : i18n.t("common.unexpectedError"),
       );
     }
 
     if (!error.config) {
-      throw new ApiError("An unexpected error occurred.");
+      throw new ApiError(i18n.t("common.unexpectedError"));
     }
 
     const originalRequest: InternalAxiosRequestConfig & { _retry?: boolean } =

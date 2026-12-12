@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { Paper, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import EmptyRestaurantCart from "./EmptyRestaurantCart";
 import RestaurantCartFooter from "./RestaurantCartFooter";
@@ -13,6 +14,7 @@ import { useMultiCart } from "@/contexts/MultiCartProvider";
 import { useRestaurant } from "@/contexts/RestaurantProvider";
 
 export default function RestaurantCart() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const { isEmpty, cartTotal, isCartUpdating } = useMultiCart();
 
@@ -77,7 +79,7 @@ export default function RestaurantCart() {
         variant="h5"
         sx={{ textAlign: "center", fontWeight: 700, p: 2 }}
       >
-        Cart
+        {t("common.cart")}
       </Typography>
 
       <RestaurantCartShippingInfo />

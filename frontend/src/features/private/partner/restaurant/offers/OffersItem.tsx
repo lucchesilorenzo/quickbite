@@ -9,6 +9,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { yellow } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import DeleteOfferDialog from "./DeleteOfferDialog";
 import EditOfferDialog from "./EditOfferDialog";
@@ -22,6 +23,7 @@ type OffersItemProps = {
 };
 
 export default function OffersItem({ offer, hasSibling }: OffersItemProps) {
+  const { t } = useTranslation();
   const [openEditOfferDialog, setOpenEditOfferDialog] = useState(false);
   const [openDeleteOfferDialog, setOpenDeleteOfferDialog] = useState(false);
 
@@ -43,12 +45,14 @@ export default function OffersItem({ offer, hasSibling }: OffersItemProps) {
         disableElevation
         onClick={() => setOpenEditOfferDialog(true)}
       >
-        {Number(offer.discount_rate) * 100}% off when you spend{" "}
-        {formatCurrency(offer.min_discount_amount)} or more
+        {Number(offer.discount_rate) * 100}%{" "}
+        {t("partner.offers.off", {
+          amount: formatCurrency(offer.min_discount_amount),
+        })}
       </Button>
 
       <IconButton
-        aria-label="Delete offer"
+        aria-label={t("partner.offers.deleteOffer")}
         color="error"
         onClick={() => setOpenDeleteOfferDialog(true)}
       >

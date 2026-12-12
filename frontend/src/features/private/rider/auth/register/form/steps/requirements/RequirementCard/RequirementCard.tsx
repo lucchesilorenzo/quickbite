@@ -1,6 +1,7 @@
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import { Box, Paper, Stack, Typography } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 type RequirementCardProps = {
   requirement: {
@@ -11,6 +12,8 @@ type RequirementCardProps = {
 };
 
 export default function RequirementCard({ requirement }: RequirementCardProps) {
+  const { t } = useTranslation();
+
   return (
     <Paper
       key={requirement.title}
@@ -25,10 +28,10 @@ export default function RequirementCard({ requirement }: RequirementCardProps) {
 
         <Box>
           <Typography variant="body1" sx={{ fontWeight: 600, mb: 1 }}>
-            {requirement.title}
+            {t(requirement.title)}
           </Typography>
 
-          <Typography variant="body2">{requirement.description}</Typography>
+          <Typography variant="body2">{t(requirement.description)}</Typography>
         </Box>
       </Stack>
     </Paper>

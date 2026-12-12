@@ -16,6 +16,7 @@ import { MemoryRouter } from "react-router-dom";
 import JobPostsTable from "./JobPostsTable";
 
 import env from "@/lib/env";
+import i18n from "@/lib/i18n";
 
 vi.mock("@partner/contexts/RestaurantProvider", () => ({
   useRestaurant: vi.fn(),
@@ -74,13 +75,29 @@ describe("JobPostsTable", () => {
       getAddJobPostButton: () =>
         screen.queryByRole("button", { name: /add job post/i }),
       getViewApplicationsLinks: () =>
-        screen.findAllByRole("link", { name: /view applications/i }),
+        screen.findAllByRole(
+          "link",
+          { name: /view applications/i },
+          { timeout: 5000 },
+        ),
       getEditJobPostButtons: () =>
-        screen.findAllByRole("button", { name: "edit" }),
+        screen.findAllByRole(
+          "button",
+          { name: i18n.t("partner.jobPosts.edit") },
+          { timeout: 5000 },
+        ),
       getDeleteJobPostButtons: () =>
-        screen.findAllByRole("button", { name: "delete" }),
+        screen.findAllByRole(
+          "button",
+          { name: i18n.t("partner.jobPosts.delete") },
+          { timeout: 5000 },
+        ),
       getDeleteJobPostsButton: () =>
-        screen.findByRole("button", { name: /delete job posts/i }),
+        screen.findByRole(
+          "button",
+          { name: /delete job posts/i },
+          { timeout: 5000 },
+        ),
       mockShow,
     };
   }

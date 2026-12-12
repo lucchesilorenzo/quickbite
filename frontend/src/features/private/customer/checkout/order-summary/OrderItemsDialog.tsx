@@ -11,6 +11,7 @@ import {
   Stack,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import OrderItemsHeader from "./OrderItemsHeader";
 import OrderItemsList from "./OrderItemsList";
@@ -24,6 +25,7 @@ export default function OrderItemsDialog({
   openOrderItemsDialog,
   setOpenOrderItemsDialog,
 }: OrderItemsDialogProps) {
+  const { t } = useTranslation();
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
   return (
@@ -36,11 +38,13 @@ export default function OrderItemsDialog({
     >
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>Your items</DialogTitle>
+          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
+            {t("checkout.yourItems")}
+          </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenOrderItemsDialog(false)}
             sx={{ p: 0 }}
           >
@@ -61,7 +65,7 @@ export default function OrderItemsDialog({
               fullWidth
               onClick={() => setOpenOrderItemsDialog(false)}
             >
-              Done
+              {t("common.done")}
             </Button>
           </Box>
         </DialogActions>

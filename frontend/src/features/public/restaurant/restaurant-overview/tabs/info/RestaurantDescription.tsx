@@ -1,10 +1,12 @@
 import StorefrontIcon from "@mui/icons-material/Storefront";
 import { Box, Card, Stack, Typography, useMediaQuery } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import { useRestaurant } from "@/contexts/RestaurantProvider";
 
 export default function RestaurantDescription() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
@@ -19,7 +21,7 @@ export default function RestaurantDescription() {
           component="div"
           sx={{ fontWeight: 700 }}
         >
-          A little bit about us
+          {t("restaurant.aboutUs")}
         </Typography>
       </Stack>
 

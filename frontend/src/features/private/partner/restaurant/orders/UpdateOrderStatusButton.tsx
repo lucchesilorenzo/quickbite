@@ -12,6 +12,7 @@ import {
   Tooltip,
 } from "@mui/material";
 import { useUpdateOrderStatus } from "@partner/hooks/restaurants/orders/useUpdateOrderStatus";
+import { useTranslation } from "react-i18next";
 
 import { statusTransitions } from "../../lib/data/orders.data";
 
@@ -26,6 +27,7 @@ type UpdateOrderStatusButtonProps = {
 export default function UpdateOrderStatusButton({
   order,
 }: UpdateOrderStatusButtonProps) {
+  const { t } = useTranslation();
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [status, setStatus] = useState(order.status);
 
@@ -53,7 +55,7 @@ export default function UpdateOrderStatusButton({
         fullWidth
         onClick={handleClick}
       >
-        Update status
+        {t("partner.orders.updateStatus")}
       </Button>
 
       <Popover
@@ -83,12 +85,12 @@ export default function UpdateOrderStatusButton({
                   disabled={disabledStatuses.includes(value)}
                   selected={value === order.status}
                 >
-                  {label}
+                  {t(label)}
                 </MenuItem>
               ))}
             </Select>
 
-            <Tooltip title="Reset">
+            <Tooltip title={t("common.reset")}>
               <Box component="span">
                 <IconButton onClick={() => setStatus(order.status)}>
                   <RestartAltOutlinedIcon />
@@ -102,11 +104,11 @@ export default function UpdateOrderStatusButton({
             onClick={handleConfirm}
             disabled={status === order.status || isUpdating}
             loading={isUpdating}
-            loadingIndicator="Updating..."
+            loadingIndicator={t("common.updating")}
             sx={{ mt: 2 }}
             fullWidth
           >
-            Confirm
+            {t("common.confirm")}
           </Button>
         </Box>
       </Popover>

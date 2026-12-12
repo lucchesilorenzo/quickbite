@@ -7,11 +7,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Stack } from "@mui/material";
 import { MuiTelInput } from "mui-tel-input";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import { useAuth } from "@/contexts/AuthProvider";
 
 export default function EditPersonalInfoPhoneNumberForm() {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   const { mutate: updatePhoneNumber, isPending: isUpdating } =
@@ -46,7 +48,7 @@ export default function EditPersonalInfoPhoneNumberForm() {
         render={({ field }) => (
           <MuiTelInput
             {...field}
-            label="Phone number"
+            label={t("customer.profile.phoneNumber")}
             defaultCountry="IT"
             onlyCountries={["IT"]}
             forceCallingCode
@@ -65,10 +67,10 @@ export default function EditPersonalInfoPhoneNumberForm() {
         <Button
           type="submit"
           loading={isSubmitting || isUpdating}
-          loadingIndicator="Editing..."
+          loadingIndicator={t("common.editing")}
           variant="contained"
         >
-          Edit phone number
+          {t("customer.profile.editPhoneNumber")}
         </Button>
       )}
     </Stack>

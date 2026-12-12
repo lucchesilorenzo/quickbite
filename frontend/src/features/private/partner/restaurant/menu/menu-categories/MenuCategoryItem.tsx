@@ -5,6 +5,7 @@ import { CSS } from "@dnd-kit/utilities";
 import DragIndicatorIcon from "@mui/icons-material/DragIndicator";
 import { Chip, IconButton, Stack } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import DeleteMenuCategoryDialog from "./DeleteMenuCategoryDialog";
 import EditMenuCategoryDialog from "./EditMenuCategoryDialog";
@@ -18,6 +19,8 @@ type MenuCategoryItemProps = {
 export default function MenuCategoryItem({
   menuCategory,
 }: MenuCategoryItemProps) {
+  const { t } = useTranslation();
+
   const [openEditMenuCategoryDialog, setOpenEditMenuCategoryDialog] =
     useState(false);
   const [openDeleteMenuCategoryDialog, setOpenDeleteMenuCategoryDialog] =
@@ -44,7 +47,7 @@ export default function MenuCategoryItem({
             bgcolor: grey[200],
           },
         }}
-        aria-label="Drag to reorder"
+        aria-label={t("partner.menu.dragToReorder")}
       >
         <DragIndicatorIcon fontSize="small" />
       </IconButton>

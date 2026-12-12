@@ -5,6 +5,7 @@ import { Autocomplete, TextField, useMediaQuery } from "@mui/material";
 import { grey } from "@mui/material/colors";
 import match from "autosuggest-highlight/match";
 import parse from "autosuggest-highlight/parse";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import { useCategoryFilters } from "@/contexts/CategoryFiltersProvider";
@@ -12,6 +13,7 @@ import { useRestaurants } from "@/contexts/RestaurantsProvider";
 import { RestaurantSearchOption } from "@/types/restaurants/restaurant.types";
 
 export default function RestaurantSearch() {
+  const { t } = useTranslation();
   const { allCategories } = useCategoryFilters();
   const { restaurantsData, selectedOption, setSelectedOption } =
     useRestaurants();
@@ -126,25 +128,25 @@ export default function RestaurantSearch() {
                 ))}
 
                 <div style={{ color: grey[600], fontSize: "0.8rem" }}>
-                  {option.type}
+                  {t(`area.searchType.${option.type.toLowerCase()}`)}
                 </div>
               </div>
             ) : (
               <span style={{ fontWeight: 600 }}>
-                See all options for '{inputValue}'
+                {t("area.seeAllOptions", { query: inputValue })}
               </span>
             )}
           </li>
         );
       }}
-      noOptionsText="No results found"
+      noOptionsText={t("area.noResults")}
       clearIcon={<HighlightOffIcon sx={{ color: grey[900] }} />}
       renderInput={(params) => (
         <TextField
           {...params}
           size={isMobile ? "small" : "medium"}
           autoComplete="off"
-          placeholder="Looking for places, items or categories?"
+          placeholder={t("area.lookingForPlaces")}
           sx={{ bgcolor: isMobile ? grey[100] : "" }}
         />
       )}

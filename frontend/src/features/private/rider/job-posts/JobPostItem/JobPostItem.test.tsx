@@ -10,6 +10,7 @@ import JobPostItem from "./JobPostItem";
 
 import { JobPostResource } from "@/api/backend/models";
 import { employmentTypes } from "@/features/private/shared/lib/data/job-posts.data";
+import i18n from "@/lib/i18n";
 
 vi.mock("@rider/contexts/JobPostsProvider", () => ({
   useJobPosts: vi.fn(),
@@ -54,7 +55,7 @@ describe("JobPostItem", () => {
       ),
     ).toBeInTheDocument();
     expect(screen.queryByText(/\/ year/i)).not.toBeInTheDocument();
-    expect(screen.getByText(employmentType!)).toBeInTheDocument();
+    expect(screen.getByText(i18n.t(employmentType!))).toBeInTheDocument();
   });
 
   it("should render the salary if it exists", () => {

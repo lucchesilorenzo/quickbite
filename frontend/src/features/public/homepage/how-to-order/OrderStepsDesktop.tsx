@@ -1,8 +1,13 @@
 import { Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
-import { orderSteps } from "@/lib/data/marketing.data";
+import { getOrderSteps } from "@/lib/data/marketing.data";
 
 export default function OrderStepsDesktop() {
+  const { t } = useTranslation();
+
+  const orderSteps = getOrderSteps(t);
+
   return (
     <Stack
       direction="row"

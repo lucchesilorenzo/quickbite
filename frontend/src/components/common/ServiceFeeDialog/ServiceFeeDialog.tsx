@@ -8,6 +8,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 type ServiceFeeDialogProps = {
   openServiceFeeDialog: boolean;
@@ -18,6 +19,8 @@ export default function ServiceFeeDialog({
   openServiceFeeDialog,
   setOpenServiceFeeDialog,
 }: ServiceFeeDialogProps) {
+  const { t } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
   return (
@@ -30,11 +33,13 @@ export default function ServiceFeeDialog({
     >
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>Service fee</DialogTitle>
+          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
+            {t("common.serviceFee")}
+          </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenServiceFeeDialog(false)}
             sx={{ p: 0 }}
           >
@@ -44,8 +49,7 @@ export default function ServiceFeeDialog({
 
         <DialogContent sx={{ p: 0 }}>
           <Typography sx={{ mb: 2 }}>
-            The service fee aims to improve our overall offering by increasing
-            the choice of partners and ensuring constant customer support.
+            {t("common.serviceFeeDescription")}
           </Typography>
         </DialogContent>
       </Stack>

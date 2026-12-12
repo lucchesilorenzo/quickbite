@@ -6,19 +6,21 @@ import { Button, Container, Stack } from "@mui/material";
 import { useRestaurant } from "@rider/contexts/RestaurantProvider";
 import LeaveRestaurantDialog from "@rider/my-restaurant/LeaveRestaurantDialog";
 import ActiveDeliveryContainer from "@rider/my-restaurant/delivery-history/ActiveDeliveryContainer";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import HeadingBlock from "@/components/common/HeadingBlock";
 
 export default function RiderMyRestaurantPage() {
+  const { t, i18n } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const [openLeaveRestaurantDialog, setOpenLeaveRestaurantDialog] =
     useState(false);
 
   useEffect(() => {
-    document.title = "My restaurant | QuickBite";
-  }, []);
+    document.title = `${t("rider.myRestaurant.myRestaurantTitle")} | QuickBite`;
+  }, [t, i18n.resolvedLanguage]);
 
   return (
     <>
@@ -28,8 +30,11 @@ export default function RiderMyRestaurantPage() {
           sx={{ justifyContent: "space-between", alignItems: "flex-start" }}
         >
           <HeadingBlock
-            title={restaurantData?.data?.name || "My restaurant"}
-            description="View your active delivery"
+            title={
+              restaurantData?.data?.name ||
+              t("rider.myRestaurant.myRestaurantTitle")
+            }
+            description={t("rider.myRestaurant.activeDeliveryDescription")}
           />
 
           <Button
@@ -38,7 +43,7 @@ export default function RiderMyRestaurantPage() {
             color="error"
             onClick={() => setOpenLeaveRestaurantDialog(true)}
           >
-            Leave restaurant
+            {t("rider.myRestaurant.leaveRestaurant")}
           </Button>
         </Stack>
 
@@ -49,7 +54,7 @@ export default function RiderMyRestaurantPage() {
           startIcon={<HistoryIcon />}
           sx={{ mb: 2 }}
         >
-          History
+          {t("rider.myRestaurant.history")}
         </Button>
 
         <ActiveDeliveryContainer />

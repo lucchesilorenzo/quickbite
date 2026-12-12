@@ -6,11 +6,13 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Stack, TextField, useMediaQuery } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import { useAuth } from "@/contexts/AuthProvider";
 
 export default function EditPersonalInfoFullNameForm() {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   const { mutate: updateFullName, isPending: isUpdating } =
@@ -51,7 +53,7 @@ export default function EditPersonalInfoFullNameForm() {
               {...field}
               required
               autoComplete="off"
-              label="First name"
+              label={t("customer.profile.firstName")}
               error={!!errors.first_name}
               helperText={
                 errors.first_name?.message && (
@@ -71,7 +73,7 @@ export default function EditPersonalInfoFullNameForm() {
             <TextField
               {...field}
               required
-              label="Last name"
+              label={t("customer.profile.lastName")}
               error={!!errors.last_name}
               helperText={
                 errors.last_name?.message && (
@@ -89,10 +91,10 @@ export default function EditPersonalInfoFullNameForm() {
         <Button
           type="submit"
           loading={isSubmitting || isUpdating}
-          loadingIndicator="Editing..."
+          loadingIndicator={t("common.editing")}
           variant="contained"
         >
-          Edit full name
+          {t("customer.profile.editFullName")}
         </Button>
       )}
     </Stack>

@@ -9,6 +9,7 @@ import {
   addMenuItemFormSchema,
 } from "@partner/schemas/menu.schema";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 import VisuallyHiddenInput from "@/components/common/VisuallyHiddenInput";
@@ -20,6 +21,7 @@ type AddMenuItemFormProps = {
 export default function AddMenuItemForm({
   setOpenAddMenuItemDialog,
 }: AddMenuItemFormProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const { selectedMenuCategoryId } = useMenu();
 
@@ -76,8 +78,8 @@ export default function AddMenuItemForm({
           <TextField
             {...field}
             required
-            label="Name"
-            placeholder="Enter menu item name"
+            label={t("partner.menu.name")}
+            placeholder={t("partner.menu.enterMenuItemName")}
             error={!!errors.name}
             helperText={
               errors.name?.message && (
@@ -98,8 +100,8 @@ export default function AddMenuItemForm({
             {...field}
             multiline
             rows={4}
-            label="Description"
-            placeholder="Enter menu item description"
+            label={t("partner.menu.description")}
+            placeholder={t("partner.menu.enterDescription")}
             error={!!errors.description}
             helperText={
               errors.description?.message && (
@@ -119,8 +121,8 @@ export default function AddMenuItemForm({
           <TextField
             {...field}
             required
-            label="Price"
-            placeholder="Enter menu item price"
+            label={t("partner.menu.price")}
+            placeholder={t("partner.menu.enterPrice")}
             error={!!errors.price}
             helperText={
               errors.price?.message && (
@@ -149,7 +151,7 @@ export default function AddMenuItemForm({
               tabIndex={-1}
               startIcon={<CloudUploadIcon />}
             >
-              Upload image
+              {t("partner.menu.uploadImage")}
               <VisuallyHiddenInput
                 type="file"
                 accept="image/*"
@@ -163,10 +165,10 @@ export default function AddMenuItemForm({
       <Button
         type="submit"
         loading={isSubmitting || isCreating}
-        loadingIndicator="Adding..."
+        loadingIndicator={t("partner.menu.adding")}
         variant="contained"
       >
-        Add menu item
+        {t("partner.menu.addMenuItem")}
       </Button>
     </Stack>
   );

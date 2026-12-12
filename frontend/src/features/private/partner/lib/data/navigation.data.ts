@@ -12,47 +12,47 @@ export function partnerRestaurantRoutes(restaurantId?: string) {
   return [
     {
       href: `/partner/restaurants/${restaurantId}/dashboard`,
-      label: "Dashboard",
+      label: "partner.nav.dashboard",
       icon: DashboardIcon,
     },
     {
       href: `/partner/restaurants/${restaurantId}/settings`,
-      label: "Settings",
+      label: "partner.nav.settings",
       icon: SettingsIcon,
     },
     {
       href: `/partner/restaurants/${restaurantId}/menu`,
-      label: "Menu",
+      label: "partner.nav.menu",
       icon: RestaurantMenuIcon,
     },
     {
       href: `/partner/restaurants/${restaurantId}/orders`,
-      label: "Orders",
+      label: "partner.nav.orders",
       icon: ReceiptLongIcon,
     },
     {
       href: `/partner/restaurants/${restaurantId}/offers`,
-      label: "Offers",
+      label: "partner.nav.offers",
       icon: LocalOfferIcon,
     },
     {
       href: `/partner/restaurants/${restaurantId}/reviews`,
-      label: "Reviews",
+      label: "partner.nav.reviews",
       icon: RateReviewIcon,
     },
     {
       href: `/partner/restaurants/${restaurantId}/stats`,
-      label: "Stats",
+      label: "partner.nav.stats",
       icon: BarChartIcon,
     },
     {
       href: `/partner/restaurants/${restaurantId}/job-posts`,
-      label: "Job posts",
+      label: "partner.nav.jobPosts",
       icon: BusinessCenterIcon,
     },
     {
       href: `/partner/restaurants/${restaurantId}/staff`,
-      label: "Staff",
+      label: "partner.nav.staff",
       icon: PersonIcon,
     },
   ] as const;

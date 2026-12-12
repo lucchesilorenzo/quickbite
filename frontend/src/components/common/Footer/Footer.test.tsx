@@ -5,6 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import Footer from "./Footer";
 
 import { footerLinks } from "@/lib/data/navigation.data";
+import i18n from "@/lib/i18n";
 
 describe("Footer", () => {
   function renderComponent() {
@@ -24,7 +25,7 @@ describe("Footer", () => {
 
     footerLinks.forEach((link, index) => {
       expect(links[index]).toHaveAttribute("href", link.href);
-      expect(links[index]).toHaveTextContent(link.label);
+      expect(links[index]).toHaveTextContent(i18n.t(link.label));
     });
   });
 

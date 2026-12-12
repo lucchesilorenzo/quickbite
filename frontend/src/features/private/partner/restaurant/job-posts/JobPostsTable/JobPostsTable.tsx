@@ -16,6 +16,7 @@ import {
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useGetJobPosts } from "@partner/hooks/restaurants/job-posts/useGetJobPosts";
 import { useNotifications } from "@toolpad/core/useNotifications";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import AddJobPostDialog from "../AddJobPostDialog";
@@ -24,6 +25,7 @@ import DeleteJobPostsDialog from "../DeleteJobPostsDialog";
 import EditJobPostDialog from "../EditJobPostDialog";
 
 export default function JobPostsTable() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const [openAddJobPostDialog, setOpenAddJobPostDialog] = useState(false);
@@ -62,16 +64,20 @@ export default function JobPostsTable() {
   const columns: GridColDef[] = [
     {
       field: "title",
-      headerName: "Title",
+      headerName: t("partner.jobPosts.title"),
       flex: 1,
     },
     {
       field: "status",
-      headerName: "Status",
+      headerName: t("partner.jobPosts.status"),
       width: 120,
       renderCell: ({ value }) => (
         <Chip
-          label={value === "open" ? "Open" : "Closed"}
+          label={
+            value === "open"
+              ? t("partner.jobPosts.open")
+              : t("partner.jobPosts.closed")
+          }
           color={value === "open" ? "success" : "error"}
           size="small"
         />
@@ -79,7 +85,7 @@ export default function JobPostsTable() {
     },
     {
       field: "applications_count",
-      headerName: "Applications count",
+      headerName: t("partner.jobPosts.applicationsCount"),
       width: 200,
       filterable: false,
       sortable: false,
@@ -87,7 +93,7 @@ export default function JobPostsTable() {
     },
     {
       field: "actions",
-      headerName: "Actions",
+      headerName: t("partner.jobPosts.actions"),
       width: 200,
       filterable: false,
       sortable: false,
@@ -97,9 +103,9 @@ export default function JobPostsTable() {
       type: "actions",
       renderCell: ({ row }) => (
         <>
-          <Tooltip title="View applications">
+          <Tooltip title={t("partner.jobApplications.viewApplications")}>
             <IconButton
-              aria-label="View applications"
+              aria-label={t("partner.jobApplications.viewApplications")}
               size="small"
               component={Link}
               to={`/partner/restaurants/${restaurantData.data.id}/job-posts/${row.id}/applications`}
@@ -109,9 +115,9 @@ export default function JobPostsTable() {
             </IconButton>
           </Tooltip>
 
-          <Tooltip title="Edit">
+          <Tooltip title={t("partner.jobPosts.edit")}>
             <IconButton
-              aria-label="edit"
+              aria-label={t("partner.jobPosts.edit")}
               size="small"
               color="primary"
               onClick={() => {
@@ -123,9 +129,9 @@ export default function JobPostsTable() {
             </IconButton>
           </Tooltip>
 
-          <Tooltip title="Delete">
+          <Tooltip title={t("partner.jobPosts.delete")}>
             <IconButton
-              aria-label="delete"
+              aria-label={t("partner.jobPosts.delete")}
               size="small"
               color="error"
               onClick={() => {
@@ -164,7 +170,7 @@ export default function JobPostsTable() {
           startIcon={<PlusIcon />}
           onClick={() => setOpenAddJobPostDialog(true)}
         >
-          Add job post
+          {t("partner.jobPosts.addJobPost")}
         </Button>
 
         {selectedJobPosts?.ids && selectedJobPosts.ids.size > 1 && (
@@ -174,14 +180,14 @@ export default function JobPostsTable() {
             startIcon={<DeleteIcon />}
             onClick={() => setOpenDeleteJobPostsDialog(true)}
           >
-            Delete job posts
+            {t("partner.jobPosts.deleteJobPosts")}
           </Button>
         )}
       </Stack>
 
       <Stack>
         <DataGrid
-          aria-label="Job posts table"
+          aria-label={t("partner.jobPosts.ariaLabel")}
           sx={{
             "& .MuiDataGrid-cell:focus": { outline: "none" },
             "& .MuiDataGrid-cell:focus-within": { outline: "none" },

@@ -1,6 +1,7 @@
 import { Grid, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
-import { formatCurrency } from "@/lib/utils/formatting.utils";
+import { formatCurrency, formatNumber } from "@/lib/utils/formatting.utils";
 
 type StatsCardItemProps = {
   stat: {
@@ -11,9 +12,11 @@ type StatsCardItemProps = {
 };
 
 export default function StatsCardItem({ stat }: StatsCardItemProps) {
+  useTranslation();
+
   const computedValue = stat.currency
     ? formatCurrency(stat.value)
-    : new Intl.NumberFormat("it-IT").format(stat.value);
+    : formatNumber(stat.value);
 
   return (
     <Grid size={6}>

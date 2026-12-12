@@ -4,10 +4,12 @@ import { TProfileGeneralFormSchema } from "@partner/schemas/profile-general.sche
 import { format, parseISO } from "date-fns";
 import { MuiTelInput } from "mui-tel-input";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 
 export default function GeneralPersonalInfoForm() {
+  const { t } = useTranslation();
   const {
     control,
     formState: { errors },
@@ -26,8 +28,8 @@ export default function GeneralPersonalInfoForm() {
               {...field}
               required
               autoComplete="off"
-              label="First name"
-              placeholder="eg. Mario"
+              label={t("auth.name")}
+              placeholder={t("common.exampleFirstName")}
               error={!!errors.first_name}
               helperText={
                 errors.first_name?.message && (
@@ -47,8 +49,8 @@ export default function GeneralPersonalInfoForm() {
             <TextField
               {...field}
               required
-              label="Last name"
-              placeholder="eg. Rossi"
+              label={t("auth.lastName")}
+              placeholder={t("common.exampleLastName")}
               error={!!errors.last_name}
               helperText={
                 errors.last_name?.message && (
@@ -69,10 +71,10 @@ export default function GeneralPersonalInfoForm() {
           <MuiTelInput
             {...field}
             required
-            label="Phone number"
+            label={t("partner.profile.phoneNumber")}
             defaultCountry="IT"
             onlyCountries={["IT"]}
-            placeholder="eg. 1234567890"
+            placeholder={t("common.examplePhoneNumber")}
             forceCallingCode
             disableDropdown
             error={!!errors.phone_number}
@@ -95,7 +97,7 @@ export default function GeneralPersonalInfoForm() {
             minDate={new Date("1900-01-01")}
             maxDate={new Date()}
             format="dd/MM/yyyy"
-            label="Date of birth"
+            label={t("partner.profile.dateOfBirth")}
             value={field.value ? parseISO(field.value) : null}
             onChange={(date: Date | null) =>
               field.onChange(date ? format(date, "yyyy-MM-dd") : "")

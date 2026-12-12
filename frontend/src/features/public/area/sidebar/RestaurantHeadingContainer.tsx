@@ -1,4 +1,5 @@
 import { Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import ClearFiltersButton from "../components/ClearFiltersButton";
@@ -7,6 +8,7 @@ import { useCategoryFilters } from "@/contexts/CategoryFiltersProvider";
 import { useRestaurants } from "@/contexts/RestaurantsProvider";
 
 export default function RestaurantHeadingContainer() {
+  const { t } = useTranslation();
   const { allCategories } = useCategoryFilters();
   const { totalRestaurants } = useRestaurants();
 
@@ -37,7 +39,7 @@ export default function RestaurantHeadingContainer() {
   return (
     <Stack direction="row" sx={{ justifyContent: "space-between" }}>
       <Typography component="span" variant="h6" sx={{ fontWeight: 700 }}>
-        {totalRestaurants} places
+        {t("area.places", { count: totalRestaurants })}
       </Typography>
 
       {nonCategoryFilters.length > 0 && (
@@ -45,7 +47,7 @@ export default function RestaurantHeadingContainer() {
           type="sidebar"
           onHandleClick={handleClearSidebarFilters}
         >
-          Clear
+          {t("common.clear")}
         </ClearFiltersButton>
       )}
     </Stack>

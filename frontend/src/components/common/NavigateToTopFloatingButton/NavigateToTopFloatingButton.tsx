@@ -2,8 +2,11 @@ import { useEffect, useState } from "react";
 
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import { Box, Fab, Fade, useScrollTrigger } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 export default function NavigateToTopFloatingButton() {
+  const { t } = useTranslation();
+
   const trigger = useScrollTrigger({
     disableHysteresis: true,
     threshold: 100,
@@ -40,7 +43,11 @@ export default function NavigateToTopFloatingButton() {
         role="presentation"
         sx={{ position: "fixed", bottom: 16, right: 16, zIndex: 2000 }}
       >
-        <Fab color="warning" aria-label="scroll back to top" size="large">
+        <Fab
+          color="warning"
+          aria-label={t("common.scrollBackToTop")}
+          size="large"
+        >
           <KeyboardArrowUpIcon fontSize="large" />
         </Fab>
       </Box>

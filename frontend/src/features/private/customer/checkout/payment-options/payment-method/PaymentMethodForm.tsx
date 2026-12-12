@@ -10,22 +10,23 @@ import EuroOutlinedIcon from "@mui/icons-material/EuroOutlined";
 import { Box, Button, Divider, Paper, Stack, Typography } from "@mui/material";
 import { grey } from "@mui/material/colors";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 
 const paymentMethodOptions = [
   {
     startIcon: EuroOutlinedIcon,
-    label: "Cash",
+    label: "checkout.cash",
     value: "cash",
-    text: "You will pay the exact amount in cash to the delivery person. If you want to pay with large denomination banknotes, please indicate it clearly in the order notes so that the rider can bring the necessary change.",
+    text: "checkout.cashDescription",
     endIcon: DoneOutlinedIcon,
   },
   {
     startIcon: CreditCardIcon,
-    label: "Pay online",
+    label: "checkout.payOnline",
     value: "online",
-    text: "Pay securely with card, PayPal or other methods.",
+    text: "checkout.payOnlineDescription",
     endIcon: DoneOutlinedIcon,
   },
 ];
@@ -37,6 +38,7 @@ type PaymentMethodFormProps = {
 export default function PaymentMethodForm({
   setOpenPaymentMethodDialog,
 }: PaymentMethodFormProps) {
+  const { t } = useTranslation();
   const { checkoutData, restaurantId, setCheckoutData } = useCheckout();
 
   const {
@@ -99,7 +101,7 @@ export default function PaymentMethodForm({
                 >
                   <Stack direction="row" alignItems="center" spacing={1}>
                     <option.startIcon />
-                    <Typography variant="h6">{option.label}</Typography>
+                    <Typography variant="h6">{t(option.label)}</Typography>
                   </Stack>
 
                   {field.value === option.value && (
@@ -108,7 +110,7 @@ export default function PaymentMethodForm({
                 </Paper>
 
                 {field.value === option.value && (
-                  <Typography sx={{ mt: 1 }}>{option.text}</Typography>
+                  <Typography sx={{ mt: 1 }}>{t(option.text)}</Typography>
                 )}
               </Box>
             ))}
@@ -125,10 +127,10 @@ export default function PaymentMethodForm({
       <Button
         type="submit"
         loading={isSubmitting}
-        loadingIndicator="Saving..."
+        loadingIndicator={t("common.saving")}
         variant="contained"
       >
-        Save
+        {t("common.save")}
       </Button>
     </Stack>
   );

@@ -18,6 +18,7 @@ import {
   Tooltip,
 } from "@mui/material";
 import { orderStatuses, statusTransitions } from "@rider/lib/data/orders.data";
+import { useTranslation } from "react-i18next";
 
 import { useUpdateDeliveryStatus } from "../../hooks/restaurant/deliveries/useUpdateDeliveryStatus";
 
@@ -28,6 +29,8 @@ type SplitButtonProps = {
 };
 
 export default function SplitButton({ delivery }: SplitButtonProps) {
+  const { t } = useTranslation();
+
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [selectedStatus, setSelectedStatus] = useState<OrderStatus>(
     delivery.order!.status,
@@ -54,7 +57,7 @@ export default function SplitButton({ delivery }: SplitButtonProps) {
       {delivery.order?.status !== "delivered" &&
       delivery.order?.status !== "cancelled" ? (
         <Stack direction="row" spacing={1}>
-          <Tooltip title="Reset">
+          <Tooltip title={t("common.reset")}>
             <Box component="span">
               <IconButton
                 onClick={() => setSelectedStatus(delivery.order!.status)}
@@ -69,9 +72,9 @@ export default function SplitButton({ delivery }: SplitButtonProps) {
               color="primary"
               onClick={handleStatusClick}
               loading={isUpdating}
-              loadingIndicator="Updating..."
+              loadingIndicator={t("common.updating")}
             >
-              {orderStatuses[selectedStatus]?.label}
+              {t(orderStatuses[selectedStatus]?.label ?? "")}
             </Button>
 
             <Button
@@ -84,7 +87,10 @@ export default function SplitButton({ delivery }: SplitButtonProps) {
           </ButtonGroup>
         </Stack>
       ) : (
-        <Chip label={orderStatuses[selectedStatus]?.label} color="primary" />
+        <Chip
+          label={t(orderStatuses[selectedStatus]?.label ?? "")}
+          color="primary"
+        />
       )}
 
       <Popper
@@ -111,7 +117,7 @@ export default function SplitButton({ delivery }: SplitButtonProps) {
                       selected={status === selectedStatus}
                       onClick={() => handleMenuItemClick(status as OrderStatus)}
                     >
-                      {orderStatuses[status]?.label}
+                      {t(orderStatuses[status]?.label ?? "")}
                     </MenuItem>
                   ))}
                 </MenuList>

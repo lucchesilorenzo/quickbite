@@ -11,6 +11,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { useLeaveRestaurant } from "../hooks/restaurant/useLeaveRestaurant";
 
@@ -23,6 +24,7 @@ export default function LeaveRestaurantDialog({
   openLeaveRestaurantDialog,
   setOpenLeaveRestaurantDialog,
 }: LeaveRestaurantDialogProps) {
+  const { t } = useTranslation();
   const { mutate: leaveRestaurant, isPending: isLeaving } =
     useLeaveRestaurant();
 
@@ -43,12 +45,12 @@ export default function LeaveRestaurantDialog({
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
           <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-            Leave restaurant
+            {t("rider.myRestaurant.leaveRestaurant")}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenLeaveRestaurantDialog(false)}
             sx={{ p: 0 }}
           >
@@ -58,19 +60,18 @@ export default function LeaveRestaurantDialog({
 
         <DialogContent sx={{ p: 0 }}>
           <Typography variant="body1">
-            In order to leave the restaurant, you must not have an active
-            delivery.
+            {t("rider.myRestaurant.leaveDescription")}
           </Typography>
 
           <Box sx={{ mt: 2 }}>
             <Typography variant="body1">
-              If you are sure, click{" "}
+              {t("rider.myRestaurant.confirmSure")}{" "}
               <Typography
                 component="span"
                 variant="body1"
                 sx={{ fontWeight: 700 }}
               >
-                Confirm
+                {t("common.confirm")}
               </Typography>
               .
             </Typography>
@@ -79,16 +80,16 @@ export default function LeaveRestaurantDialog({
 
         <DialogActions>
           <Button onClick={() => setOpenLeaveRestaurantDialog(false)}>
-            Cancel
+            {t("common.cancel")}
           </Button>
 
           <Button
             onClick={handleLeaveRestaurant}
             disabled={isLeaving}
             loading={isLeaving}
-            loadingIndicator="Leaving..."
+            loadingIndicator={t("rider.myRestaurant.leaving")}
           >
-            Confirm
+            {t("common.confirm")}
           </Button>
         </DialogActions>
       </Stack>

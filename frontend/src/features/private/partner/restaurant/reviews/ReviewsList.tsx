@@ -1,11 +1,13 @@
 import { Alert, Box, CircularProgress, Stack, Typography } from "@mui/material";
 import { useReviews } from "@partner/contexts/ReviewsProvider";
+import { useTranslation } from "react-i18next";
 
 import ReviewItem from "./ReviewItem";
 
 import CustomPagination from "@/components/common/CustomPagination";
 
 export default function ReviewsList() {
+  const { t } = useTranslation();
   const { page, reviewsData, isLoadingReviews, reviewsError, setPage } =
     useReviews();
 
@@ -26,7 +28,7 @@ export default function ReviewsList() {
   if (!reviewsData?.count) {
     return (
       <Typography variant="body1" sx={{ textAlign: "center" }}>
-        No reviews yet.
+        {t("partner.reviews.noReviewsYet")}
       </Typography>
     );
   }

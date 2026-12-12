@@ -7,6 +7,7 @@ import {
   Stack,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import RestaurantAboutDialogTabs from "./tabs/RestaurantAboutDialogTabs";
@@ -20,6 +21,7 @@ export default function RestaurantAboutDialog({
   openRestaurantAboutDialog,
   setOpenRestaurantAboutDialog,
 }: RestaurantAboutDialogProps) {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
@@ -49,11 +51,13 @@ export default function RestaurantAboutDialog({
     >
       <Stack spacing={2}>
         <Stack direction="row" sx={{ justifyContent: "space-between", p: 2 }}>
-          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>About</DialogTitle>
+          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
+            {t("common.about")}
+          </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={handleCloseDialog}
             sx={{ p: 0 }}
           >

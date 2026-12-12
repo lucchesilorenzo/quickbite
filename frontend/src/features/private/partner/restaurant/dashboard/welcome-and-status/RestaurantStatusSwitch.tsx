@@ -4,10 +4,12 @@ import { Card, Stack, Typography } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useUpdateRestaurantStatus } from "@partner/hooks/restaurants/restaurant/useUpdateRestaurantStatus";
 import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 
 import AntSwitch from "@/components/common/AntSwitch";
 
 export default function RestaurantStatusSwitch() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const { mutate: updateRestaurantStatus, isPending: isUpdating } =
@@ -43,7 +45,9 @@ export default function RestaurantStatusSwitch() {
           variant="body2"
           color={restaurantStatus ? "success" : "error"}
         >
-          {restaurantStatus ? "Open" : "Closed"}
+          {restaurantStatus
+            ? t("partner.dashboard.open")
+            : t("partner.dashboard.closed")}
         </Typography>
 
         <AntSwitch

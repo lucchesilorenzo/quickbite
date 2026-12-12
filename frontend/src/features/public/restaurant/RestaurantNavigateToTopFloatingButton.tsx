@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import { Box, Fab, Fade, useMediaQuery, useScrollTrigger } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { useMultiCart } from "@/contexts/MultiCartProvider";
 import { useRestaurant } from "@/contexts/RestaurantProvider";
 
 export default function RetaurantNavigateToTopFloatingButton() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const { isEmpty } = useMultiCart();
 
@@ -67,7 +69,11 @@ export default function RetaurantNavigateToTopFloatingButton() {
           zIndex: 2000,
         }}
       >
-        <Fab color="warning" aria-label="scroll back to top" size="large">
+        <Fab
+          color="warning"
+          aria-label={t("common.scrollBackToTop")}
+          size="large"
+        >
           <KeyboardArrowUpIcon fontSize="large" />
         </Fab>
       </Box>

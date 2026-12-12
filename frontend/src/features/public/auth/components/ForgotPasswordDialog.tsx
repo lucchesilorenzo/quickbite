@@ -8,6 +8,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import ForgotPasswordForm from "./ForgotPasswordForm";
 
@@ -20,6 +21,8 @@ export default function ForgotPasswordDialog({
   openForgotPasswordDialog,
   setOpenForgotPasswordDialog,
 }: ForgotPasswordDialogProps) {
+  const { t } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
   return (
@@ -33,12 +36,12 @@ export default function ForgotPasswordDialog({
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
           <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-            Reset password
+            {t("forgotPassword.title")}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenForgotPasswordDialog(false)}
             sx={{ p: 0 }}
           >
@@ -48,8 +51,7 @@ export default function ForgotPasswordDialog({
 
         <DialogContent sx={{ p: 1 }}>
           <Typography variant="body2" sx={{ mb: 2 }}>
-            Enter your email address below and we'll send you a link to reset
-            your password.
+            {t("forgotPassword.description")}
           </Typography>
 
           <ForgotPasswordForm

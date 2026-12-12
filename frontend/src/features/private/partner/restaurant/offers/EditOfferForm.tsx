@@ -16,6 +16,7 @@ import {
   restaurantSettingsOffersFormSchema,
 } from "@partner/schemas/restaurant-settings.schema";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import { OfferResource } from "@/api/backend/models";
 import FormHelperTextError from "@/components/common/FormHelperTextError";
@@ -30,6 +31,7 @@ export default function EditOfferForm({
   offer,
   setOpenEditOfferDialog,
 }: EditOfferFormProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const { mutate: updateOffer, isPending: isUpdating } = useUpdateOffer({
@@ -75,9 +77,9 @@ export default function EditOfferForm({
           control={control}
           render={({ field }) => (
             <FormControl fullWidth error={!!errors.discount_rate} required>
-              <InputLabel>Discount rate</InputLabel>
+              <InputLabel>{t("partner.offers.discountRate")}</InputLabel>
 
-              <Select {...field} label="Discount rate">
+              <Select {...field} label={t("partner.offers.discountRate")}>
                 {discountRates.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
                     {option.label}
@@ -101,8 +103,8 @@ export default function EditOfferForm({
             <TextField
               {...field}
               required
-              label="Minimum discount amount"
-              placeholder="Enter minimum discount amount"
+              label={t("partner.offers.minimumDiscountAmount")}
+              placeholder={t("partner.offers.enterMinimumDiscountAmount")}
               error={!!errors.min_discount_amount}
               helperText={
                 errors.min_discount_amount?.message && (
@@ -121,10 +123,10 @@ export default function EditOfferForm({
       <Button
         type="submit"
         loading={isSubmitting || isUpdating}
-        loadingIndicator="Editing..."
+        loadingIndicator={t("partner.offers.editing")}
         variant="contained"
       >
-        Edit offer
+        {t("partner.offers.editOffer")}
       </Button>
     </Stack>
   );

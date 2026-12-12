@@ -1,3 +1,5 @@
+import { user } from "@tests/mocks/data/public/users";
+
 import env from "@/lib/env";
 import { http, HttpResponse } from "msw";
 
@@ -7,6 +9,7 @@ export const authHandlers = [
       {
         success: true,
         message: "Rider registered successfully.",
+        data: user,
         access_token: "4|tRSZ8D9dtm5itClkkNPVIUWwTtUcBvXd27iStUAB7cf1d1ea",
         refresh_token: "tRSZ8D9dtm5itClkkNPVIUWwTtUcBvXd27iStUAB7cf1d1ea",
       },
@@ -18,6 +21,7 @@ export const authHandlers = [
       {
         success: true,
         message: "Rider logged in successfully.",
+        data: user,
         access_token: "4|tRSZ8D9dtm5itClkkNPVIUWwTtUcBvXd27iStUAB7cf1d1ea",
         refresh_token: "tRSZ8D9dtm5itClkkNPVIUWwTtUcBvXd27iStUAB7cf1d1ea",
       },

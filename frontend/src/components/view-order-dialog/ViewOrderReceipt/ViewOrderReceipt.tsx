@@ -1,5 +1,6 @@
 import { Alert, Button, Typography } from "@mui/material";
 import { PDFDownloadLink } from "@react-pdf/renderer";
+import { useTranslation } from "react-i18next";
 
 import OrderReceiptToPDF from "../OrderReceiptToPDF";
 
@@ -11,6 +12,7 @@ type ViewOrderReceiptProps = {
 };
 
 export default function ViewOrderReceipt({ order }: ViewOrderReceiptProps) {
+  const { t } = useTranslation();
   const {
     data: logoData,
     isLoading: isLoadingLogo,
@@ -20,7 +22,7 @@ export default function ViewOrderReceipt({ order }: ViewOrderReceiptProps) {
   if (isLoadingLogo) {
     return (
       <Typography role="progressbar" variant="body2">
-        Loading receipt...
+        {t("common.loading")}
       </Typography>
     );
   }
@@ -39,11 +41,13 @@ export default function ViewOrderReceipt({ order }: ViewOrderReceiptProps) {
           variant="text"
           color={error ? "error" : "primary"}
           loading={loading}
-          loadingIndicator="Loading..."
+          loadingIndicator={t("common.loading")}
           size="large"
           sx={{ fontWeight: 700 }}
         >
-          {!error ? "View receipt" : "There was an error saving your receipt"}
+          {!error
+            ? t("viewOrder.viewReceipt")
+            : t("viewOrder.errorSavingReceipt")}
         </Button>
       )}
     </PDFDownloadLink>

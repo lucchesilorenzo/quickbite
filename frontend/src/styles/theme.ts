@@ -1,10 +1,10 @@
 import { createTheme } from "@mui/material";
+import type { i18n } from "i18next";
 
 import { Locale } from "@/api/backend/models";
 import { languages } from "@/lib/data/languages.data";
-import i18n from "@/lib/i18n";
 
-export function createMuiTheme() {
+export function createMuiTheme(i18n: i18n) {
   const theme = createTheme(
     {
       typography: {
@@ -61,6 +61,8 @@ export function createMuiTheme() {
         },
       },
     },
+    languages[i18n.resolvedLanguage as Locale].dataGridLocale,
+    languages[i18n.resolvedLanguage as Locale].datePickersLocale,
     languages[i18n.resolvedLanguage as Locale].muiLocale,
   );
 

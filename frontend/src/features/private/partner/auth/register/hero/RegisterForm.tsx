@@ -29,7 +29,7 @@ import PasswordStrengthIndicator from "@/components/common/PasswordStrengthIndic
 import { calculatePasswordStrength } from "@/lib/utils/validation.utils";
 
 export default function RegisterForm() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const { mutate: registerPartner, isPending: isRegistering } = useRegister();
 
@@ -91,7 +91,7 @@ export default function RegisterForm() {
         <StoreIcon />
 
         <Typography variant="body2" sx={{ fontWeight: 700 }}>
-          Business info
+          {t("partner.auth.businessInfo")}
         </Typography>
       </Stack>
 
@@ -104,8 +104,8 @@ export default function RegisterForm() {
               {...field}
               required
               autoComplete="off"
-              label="Business name"
-              placeholder="eg. McDonald's"
+              label={t("partner.settings.businessName")}
+              placeholder={t("common.exampleRestaurantName")}
               error={!!errors.business_name}
               helperText={
                 errors.business_name?.message && (
@@ -130,8 +130,8 @@ export default function RegisterForm() {
                 {...field}
                 required
                 autoComplete="off"
-                label="Street address"
-                placeholder="eg. Via del Corso"
+                label={t("partner.settings.streetAddress")}
+                placeholder={t("common.exampleStreetAddress")}
                 error={!!errors.street_address}
                 helperText={
                   errors.street_address?.message && (
@@ -154,8 +154,8 @@ export default function RegisterForm() {
                 {...field}
                 required
                 autoComplete="off"
-                label="Building number"
-                placeholder="eg. 1"
+                label={t("partner.settings.buildingNumber")}
+                placeholder={t("common.exampleBuildingNumber")}
                 error={!!errors.building_number}
                 helperText={
                   errors.building_number?.message && (
@@ -183,8 +183,8 @@ export default function RegisterForm() {
                 {...field}
                 required
                 autoComplete="off"
-                label="Postcode"
-                placeholder="eg. 00100"
+                label={t("partner.settings.postcode")}
+                placeholder={t("common.examplePostcode")}
                 error={!!errors.postcode}
                 helperText={
                   errors.postcode?.message && (
@@ -205,8 +205,8 @@ export default function RegisterForm() {
                 {...field}
                 required
                 autoComplete="off"
-                label="City"
-                placeholder="eg. Rome"
+                label={t("partner.settings.city")}
+                placeholder={t("common.exampleCity")}
                 error={!!errors.city}
                 helperText={
                   errors.city?.message && (
@@ -227,8 +227,8 @@ export default function RegisterForm() {
                 {...field}
                 required
                 autoComplete="off"
-                label="State"
-                placeholder="eg. Lazio"
+                label={t("partner.settings.state")}
+                placeholder={t("common.exampleState")}
                 error={!!errors.state}
                 helperText={
                   errors.state?.message && (
@@ -252,12 +252,12 @@ export default function RegisterForm() {
           <PersonIcon />
 
           <Typography variant="body2" sx={{ fontWeight: 700 }}>
-            Owner info
+            {t("partner.auth.ownerInfo")}
           </Typography>
         </Stack>
 
         <Typography variant="body2">
-          Details of the legal owner of the business
+          {t("partner.auth.ownerInfoDescription")}
         </Typography>
       </Stack>
 
@@ -274,8 +274,8 @@ export default function RegisterForm() {
                 {...field}
                 required
                 autoComplete="off"
-                label="First name"
-                placeholder="eg. Mario"
+                label={t("auth.name")}
+                placeholder={t("common.exampleFirstName")}
                 error={!!errors.first_name}
                 helperText={
                   errors.first_name?.message && (
@@ -295,8 +295,8 @@ export default function RegisterForm() {
               <TextField
                 {...field}
                 required
-                label="Last name"
-                placeholder="eg. Rossi"
+                label={t("auth.lastName")}
+                placeholder={t("common.exampleLastName")}
                 error={!!errors.last_name}
                 helperText={
                   errors.last_name?.message && (
@@ -323,8 +323,8 @@ export default function RegisterForm() {
                 type="email"
                 autoComplete="off"
                 required
-                label="Email address"
-                placeholder="eg. mario.rossi@gmail.com"
+                label={t("partner.settings.emailAddress")}
+                placeholder={t("common.exampleEmail")}
                 error={!!errors.email}
                 helperText={
                   errors.email?.message && (
@@ -344,10 +344,10 @@ export default function RegisterForm() {
               <MuiTelInput
                 {...field}
                 required
-                label="Phone number"
+                label={t("partner.settings.phoneNumber")}
                 defaultCountry="IT"
                 onlyCountries={["IT"]}
-                placeholder="eg. 1234567890"
+                placeholder={t("common.examplePhoneNumber")}
                 forceCallingCode
                 disableDropdown
                 error={!!errors.phone_number}
@@ -373,7 +373,7 @@ export default function RegisterForm() {
               minDate={new Date("1900-01-01")}
               maxDate={new Date()}
               format="dd/MM/yyyy"
-              label="Date of birth"
+              label={t("partner.profile.dateOfBirth")}
               value={field.value ? parseISO(field.value) : null}
               onChange={(date: Date | null) =>
                 field.onChange(date ? format(date, "yyyy-MM-dd") : "")
@@ -405,7 +405,7 @@ export default function RegisterForm() {
                 {...field}
                 type={showPassword ? "text" : "password"}
                 required
-                label="Password"
+                label={t("auth.password")}
                 error={!!errors.password}
                 helperText={
                   errors.password?.message && (
@@ -450,7 +450,7 @@ export default function RegisterForm() {
               {...field}
               type={showPasswordConfirmation ? "text" : "password"}
               required
-              label="Confirm password"
+              label={t("auth.confirmPassword")}
               error={!!errors.password_confirmation}
               helperText={
                 errors.password_confirmation?.message && (
@@ -490,7 +490,7 @@ export default function RegisterForm() {
           type="submit"
           disabled={isSubmitting || isRegistering}
           loading={isSubmitting || isRegistering}
-          loadingIndicator="Submitting..."
+          loadingIndicator={t("common.submitting")}
           variant="contained"
           sx={{
             bgcolor: "#212121",
@@ -498,7 +498,7 @@ export default function RegisterForm() {
             "&:hover": { bgcolor: "#333333" },
           }}
         >
-          Start application
+          {t("partner.auth.startApplication")}
         </Button>
       </Stack>
     </Stack>

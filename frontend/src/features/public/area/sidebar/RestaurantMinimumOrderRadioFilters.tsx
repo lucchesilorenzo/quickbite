@@ -5,13 +5,16 @@ import {
   Radio,
   RadioGroup,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import { GetRestaurantsMov } from "@/api/backend/models";
 import HeadingWithTooltip from "@/components/common/HeadingWithTooltip";
 import { useRestaurants } from "@/contexts/RestaurantsProvider";
+import { formatCurrency } from "@/lib/utils/formatting.utils";
 
 export default function RestaurantMinimumOrderRadioFilters() {
+  const { t } = useTranslation();
   const { movCounts } = useRestaurants();
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -20,17 +23,17 @@ export default function RestaurantMinimumOrderRadioFilters() {
 
   const minOrderOptions = [
     {
-      label: "Show all",
+      label: t("area.showAll"),
       value: "all",
       count: movCounts?.all,
     },
     {
-      label: "10,00 € or less",
+      label: t("area.priceOrLess", { amount: formatCurrency(10) }),
       value: "1000",
       count: movCounts?.[1000],
     },
     {
-      label: "15,00 € or less",
+      label: t("area.priceOrLess", { amount: formatCurrency(15) }),
       value: "1500",
       count: movCounts?.[1500],
     },
@@ -54,8 +57,8 @@ export default function RestaurantMinimumOrderRadioFilters() {
   return (
     <Box>
       <HeadingWithTooltip
-        headingText="Minimum order amount"
-        tooltipMessage="This is the least amount you need to spend to place an order. Fees are not included."
+        headingText={t("area.minimumOrderAmount")}
+        tooltipMessage={t("area.minimumOrderTooltip")}
       />
 
       <FormControl>

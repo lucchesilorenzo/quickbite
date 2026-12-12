@@ -11,6 +11,7 @@ import {
   TextField,
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
@@ -21,6 +22,8 @@ import {
 } from "@/schemas/auth.schema";
 
 export default function ResetPasswordForm() {
+  const { t } = useTranslation();
+
   const [searchParams] = useSearchParams();
 
   const { mutate: resetPassword, isPending: isResetting } = useResetPassword();
@@ -63,7 +66,7 @@ export default function ResetPasswordForm() {
             type="email"
             autoComplete="off"
             required
-            label="Email address"
+            label={t("auth.email")}
             error={!!errors.email}
             helperText={
               errors.email?.message && (
@@ -84,7 +87,7 @@ export default function ResetPasswordForm() {
             {...field}
             type={showPassword ? "text" : "password"}
             required
-            label="Password"
+            label={t("auth.password")}
             error={!!errors.password}
             helperText={
               errors.password?.message && (
@@ -126,7 +129,7 @@ export default function ResetPasswordForm() {
             {...field}
             type={showPasswordConfirmation ? "text" : "password"}
             required
-            label="Confirm password"
+            label={t("auth.confirmPassword")}
             error={!!errors.password_confirmation}
             helperText={
               errors.password_confirmation?.message && (
@@ -165,10 +168,10 @@ export default function ResetPasswordForm() {
       <Button
         type="submit"
         loading={isSubmitting || isResetting}
-        loadingIndicator="Submitting..."
+        loadingIndicator={t("common.saving")}
         variant="contained"
       >
-        Submit
+        {t("common.submit")}
       </Button>
     </Stack>
   );

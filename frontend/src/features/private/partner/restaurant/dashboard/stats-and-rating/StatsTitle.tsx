@@ -1,10 +1,13 @@
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import { Link as MuiLink, Stack, Typography } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
-import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
+import { formatLocalizedDate } from "@/lib/utils/formatting.utils";
+
 export default function StatsTitle() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   return (
@@ -14,13 +17,13 @@ export default function StatsTitle() {
     >
       <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
         <Typography variant="h6" sx={{ fontWeight: 600 }}>
-          Today
+          {t("partner.dashboard.today")}
         </Typography>
 
         <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
           <CalendarTodayOutlinedIcon fontSize="inherit" color="inherit" />
           <Typography variant="body2">
-            {format(new Date(), "EEEE MMMM d")}
+            {formatLocalizedDate(new Date(), "EEEE MMMM d")}
           </Typography>
         </Stack>
       </Stack>
@@ -36,7 +39,7 @@ export default function StatsTitle() {
           "&:hover": { textDecoration: "none" },
         }}
       >
-        More stats
+        {t("partner.dashboard.moreStats")}
       </MuiLink>
     </Stack>
   );

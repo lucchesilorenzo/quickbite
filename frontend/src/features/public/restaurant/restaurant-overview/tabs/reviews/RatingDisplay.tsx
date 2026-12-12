@@ -9,12 +9,15 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { blueGrey, grey } from "@mui/material/colors";
+import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import { useRestaurant } from "@/contexts/RestaurantProvider";
 import { useReviews } from "@/contexts/ReviewsProvider";
+import { formatNumber } from "@/lib/utils/formatting.utils";
 
 export default function RatingDisplay() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const { reviewsData } = useReviews();
 
@@ -28,7 +31,7 @@ export default function RatingDisplay() {
         gutterBottom
         sx={{ color: "white", fontWeight: 700 }}
       >
-        Overall score
+        {t("restaurant.overallScore")}
       </Typography>
 
       <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
@@ -37,9 +40,11 @@ export default function RatingDisplay() {
           variant={isMobile ? "h4" : "h3"}
           sx={{ color: "white", fontWeight: 700 }}
         >
-          {reviewsData?.avg_rating?.toLocaleString("it-IT", {
-            maximumFractionDigits: 1,
-          }) || "N/A"}
+          {reviewsData?.avg_rating
+            ? formatNumber(reviewsData.avg_rating, {
+                maximumFractionDigits: 1,
+              })
+            : t("common.notAvailable")}
         </Typography>
 
         <Divider orientation="vertical" flexItem sx={{ bgcolor: grey[600] }} />
@@ -53,20 +58,27 @@ export default function RatingDisplay() {
           />
 
           <Typography component="div" variant="caption" sx={{ color: "white" }}>
-            out of {reviewsData?.count} reviews
+            {t("restaurant.outOfReviews", { count: reviewsData?.count })}
           </Typography>
 
           <Typography component="div" variant="caption" sx={{ color: "white" }}>
-            All reviews come from QuickBite customers who have ordered from{" "}
-            {restaurantData.data.name}.{" "}
-            <Typography
-              component={Link}
-              variant="caption"
-              to="/how-do-i-leave-a-review"
-              sx={{ color: "white", "&:hover": { textDecoration: "none" } }}
-            >
-              Find out more
-            </Typography>
+            <Trans
+              i18nKey="restaurant.reviewsDisclaimer"
+              values={{ name: restaurantData.data.name }}
+              components={{
+                more: (
+                  <Typography
+                    component={Link}
+                    variant="caption"
+                    to="/how-do-i-leave-a-review"
+                    sx={{
+                      color: "white",
+                      "&:hover": { textDecoration: "none" },
+                    }}
+                  />
+                ),
+              }}
+            />
           </Typography>
         </Stack>
       </Stack>

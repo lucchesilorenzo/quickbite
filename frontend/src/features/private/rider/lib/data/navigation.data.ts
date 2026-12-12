@@ -3,12 +3,12 @@ import WorkIcon from "@mui/icons-material/Work";
 
 export const riderRoutes = [
   {
-    label: "Job posts",
+    label: "rider.nav.jobPosts",
     href: "/rider/job-posts",
     icon: WorkIcon,
   },
   {
-    label: "My restaurant",
+    label: "rider.nav.myRestaurant",
     href: "/rider/my-restaurant",
     icon: RestaurantIcon,
   },

@@ -8,6 +8,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import { useMultiCart } from "@/contexts/MultiCartProvider";
@@ -15,6 +16,7 @@ import { useRestaurant } from "@/contexts/RestaurantProvider";
 import { footerLinks } from "@/lib/data/navigation.data";
 
 export default function RestaurantFooter() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const { isEmpty } = useMultiCart();
 
@@ -52,7 +54,9 @@ export default function RestaurantFooter() {
               }}
             >
               <ListItemText
-                primary={<Typography variant="body2">{link.label}</Typography>}
+                primary={
+                  <Typography variant="body2">{t(link.label)}</Typography>
+                }
               />
             </ListItem>
           ))}
@@ -63,7 +67,7 @@ export default function RestaurantFooter() {
           sx={{ textAlign: { md: "center" } }}
           gutterBottom
         >
-          &copy; {new Date().getFullYear()} QuickBite
+          {t("footer.copyright", { year: new Date().getFullYear() })}
         </Typography>
       </Container>
     </Stack>

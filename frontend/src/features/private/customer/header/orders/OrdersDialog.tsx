@@ -11,6 +11,7 @@ import {
   Stack,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import EmptyOrders from "./EmptyOrders";
@@ -23,6 +24,7 @@ type OrdersDialogProps = {
 };
 
 export default function OrdersDialog({ openOrdersDialog }: OrdersDialogProps) {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [page, setPage] = useState(1);
 
@@ -59,7 +61,7 @@ export default function OrdersDialog({ openOrdersDialog }: OrdersDialogProps) {
       <Stack direction="row" spacing={2} sx={{ p: 2 }}>
         <IconButton
           color="inherit"
-          aria-label="close"
+          aria-label={t("common.close")}
           onClick={handleGoBack}
           sx={{ p: 0 }}
         >
@@ -71,7 +73,7 @@ export default function OrdersDialog({ openOrdersDialog }: OrdersDialogProps) {
           variant={isMobile ? "h6" : "h5"}
           sx={{ p: 0, fontWeight: 700 }}
         >
-          Orders
+          {t("customer.orders.orders")}
         </DialogTitle>
       </Stack>
 

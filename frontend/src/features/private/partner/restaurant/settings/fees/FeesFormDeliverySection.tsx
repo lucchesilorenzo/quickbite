@@ -2,10 +2,12 @@ import { InputAdornment, Stack, TextField, Typography } from "@mui/material";
 import { useFees } from "@partner/restaurant/settings/contexts/FeesProvider";
 import { TRestaurantSettingsFeesFormSchema } from "@partner/schemas/restaurant-settings.schema";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
 
 export default function FeesFormDeliverySection() {
+  const { t } = useTranslation();
   const { editMode } = useFees();
 
   const {
@@ -15,7 +17,7 @@ export default function FeesFormDeliverySection() {
 
   return (
     <Stack spacing={2}>
-      <Typography variant="h6">Delivery</Typography>
+      <Typography variant="h6">{t("partner.settings.delivery")}</Typography>
 
       <Controller
         name="delivery_fee"
@@ -25,7 +27,7 @@ export default function FeesFormDeliverySection() {
             {...field}
             variant="filled"
             autoComplete="off"
-            label="Delivery fee"
+            label={t("partner.settings.deliveryFee")}
             error={!!errors.delivery_fee}
             helperText={
               errors.delivery_fee?.message && (
@@ -60,7 +62,7 @@ export default function FeesFormDeliverySection() {
               required
               variant="filled"
               autoComplete="off"
-              label="Min delivery time"
+              label={t("partner.settings.minDeliveryTime")}
               error={!!errors.min_delivery_time}
               helperText={
                 errors.min_delivery_time?.message && (
@@ -75,7 +77,9 @@ export default function FeesFormDeliverySection() {
                 input: {
                   readOnly: !editMode,
                   endAdornment: (
-                    <InputAdornment position="end">mins</InputAdornment>
+                    <InputAdornment position="end">
+                      {t("partner.settings.mins")}
+                    </InputAdornment>
                   ),
                 },
               }}
@@ -99,7 +103,7 @@ export default function FeesFormDeliverySection() {
               required
               variant="filled"
               autoComplete="off"
-              label="Max delivery time"
+              label={t("partner.settings.maxDeliveryTime")}
               error={!!errors.max_delivery_time}
               helperText={
                 errors.max_delivery_time?.message && (
@@ -114,7 +118,9 @@ export default function FeesFormDeliverySection() {
                 input: {
                   readOnly: !editMode,
                   endAdornment: (
-                    <InputAdornment position="end">mins</InputAdornment>
+                    <InputAdornment position="end">
+                      {t("partner.settings.mins")}
+                    </InputAdornment>
                   ),
                 },
               }}

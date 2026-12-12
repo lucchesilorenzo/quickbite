@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Box, Grid, Stack, Typography } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useGetOffers } from "@partner/hooks/restaurants/offers/useGetOffers";
+import { useTranslation } from "react-i18next";
 
 import OffersItem from "./OffersItem";
 
@@ -11,6 +12,7 @@ import FullPageErrorMessage from "@/components/common/FullPageErrorMessage";
 import Spinner from "@/components/common/Spinner";
 
 export default function OffersList() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const [page, setPage] = useState(1);
@@ -32,7 +34,7 @@ export default function OffersList() {
   if (!offersData?.data.length) {
     return (
       <Typography variant="body1" sx={{ textAlign: "center" }}>
-        Start adding your offers here.
+        {t("partner.offers.startAddingOffers")}
       </Typography>
     );
   }

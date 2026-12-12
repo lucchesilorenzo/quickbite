@@ -1,10 +1,12 @@
 import DeliveryDiningIcon from "@mui/icons-material/DeliveryDining";
 import { Box, Container, Paper, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { useRestaurant } from "@/contexts/RestaurantProvider";
 import { getRestaurantOpeningTime } from "@/lib/utils/restaurants.utils";
 
 export default function RestaurantCartShippingInfo() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const isSameDeliveryTime =
@@ -14,16 +16,16 @@ export default function RestaurantCartShippingInfo() {
   const openingTime = getRestaurantOpeningTime(restaurantData.data);
 
   const deliveryTime = isSameDeliveryTime
-    ? `${restaurantData.data.min_delivery_time} min`
-    : `${restaurantData.data.min_delivery_time}-${restaurantData.data.max_delivery_time} min`;
+    ? `${restaurantData.data.min_delivery_time} ${t("common.minutesShort")}`
+    : `${restaurantData.data.min_delivery_time}-${restaurantData.data.max_delivery_time} ${t("common.minutesShort")}`;
 
   const openingInfo = restaurantData.data.force_close
-    ? "Temporarily unavailable"
+    ? t("restaurant.temporarilyUnavailable")
     : restaurantData.data.is_open
       ? deliveryTime
       : openingTime
-        ? `From ${openingTime}`
-        : "Closed";
+        ? t("common.fromTime", { time: openingTime })
+        : t("common.closed");
 
   return (
     <Container maxWidth="md" sx={{ p: 2 }}>
@@ -41,7 +43,7 @@ export default function RestaurantCartShippingInfo() {
               variant="body2"
               sx={{ fontWeight: 500 }}
             >
-              Delivery
+              {t("restaurant.delivery")}
             </Typography>
 
             <Typography component="div" variant="caption">

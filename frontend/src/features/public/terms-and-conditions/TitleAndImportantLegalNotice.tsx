@@ -1,6 +1,9 @@
 import { Box, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 export default function TitleAndImportantLegalNotice() {
+  const { t } = useTranslation();
+
   return (
     <Box>
       <Typography
@@ -8,7 +11,7 @@ export default function TitleAndImportantLegalNotice() {
         variant="h6"
         sx={{ fontWeight: 700, textTransform: "uppercase", mt: 6 }}
       >
-        QuickBite website terms and conditions
+        {t("termsAndConditions.title")}
       </Typography>
 
       <Typography
@@ -16,14 +19,11 @@ export default function TitleAndImportantLegalNotice() {
         variant="body1"
         sx={{ fontWeight: 700, textTransform: "uppercase", mt: 2 }}
       >
-        Important legal notice
+        {t("termsAndConditions.importantLegalNotice")}
       </Typography>
 
       <Typography component="p" variant="body2" sx={{ mt: 2 }}>
-        Welcome to QuickBite ("we", "our" or "us"). These Terms of Service
-        ("Terms") govern your access to and use of our website, mobile
-        application, and related services (collectively, the "Platform"). By
-        using the Platform, you agree to these Terms.
+        {t("termsAndConditions.welcome")}
       </Typography>
     </Box>
   );

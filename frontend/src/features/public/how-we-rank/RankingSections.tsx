@@ -1,8 +1,13 @@
 import { Box, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
-import { rankingSections } from "@/lib/data/content.data";
+import { getRankingSections } from "@/lib/data/content.data";
 
 export default function RankingSections() {
+  const { t } = useTranslation();
+
+  const rankingSections = getRankingSections(t);
+
   return (
     <Box>
       {rankingSections.map(({ title, description, points }, index) => (

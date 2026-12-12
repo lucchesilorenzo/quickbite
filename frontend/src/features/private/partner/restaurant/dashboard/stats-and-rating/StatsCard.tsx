@@ -1,12 +1,14 @@
 import { Alert, Card, Grid } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useGetDashboardStats } from "@partner/hooks/restaurants/stats/useGetDashboardStats";
+import { useTranslation } from "react-i18next";
 
 import StatsCardItem from "./StatsCardItem";
 
 import Spinner from "@/components/common/Spinner";
 
 export default function StatsCard() {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const {
@@ -17,22 +19,22 @@ export default function StatsCard() {
 
   const computedStats = [
     {
-      title: "Today's earnings",
+      title: t("partner.dashboard.todaysEarnings"),
       value: dashboardStatData?.earnings_today ?? 0,
       currency: true,
     },
     {
-      title: "Pending orders",
+      title: t("partner.dashboard.pendingOrders"),
       value: dashboardStatData?.pending_orders ?? 0,
       currency: false,
     },
     {
-      title: "Accepted orders",
+      title: t("partner.dashboard.acceptedOrders"),
       value: dashboardStatData?.accepted_orders ?? 0,
       currency: false,
     },
     {
-      title: "Rejected orders",
+      title: t("partner.dashboard.rejectedOrders"),
       value: dashboardStatData?.rejected_orders ?? 0,
       currency: false,
     },

@@ -1,4 +1,5 @@
 import { Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import EditAddressInfoForm from "./address-info/EditAddressInfoForm";
 import EditPersonalInfoDateOfBirthForm from "./personal-info/EditPersonalInfoDateOfBirthForm";
@@ -10,11 +11,12 @@ import EditPersonalInfoPhoneNumberForm from "./personal-info/EditPersonalInfoPho
 import { useAuth } from "@/contexts/AuthProvider";
 
 export default function EditProfileContainer() {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   return (
     <Stack spacing={4}>
-      <Typography variant="h6">Personal info</Typography>
+      <Typography variant="h6">{t("customer.profile.personalInfo")}</Typography>
 
       <EditPersonalInfoFullNameForm />
       <EditPersonalInfoEmailForm />
@@ -22,7 +24,7 @@ export default function EditProfileContainer() {
       <EditPersonalInfoPhoneNumberForm />
       <EditPersonalInfoDateOfBirthForm />
 
-      <Typography variant="h6">Address info</Typography>
+      <Typography variant="h6">{t("customer.profile.addressInfo")}</Typography>
 
       <EditAddressInfoForm />
     </Stack>

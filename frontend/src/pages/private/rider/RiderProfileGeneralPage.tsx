@@ -10,14 +10,17 @@ import {
   profileGeneralFormSchema,
 } from "@rider/schemas/profile-general.schema";
 import { FormProvider, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import HeadingBlock from "@/components/common/HeadingBlock";
 import { useAuth } from "@/contexts/AuthProvider";
 
 export default function RiderProfileGeneralPage() {
+  const { t, i18n } = useTranslation();
+
   useEffect(() => {
-    document.title = "General information | QuickBite";
-  }, []);
+    document.title = `${t("rider.profile.generalInformation")} | QuickBite`;
+  }, [t, i18n.resolvedLanguage]);
 
   const { user } = useAuth();
   const { mutate: updateProfileGeneralInformation, isPending: isUpdating } =
@@ -51,8 +54,8 @@ export default function RiderProfileGeneralPage() {
   return (
     <FormProvider {...methods}>
       <HeadingBlock
-        title="General information"
-        description="Manage your general information of your profile"
+        title={t("rider.profile.generalInformation")}
+        description={t("rider.profile.generalInformationDescription")}
       />
 
       <Stack
@@ -69,7 +72,7 @@ export default function RiderProfileGeneralPage() {
           <Button
             type="submit"
             loading={isSubmitting || isUpdating}
-            loadingIndicator="Saving..."
+            loadingIndicator={t("common.saving")}
             variant="contained"
             sx={{
               bgcolor: "#212121",
@@ -77,7 +80,7 @@ export default function RiderProfileGeneralPage() {
               "&:hover": { bgcolor: "#333333" },
             }}
           >
-            Save changes
+            {t("common.saveChanges")}
           </Button>
         </Stack>
       </Stack>

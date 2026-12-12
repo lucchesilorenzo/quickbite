@@ -5,6 +5,7 @@ import { Button, Stack } from "@mui/material";
 import { useFees } from "@partner/restaurant/settings/contexts/FeesProvider";
 import { TRestaurantSettingsFeesFormSchema } from "@partner/schemas/restaurant-settings.schema";
 import { useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import HeadingBlock from "@/components/common/HeadingBlock";
 
@@ -13,6 +14,7 @@ type FeesHeaderProps = {
 };
 
 export default function FeesHeader({ isUpdating }: FeesHeaderProps) {
+  const { t } = useTranslation();
   const { editMode, setEditMode } = useFees();
 
   const {
@@ -36,8 +38,8 @@ export default function FeesHeader({ isUpdating }: FeesHeaderProps) {
       }}
     >
       <HeadingBlock
-        title="Fees"
-        description="Set your delivery, service and minimum order fees"
+        title={t("partner.settings.fees")}
+        description={t("partner.settings.feesDescription")}
         backButton
       />
 
@@ -48,7 +50,7 @@ export default function FeesHeader({ isUpdating }: FeesHeaderProps) {
             startIcon={<CancelIcon />}
             onClick={() => setEditMode(false)}
           >
-            Cancel
+            {t("common.cancel")}
           </Button>
         )}
 
@@ -56,11 +58,11 @@ export default function FeesHeader({ isUpdating }: FeesHeaderProps) {
           type={editMode ? "submit" : "button"}
           variant="contained"
           loading={isSubmitting || isUpdating}
-          loadingIndicator="Saving..."
+          loadingIndicator={t("common.saving")}
           startIcon={editMode ? <Save /> : <EditIcon />}
           onClick={handleEditMode}
         >
-          {editMode ? "Save" : "Edit"}
+          {editMode ? t("common.save") : t("common.edit")}
         </Button>
       </Stack>
     </Stack>

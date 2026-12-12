@@ -1,7 +1,9 @@
 import { useCheckout } from "@customer/contexts/CheckoutProvider";
 import { Box, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 export default function OrderItemsHeader() {
+  const { t } = useTranslation();
   const { cartData } = useCheckout();
 
   return (
@@ -19,7 +21,7 @@ export default function OrderItemsHeader() {
         </Typography>
 
         <Typography variant="body1">
-          {cartData.data.total_items} items
+          {cartData.data.total_items} {t("common.items")}
         </Typography>
       </Stack>
 

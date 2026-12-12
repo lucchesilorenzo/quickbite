@@ -11,10 +11,13 @@ import {
   Stack,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import AddMenuCategoryForm from "./AddMenuCategoryForm";
 
 export default function AddMenuCategoryDialog() {
+  const { t } = useTranslation();
+
   const [openAddMenuCategoryDialog, setOpenAddMenuCategoryDialog] =
     useState(false);
 
@@ -28,7 +31,7 @@ export default function AddMenuCategoryDialog() {
         startIcon={<PlusIcon />}
         sx={{ mt: 1 }}
       >
-        Add menu category
+        {t("partner.menu.addMenuCategory")}
       </Button>
 
       <Dialog
@@ -41,12 +44,12 @@ export default function AddMenuCategoryDialog() {
         <Stack spacing={2} sx={{ p: 2 }}>
           <Stack direction="row" sx={{ justifyContent: "space-between" }}>
             <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-              Add menu category
+              {t("partner.menu.addMenuCategory")}
             </DialogTitle>
 
             <IconButton
               color="inherit"
-              aria-label="close"
+              aria-label={t("common.close")}
               onClick={() => setOpenAddMenuCategoryDialog(false)}
               sx={{ p: 0 }}
             >

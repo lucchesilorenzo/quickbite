@@ -6,6 +6,7 @@ import {
   useElements,
   useStripe,
 } from "@stripe/react-stripe-js";
+import { useTranslation } from "react-i18next";
 
 type StripePaymentFormProps = {
   orderId: string;
@@ -18,6 +19,7 @@ export default function StripePaymentForm({
   handleCardPaymentSuccess,
   handleCardPaymentDialogClose,
 }: StripePaymentFormProps) {
+  const { t } = useTranslation();
   const stripe = useStripe();
   const elements = useElements();
 
@@ -44,9 +46,11 @@ export default function StripePaymentForm({
 
     if (error) {
       if (error.type === "card_error" || error.type === "validation_error") {
-        setErrorMessage(error.message ?? "Payment could not be completed.");
+        setErrorMessage(
+          error.message ?? t("stripe.paymentCouldNotBeCompleted"),
+        );
       } else {
-        setErrorMessage("Something went wrong. Please try again.");
+        setErrorMessage(t("stripe.somethingWentWrong"));
       }
 
       return;
@@ -59,8 +63,7 @@ export default function StripePaymentForm({
     <Box component="form" onSubmit={handleSubmit} noValidate>
       <Stack spacing={2}>
         <Typography variant="body2" color="text.secondary">
-          Enter your card details. This step charges the amount shown in
-          checkout.
+          {t("checkout.enterCardDetails")}
         </Typography>
 
         {errorMessage && <Alert severity="error">{errorMessage}</Alert>}
@@ -77,7 +80,7 @@ export default function StripePaymentForm({
             variant="outlined"
             onClick={handleCardPaymentDialogClose}
           >
-            Cancel
+            {t("common.cancel")}
           </Button>
 
           <Button
@@ -86,7 +89,7 @@ export default function StripePaymentForm({
             loading={isSubmitting}
             disabled={!stripe || isSubmitting}
           >
-            {isSubmitting ? "Processing..." : "Pay now"}
+            {isSubmitting ? t("common.processing") : t("checkout.payNow")}
           </Button>
         </Stack>
       </Stack>

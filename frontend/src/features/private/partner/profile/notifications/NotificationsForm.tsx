@@ -1,6 +1,7 @@
 import { Divider, Stack, Typography } from "@mui/material";
 import { TProfileNotificationsFormSchema } from "@partner/schemas/profile-notifications.schema";
 import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { Fragment } from "react/jsx-runtime";
 
 import AntSwitch from "@/components/common/AntSwitch";
@@ -8,17 +9,18 @@ import AntSwitch from "@/components/common/AntSwitch";
 const notificationPreferences = [
   {
     value: "new_order",
-    title: "New orders",
-    subtitle: "Receive a notification when new orders are placed",
+    title: "partner.notifications.newOrders",
+    subtitle: "partner.notifications.newOrdersDescription",
   },
   {
     value: "new_review",
-    title: "New reviews",
-    subtitle: "Receive a notification when new reviews are placed",
+    title: "partner.notifications.newReviews",
+    subtitle: "partner.notifications.newReviewsDescription",
   },
 ] as const;
 
 export default function NotificationsForm() {
+  const { t } = useTranslation();
   const { control } = useFormContext<TProfileNotificationsFormSchema>();
 
   return (
@@ -32,10 +34,10 @@ export default function NotificationsForm() {
           >
             <Stack spacing={0.5}>
               <Typography variant="body1" sx={{ fontWeight: 600 }}>
-                {preference.title}
+                {t(preference.title)}
               </Typography>
 
-              <Typography variant="body2">{preference.subtitle}</Typography>
+              <Typography variant="body2">{t(preference.subtitle)}</Typography>
             </Stack>
 
             <Controller

@@ -3,11 +3,13 @@ import { useEffect, useRef } from "react";
 import ReceiptIcon from "@mui/icons-material/Receipt";
 import { Box, Card, Stack, Typography, useMediaQuery } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import { useRestaurant } from "@/contexts/RestaurantProvider";
 import { formatCurrency } from "@/lib/utils/formatting.utils";
 
 export default function RestaurantDeliveryFee() {
+  const { t } = useTranslation();
   const { restaurantData, scrollToDeliveryFee, setScrollToDeliveryFee } =
     useRestaurant();
 
@@ -36,7 +38,7 @@ export default function RestaurantDeliveryFee() {
           component="div"
           sx={{ fontWeight: 700 }}
         >
-          Delivery fee
+          {t("common.deliveryFee")}
         </Typography>
       </Stack>
 
@@ -47,7 +49,7 @@ export default function RestaurantDeliveryFee() {
             sx={{ alignItems: "center", justifyContent: "space-between" }}
           >
             <Typography variant={isMobile ? "body2" : "body1"} component="div">
-              Minimum order amount
+              {t("area.minimumOrderAmount")}
             </Typography>
 
             <Typography variant={isMobile ? "body2" : "body1"}>
@@ -61,12 +63,12 @@ export default function RestaurantDeliveryFee() {
           sx={{ alignItems: "center", justifyContent: "space-between" }}
         >
           <Typography variant={isMobile ? "body2" : "body1"} component="div">
-            Delivery fee
+            {t("common.deliveryFee")}
           </Typography>
 
           <Typography variant={isMobile ? "body2" : "body1"}>
             {restaurantData.data.delivery_fee === 0
-              ? "Free"
+              ? t("common.free")
               : formatCurrency(restaurantData.data.delivery_fee)}
           </Typography>
         </Stack>

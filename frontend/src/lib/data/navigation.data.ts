@@ -4,19 +4,19 @@ import RestaurantOutlinedIcon from "@mui/icons-material/RestaurantOutlined";
 export const headerDialogOptions = [
   {
     href: "/rider/auth/register",
-    label: "Become a rider",
+    label: "nav.becomeARider",
     icon: DeliveryDiningOutlinedIcon,
   },
   {
     href: "/partner/auth/register",
-    label: "Become a partner",
+    label: "nav.becomeAPartner",
     icon: RestaurantOutlinedIcon,
   },
 ] as const;
 
 export const footerLinks = [
-  { href: "/rider/auth/register", label: "Jobs" },
-  { href: "/partner/auth/register", label: "Sign up a restaurant" },
-  { href: "/terms-and-conditions", label: "Terms of Service" },
-  { href: "/privacy-policy", label: "Privacy statement" },
+  { href: "/rider/auth/register", label: "nav.jobs" },
+  { href: "/partner/auth/register", label: "nav.signUpARestaurant" },
+  { href: "/terms-and-conditions", label: "nav.termsOfService" },
+  { href: "/privacy-policy", label: "nav.privacyStatement" },
 ] as const;

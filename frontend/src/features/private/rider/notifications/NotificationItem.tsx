@@ -2,8 +2,10 @@ import NotificationsActiveIcon from "@mui/icons-material/NotificationsActive";
 import { Alert, AlertTitle, Stack, Typography } from "@mui/material";
 import { grey } from "@mui/material/colors";
 import { formatDistanceToNow } from "date-fns";
+import { useTranslation } from "react-i18next";
 
 import { NotificationResource } from "@/api/backend/models";
+import { getDateLocale } from "@/lib/utils/formatting.utils";
 
 type NotificationItemProps = {
   notification: NotificationResource;
@@ -12,6 +14,8 @@ type NotificationItemProps = {
 export default function NotificationItem({
   notification,
 }: NotificationItemProps) {
+  useTranslation();
+
   return (
     <Alert
       variant="outlined"
@@ -35,6 +39,7 @@ export default function NotificationItem({
           {notification.created_at &&
             formatDistanceToNow(notification.created_at, {
               addSuffix: true,
+              locale: getDateLocale(),
             })}
         </Typography>
       </Stack>

@@ -1,8 +1,11 @@
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { Button, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 export default function BackButton() {
+  const { t } = useTranslation();
+
   const navigate = useNavigate();
 
   return (
@@ -16,7 +19,7 @@ export default function BackButton() {
         color="textPrimary"
         sx={{ textTransform: "none", "&:hover": { bgcolor: "none" } }}
       >
-        Back
+        {t("common.back")}
       </Typography>
     </Button>
   );

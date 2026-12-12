@@ -1,6 +1,7 @@
 import SellIcon from "@mui/icons-material/Sell";
 import { Box, Stack, Typography } from "@mui/material";
 import { yellow } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import { RestaurantResource } from "@/api/backend/models";
 import { formatCurrency } from "@/lib/utils/formatting.utils";
@@ -12,6 +13,8 @@ type RestaurantCardImageProps = {
 export default function RestaurantCardImage({
   restaurant,
 }: RestaurantCardImageProps) {
+  const { t } = useTranslation();
+
   return (
     <Box sx={{ position: "relative" }}>
       <Box
@@ -65,8 +68,10 @@ export default function RestaurantCardImage({
             sx={{ fontWeight: 600 }}
             color="textPrimary"
           >
-            {Number(restaurant.offers[0].discount_rate) * 100}% off - Minimum
-            order {formatCurrency(restaurant.offers[0].min_discount_amount)}
+            {t("restaurant.cardOffer", {
+              percent: Number(restaurant.offers[0].discount_rate) * 100,
+              amount: formatCurrency(restaurant.offers[0].min_discount_amount),
+            })}
           </Typography>
         </Stack>
       )}

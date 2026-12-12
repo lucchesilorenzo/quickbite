@@ -11,6 +11,7 @@ import {
   Typography,
 } from "@mui/material";
 import { grey } from "@mui/material/colors";
+import { useTranslation } from "react-i18next";
 
 import { CartItemResource, MenuItemResource } from "@/api/backend/models";
 import { useMultiCart } from "@/contexts/MultiCartProvider";
@@ -26,6 +27,7 @@ export default function MenuItemDialogActions({
   menuItem,
   setOpenMenuItemDialog,
 }: MenuItemDialogActionsProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
   const { addItem } = useMultiCart();
 
@@ -55,7 +57,7 @@ export default function MenuItemDialogActions({
           >
             <IconButton
               color="inherit"
-              aria-label="remove"
+              aria-label={t("common.remove")}
               onClick={() =>
                 setMenuItemQuantity((menuItemQuantity) => menuItemQuantity - 1)
               }
@@ -70,7 +72,7 @@ export default function MenuItemDialogActions({
 
             <IconButton
               color="inherit"
-              aria-label="add"
+              aria-label={t("common.add")}
               onClick={() =>
                 setMenuItemQuantity((menuItemQuantity) => menuItemQuantity + 1)
               }

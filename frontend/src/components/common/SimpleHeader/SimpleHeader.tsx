@@ -5,9 +5,12 @@ import AppBar from "@mui/material/AppBar";
 import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
+import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 
 export default function SimpleHeader() {
+  const { t } = useTranslation();
+
   const navigate = useNavigate();
 
   return (
@@ -20,7 +23,10 @@ export default function SimpleHeader() {
           to="/"
           sx={{ alignItems: "center", textDecoration: "none" }}
         >
-          <IconButton aria-label="back" onClick={() => navigate(-1)}>
+          <IconButton
+            aria-label={t("common.back")}
+            onClick={() => navigate(-1)}
+          >
             <KeyboardArrowLeftIcon color="primary" />
           </IconButton>
 

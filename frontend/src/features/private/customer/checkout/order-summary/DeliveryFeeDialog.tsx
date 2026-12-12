@@ -7,6 +7,7 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 type DeliveryFeeDialogProps = {
   openDeliveryFeeDialog: boolean;
@@ -17,6 +18,8 @@ export default function DeliveryFeeDialog({
   openDeliveryFeeDialog,
   setOpenDeliveryFeeDialog,
 }: DeliveryFeeDialogProps) {
+  const { t } = useTranslation();
+
   return (
     <Dialog
       open={openDeliveryFeeDialog}
@@ -26,11 +29,13 @@ export default function DeliveryFeeDialog({
     >
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>Delivery fee</DialogTitle>
+          <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
+            {t("common.deliveryFee")}
+          </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenDeliveryFeeDialog(false)}
             sx={{ p: 0 }}
           >
@@ -40,9 +45,7 @@ export default function DeliveryFeeDialog({
 
         <DialogContent sx={{ p: 0 }}>
           <Typography sx={{ mb: 2 }}>
-            This contributes to the costs of delivery to you. It can vary
-            depending on e.g. your distance from the store, selected store,
-            order value and, sometimes, time of day.
+            {t("checkout.deliveryFeeDescription")}
           </Typography>
         </DialogContent>
       </Stack>

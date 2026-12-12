@@ -2,10 +2,12 @@ import { useState } from "react";
 
 import { useCheckout } from "@customer/contexts/CheckoutProvider";
 import { Box, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import OrderItemsDialog from "./OrderItemsDialog";
 
 export default function CheckoutOrderOverview() {
+  const { t } = useTranslation();
   const { cartData } = useCheckout();
 
   const [openOrderItemsDialog, setOpenOrderItemsDialog] = useState(false);
@@ -30,7 +32,9 @@ export default function CheckoutOrderOverview() {
           }}
           onClick={() => setOpenOrderItemsDialog(true)}
         >
-          Show {cartData.data.total_items} items
+          {t("customer.checkout.showItems", {
+            count: cartData.data.total_items,
+          })}
         </Typography>
       </Box>
 

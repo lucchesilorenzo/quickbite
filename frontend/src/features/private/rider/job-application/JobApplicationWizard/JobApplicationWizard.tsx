@@ -5,6 +5,7 @@ import { Container } from "@mui/material";
 import { steps } from "@rider/lib/data/job-application-wizard/steps.data";
 import { useNotifications } from "@toolpad/core/useNotifications";
 import { FormProvider, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import { useJobApplication } from "../../contexts/JobApplicationProvider";
@@ -16,6 +17,7 @@ import {
 import Stepper from "../Stepper";
 
 export default function JobApplicationWizard() {
+  const { t } = useTranslation();
   const { jobPostData } = useJobApplication();
 
   const { mutate: createJobApplication, isPending: isApplying } =
@@ -73,7 +75,7 @@ export default function JobApplicationWizard() {
   if (jobPostData?.data.already_applied) {
     navigate("/rider/job-posts", { replace: true });
 
-    notifications.show("You have already applied for this job.", {
+    notifications.show(t("rider.jobApplication.alreadyApplied"), {
       key: "rider-job-application-already-applied",
       severity: "error",
     });

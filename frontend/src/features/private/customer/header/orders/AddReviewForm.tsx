@@ -8,6 +8,7 @@ import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
 import { Button, Rating, Stack, TextField, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import { OrderResource } from "@/api/backend/models";
 import FormHelperTextError from "@/components/common/FormHelperTextError";
@@ -21,6 +22,7 @@ export default function AddReviewForm({
   order,
   setOpenAddReviewDialog,
 }: AddReviewFormProps) {
+  const { t } = useTranslation();
   const { mutate: createReview, isPending: isCreating } = useCreateReview({
     restaurantSlug: order.restaurant?.slug ?? "",
     setOpenAddReviewDialog,
@@ -58,8 +60,8 @@ export default function AddReviewForm({
             {...field}
             multiline
             autoComplete="off"
-            label="Add a comment (optional)"
-            placeholder="Your review will be shared with the restaurant and other customers."
+            label={t("customer.reviews.addComment")}
+            placeholder={t("customer.reviews.commentPlaceholder")}
             maxRows={4}
             error={!!errors.comment}
             helperText={
@@ -78,7 +80,9 @@ export default function AddReviewForm({
         control={control}
         render={({ field }) => (
           <Stack spacing={1}>
-            <Typography variant="body1">Rate your experience</Typography>
+            <Typography variant="body1">
+              {t("customer.reviews.rateExperience")}
+            </Typography>
 
             <Rating
               value={Number(field.value)}
@@ -97,10 +101,10 @@ export default function AddReviewForm({
       <Button
         type="submit"
         loading={isSubmitting || isCreating}
-        loadingIndicator="Saving..."
+        loadingIndicator={t("common.saving")}
         variant="contained"
       >
-        Save
+        {t("common.save")}
       </Button>
     </Stack>
   );

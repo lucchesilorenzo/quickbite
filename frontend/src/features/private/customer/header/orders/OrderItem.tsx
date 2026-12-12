@@ -8,7 +8,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
-import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 import AddReviewDialog from "./AddReviewDialog";
@@ -17,13 +17,17 @@ import ViewOrderDialog from "./ViewOrderDialog";
 import { OrderResource } from "@/api/backend/models";
 import OrderStatusBadge from "@/components/common/OrderStatusBadge";
 import { useAuth } from "@/contexts/AuthProvider";
-import { formatCurrency } from "@/lib/utils/formatting.utils";
+import {
+  formatCurrency,
+  formatLocalizedDate,
+} from "@/lib/utils/formatting.utils";
 
 type OrderItemProps = {
   order: OrderResource;
 };
 
 export default function OrderItem({ order }: OrderItemProps) {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { pathname } = useLocation();
 
@@ -86,7 +90,16 @@ export default function OrderItem({ order }: OrderItemProps) {
             <Stack spacing={0.5} sx={{ mb: 1 }}>
               <Typography variant="body2">
                 {order.created_at &&
-                  format(new Date(order.created_at), "d MMMM yyyy 'at' HH:mm")}
+                  t("common.dateAt", {
+                    date: formatLocalizedDate(
+                      new Date(order.created_at),
+                      "d MMMM yyyy",
+                    ),
+                    time: formatLocalizedDate(
+                      new Date(order.created_at),
+                      "HH:mm",
+                    ),
+                  })}
               </Typography>
 
               <Typography variant="body2" gutterBottom>
@@ -107,7 +120,7 @@ export default function OrderItem({ order }: OrderItemProps) {
             color="success"
             onClick={() => setOpenViewOrderDialog(true)}
           >
-            View order
+            {t("customer.orders.viewOrder")}
           </Button>
 
           <Button
@@ -116,7 +129,7 @@ export default function OrderItem({ order }: OrderItemProps) {
             onClick={() => setOpenAddReviewDialog(true)}
             disabled={hasCustomerReviewed}
           >
-            Leave a review
+            {t("customer.orders.addReview")}
           </Button>
 
           <Button
@@ -124,7 +137,7 @@ export default function OrderItem({ order }: OrderItemProps) {
             variant="contained"
             color="primary"
           >
-            Order again
+            {t("customer.orders.orderAgain")}
           </Button>
         </Stack>
       </Stack>

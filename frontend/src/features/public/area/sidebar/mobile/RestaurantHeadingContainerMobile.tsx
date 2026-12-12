@@ -1,5 +1,6 @@
 import { Box, Button, Paper, Stack } from "@mui/material";
 import ClearFiltersButton from "@public/area/components/ClearFiltersButton";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import { useRestaurants } from "@/contexts/RestaurantsProvider";
@@ -13,6 +14,7 @@ export default function RestaurantHeadingContainerMobile({
   isThereAnyFilter,
   onCloseDialog,
 }: RestaurantHeadingContainerMobileProps) {
+  const { t } = useTranslation();
   const { totalRestaurants } = useRestaurants();
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -39,7 +41,7 @@ export default function RestaurantHeadingContainerMobile({
             type="sidebar"
             onHandleClick={handleClearAllFilters}
           >
-            Clear
+            {t("common.clear")}
           </ClearFiltersButton>
         )}
       </Box>
@@ -69,7 +71,7 @@ export default function RestaurantHeadingContainerMobile({
             fontSize: 16,
           }}
         >
-          {totalRestaurants} places
+          {t("area.places", { count: totalRestaurants })}
         </Button>
       </Paper>
     </Stack>

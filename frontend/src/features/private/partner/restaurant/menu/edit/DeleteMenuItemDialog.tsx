@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useDeleteMenuItem } from "@partner/hooks/restaurants/menu/items/useDeleteMenuItem";
+import { useTranslation } from "react-i18next";
 
 import { MenuItemResource } from "@/api/backend/models";
 
@@ -25,6 +26,7 @@ export default function DeleteMenuItemDialog({
   openDeleteMenuItemDialog,
   setOpenDeleteMenuItemDialog,
 }: DeleteMenuItemDialogProps) {
+  const { t } = useTranslation();
   const { restaurantData } = useRestaurant();
 
   const { mutate: deleteMenuItem, isPending: isDeleting } = useDeleteMenuItem({
@@ -50,12 +52,12 @@ export default function DeleteMenuItemDialog({
       <Stack spacing={2} sx={{ p: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between" }}>
           <DialogTitle sx={{ p: 0, fontWeight: 700 }}>
-            Delete menu item
+            {t("partner.menu.deleteMenuItem")}
           </DialogTitle>
 
           <IconButton
             color="inherit"
-            aria-label="close"
+            aria-label={t("common.close")}
             onClick={() => setOpenDeleteMenuItemDialog(false)}
             sx={{ p: 0 }}
           >
@@ -64,22 +66,22 @@ export default function DeleteMenuItemDialog({
         </Stack>
 
         <DialogContent sx={{ p: 0 }}>
-          Are you sure you want to delete this menu item?
+          {t("partner.menu.areYouSureDeleteMenuItem")}
         </DialogContent>
 
         <DialogActions>
           <Button onClick={() => setOpenDeleteMenuItemDialog(false)}>
-            Cancel
+            {t("common.cancel")}
           </Button>
 
           <Button
             onClick={handleDeleteMenuItem}
             disabled={isDeleting}
             loading={isDeleting}
-            loadingIndicator="Deleting..."
+            loadingIndicator={t("partner.menu.deleting")}
             autoFocus
           >
-            Confirm
+            {t("common.confirm")}
           </Button>
         </DialogActions>
       </Stack>
