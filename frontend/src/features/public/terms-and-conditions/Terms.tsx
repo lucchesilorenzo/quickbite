@@ -1,12 +1,10 @@
 import { Box, Stack, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
-import { getTermsOfService } from "@/lib/data/content.data";
+import { termsOfService } from "@/lib/data/content.data";
 
 export default function Terms() {
   const { t } = useTranslation();
-
-  const termsOfService = getTermsOfService(t);
 
   return (
     <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0 }}>
@@ -22,7 +20,7 @@ export default function Terms() {
             </Typography>
 
             <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>
-              {title}
+              {t(title)}
             </Typography>
           </Stack>
 
@@ -42,7 +40,7 @@ export default function Terms() {
                   {titleIndex + 1}.{paragraphIndex + 1}.
                 </Typography>
 
-                <Typography variant="body2">{paragraph}</Typography>
+                <Typography variant="body2">{t(paragraph)}</Typography>
               </Stack>
             ))}
           </Stack>

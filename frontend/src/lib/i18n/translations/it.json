@@ -7,7 +7,7 @@
     "save": "Salva",
     "saving": "Salvataggio in corso...",
     "year": "Anno",
-    "checkout": "Cassa",
+    "checkout": "Checkout",
     "subtotal": "Subtotale",
     "deliveryFee": "Spedizione",
     "free": "Gratis",
@@ -312,7 +312,7 @@
     "allergyWarning": "Se hai un'allergia o un'intolleranza alimentare (o ce l'ha chi riceve l'ordine), chiama il ristorante al numero <phone>{{phone}}</phone>. Non ordinare se non riesci a ottenere le informazioni sulle allergie di cui hai bisogno.",
     "overallScore": "Punteggio complessivo",
     "reviewsDisclaimer": "Tutte le recensioni provengono da clienti QuickBite che hanno ordinato da {{name}}. <more>Scopri di più</more>",
-    "aboutUs": "Un po' di noi",
+    "aboutUs": "Riguardo noi",
     "documentTitle": "Menu del ristorante {{name}} a {{city}} - Ordina da QuickBite",
     "unavailable": "Non disponibile",
     "outOfReviews_one": "su {{count}} recensione",
@@ -408,7 +408,7 @@
       "buildingNumber": "Numero civico",
       "postcode": "CAP",
       "city": "Città",
-      "state": "Provincia",
+      "state": "Regione",
       "editAddress": "Modifica indirizzo"
     },
     "auth": {
@@ -430,8 +430,9 @@
     "choosePaymentMethod": "Scegli un metodo di pagamento"
   },
   "viewOrder": {
+    "filename": "ricevuta-ordine-{{code}}",
     "feesAndDiscounts": "Costi e sconti",
-    "orderReceipt": "Ordine # {{code}} Ricevuta",
+    "orderReceipt": "Ricevuta - Ordine # {{code}}",
     "orderInfo": "Informazioni ordine",
     "discount": "Sconto",
     "discountPercent": "{{percent}}% di sconto",
@@ -496,7 +497,7 @@
       "buildingNumber": "Numero civico",
       "postcode": "CAP",
       "city": "Città",
-      "state": "Provincia",
+      "state": "Regione",
       "personalInformation": "Informazioni personali",
       "personalInformationDescription": "Le tue informazioni di profilo e i contatti",
       "address": "Indirizzo",
@@ -593,7 +594,7 @@
       "buildingNumber": "Numero civico",
       "postcode": "CAP",
       "city": "Città",
-      "state": "Provincia",
+      "state": "Regione",
       "preview": "Anteprima",
       "unableToLoadImage": "Impossibile caricare l'immagine",
       "deliveryTimesPageDescription": "Questi sono gli orari di consegna per i quali riceverai ordini",
@@ -777,7 +778,7 @@
       "buildingNumber": "Numero civico",
       "postcode": "CAP",
       "city": "Città",
-      "state": "Provincia"
+      "state": "Regione"
     },
     "register": {
       "step1": "Passo 1",

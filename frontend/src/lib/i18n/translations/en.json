@@ -424,8 +424,9 @@
     "choosePaymentMethod": "Choose a payment method"
   },
   "viewOrder": {
+    "filename": "order-{{code}}-receipt.pdf",
     "feesAndDiscounts": "Fees and discounts",
-    "orderReceipt": "Order # {{code}} Receipt",
+    "orderReceipt": "Receipt - Order # {{code}}",
     "orderInfo": "Order info",
     "discount": "Discount",
     "discountPercent": "{{percent}}% off",

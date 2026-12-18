@@ -1,12 +1,10 @@
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import { useTranslation } from "react-i18next";
 
-import { getTermsOfService } from "@/lib/data/content.data";
+import { termsOfService } from "@/lib/data/content.data";
 
 export default function TermsAndConditionsToPDF() {
   const { t, i18n } = useTranslation();
-
-  const termsOfService = getTermsOfService(t);
 
   return (
     <Document
@@ -20,7 +18,7 @@ export default function TermsAndConditionsToPDF() {
           <View key={titleIndex} style={styles.section}>
             <View style={styles.headingRow}>
               <Text style={styles.headingNumber}>{titleIndex + 1}.</Text>
-              <Text style={styles.headingText}>{title}</Text>
+              <Text style={styles.headingText}>{t(title)}</Text>
             </View>
 
             {content.map((paragraph, paragraphIndex) => (
@@ -28,7 +26,7 @@ export default function TermsAndConditionsToPDF() {
                 <Text style={styles.paragraphNumber}>
                   {titleIndex + 1}.{paragraphIndex + 1}.
                 </Text>
-                <Text style={styles.paragraphText}>{paragraph}</Text>
+                <Text style={styles.paragraphText}>{t(paragraph)}</Text>
               </View>
             ))}
           </View>

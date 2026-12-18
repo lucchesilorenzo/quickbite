@@ -1,5 +1,6 @@
 import { SvgIconComponent } from "@mui/icons-material";
 import { Stack, Typography, useMediaQuery } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 type OrderStepsSlideMobileProps = {
   step: {
@@ -12,6 +13,8 @@ type OrderStepsSlideMobileProps = {
 export default function OrderStepsSlideMobile({
   step,
 }: OrderStepsSlideMobileProps) {
+  const { t } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
   return (
@@ -31,11 +34,11 @@ export default function OrderStepsSlideMobile({
         component="h5"
         sx={{ fontWeight: 700 }}
       >
-        {step.title}
+        {t(step.title)}
       </Typography>
 
       <Typography variant="body2" component="p">
-        {step.subtitle}
+        {t(step.subtitle)}
       </Typography>
     </Stack>
   );

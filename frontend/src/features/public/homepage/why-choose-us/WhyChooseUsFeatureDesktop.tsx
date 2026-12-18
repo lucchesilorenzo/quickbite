@@ -10,12 +10,10 @@ import {
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
-import { getWhyChooseUsFeatures } from "@/lib/data/marketing.data";
+import { whyChooseUsFeatures } from "@/lib/data/marketing.data";
 
 export default function WhyChooseUsFeatureDesktop() {
   const { t } = useTranslation();
-
-  const whyChooseUsFeatures = getWhyChooseUsFeatures(t);
 
   return (
     <Stack
@@ -37,7 +35,7 @@ export default function WhyChooseUsFeatureDesktop() {
             <feature.icon color="primary" fontSize="large" />
 
             <Typography variant="h6" component="h5" sx={{ fontWeight: 700 }}>
-              {feature.title}
+              {t(feature.title)}
             </Typography>
           </Stack>
 
@@ -54,7 +52,7 @@ export default function WhyChooseUsFeatureDesktop() {
                   <CheckIcon fontSize="small" />
                 </ListItemIcon>
 
-                <ListItemText primary={detail} sx={{ m: 0 }} />
+                <ListItemText primary={t(detail)} sx={{ m: 0 }} />
               </ListItem>
             ))}
           </List>

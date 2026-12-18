@@ -34,7 +34,7 @@ export default function ViewOrderReceipt({ order }: ViewOrderReceiptProps) {
   return (
     <PDFDownloadLink
       document={<OrderReceiptToPDF order={order} base64Logo={logoData?.logo} />}
-      fileName={`order-${order.order_code}-receipt.pdf`}
+      fileName={t("viewOrder.filename", { code: order.order_code })}
     >
       {({ loading, error }) => (
         <Button

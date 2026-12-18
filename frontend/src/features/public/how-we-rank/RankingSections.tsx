@@ -1,12 +1,10 @@
 import { Box, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
-import { getRankingSections } from "@/lib/data/content.data";
+import { rankingSections } from "@/lib/data/content.data";
 
 export default function RankingSections() {
   const { t } = useTranslation();
-
-  const rankingSections = getRankingSections(t);
 
   return (
     <Box>
@@ -17,11 +15,11 @@ export default function RankingSections() {
             variant="body1"
             sx={{ fontWeight: 600, mb: 2 }}
           >
-            {title}
+            {t(title)}
           </Typography>
 
           <Typography variant="body1" sx={{ mb: 2 }}>
-            {description}
+            {t(description)}
           </Typography>
 
           {points && (
@@ -33,7 +31,7 @@ export default function RankingSections() {
                   variant="body1"
                   sx={{ mb: 1 }}
                 >
-                  {point}
+                  {t(point)}
                 </Typography>
               ))}
             </Box>

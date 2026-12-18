@@ -18,6 +18,8 @@ import HeaderDrawer from "./HeaderDrawer";
 import Navigation from "./Navigation";
 import ProfileMenu from "./profile/ProfileMenu";
 
+import LanguageSwitchPicker from "@/components/common/LanguageSwitchPicker";
+
 export default function Header() {
   const { t } = useTranslation();
   const { notificationsData } = useNotifications();
@@ -70,6 +72,8 @@ export default function Header() {
               </IconButton>
             </Link>
           </Tooltip>
+
+          <LanguageSwitchPicker />
 
           <ProfileMenu />
         </Stack>

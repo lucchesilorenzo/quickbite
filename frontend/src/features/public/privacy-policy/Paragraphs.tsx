@@ -1,12 +1,10 @@
 import { Box, Stack, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
-import { getPrivacyPolicy } from "@/lib/data/content.data";
+import { privacyPolicy } from "@/lib/data/content.data";
 
 export default function Paragraphs() {
   const { t } = useTranslation();
-
-  const privacyPolicy = getPrivacyPolicy(t);
 
   return (
     <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0 }}>
@@ -22,21 +20,21 @@ export default function Paragraphs() {
             </Typography>
 
             <Typography variant="body2" sx={{ fontWeight: 700 }} gutterBottom>
-              {title}
+              {t(title)}
             </Typography>
           </Stack>
 
           {content.map((item, itemIndex) => (
             <Box key={itemIndex}>
               {item.type === "paragraph" && (
-                <Typography variant="body2">{item.text}</Typography>
+                <Typography variant="body2">{t(item.text)}</Typography>
               )}
 
               {item.type === "list" && (
                 <Box component="ul" sx={{ listStyle: "disc", mb: 1 }}>
-                  {item.items?.map((listItem, listItemIndex) => (
+                  {item.items.map((listItem, listItemIndex) => (
                     <Box key={listItemIndex} component="li">
-                      <Typography variant="body2">{listItem}</Typography>
+                      <Typography variant="body2">{t(listItem)}</Typography>
                     </Box>
                   ))}
                 </Box>

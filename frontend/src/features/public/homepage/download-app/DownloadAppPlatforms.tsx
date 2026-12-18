@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import DownloadAppImage from "./DownloadAppImage";
 
 export default function DownloadAppPlatforms() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
 
@@ -19,7 +19,7 @@ export default function DownloadAppPlatforms() {
         <Box component={Link} to="https://quickbite.com/ios" target="_blank">
           <Box
             component="img"
-            src="/ios-download.png"
+            src={`/${i18n.resolvedLanguage}/app-store.svg`}
             alt={t("homepage.appStore")}
             sx={{
               width: { xs: 120, md: 150 },
@@ -35,7 +35,7 @@ export default function DownloadAppPlatforms() {
         >
           <Box
             component="img"
-            src="/android-download.png"
+            src={`/${i18n.resolvedLanguage}/play-store.svg`}
             alt={t("homepage.googlePlay")}
             sx={{
               width: { xs: 120, md: 160 },

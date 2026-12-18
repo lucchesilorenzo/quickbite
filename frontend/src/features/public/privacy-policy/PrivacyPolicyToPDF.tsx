@@ -1,12 +1,10 @@
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import { useTranslation } from "react-i18next";
 
-import { getPrivacyPolicy } from "@/lib/data/content.data";
+import { privacyPolicy } from "@/lib/data/content.data";
 
 export default function PrivacyPolicyToPDF() {
   const { t, i18n } = useTranslation();
-
-  const privacyPolicy = getPrivacyPolicy(t);
 
   return (
     <Document language={i18n.resolvedLanguage} title={t("nav.privacyPolicy")}>
@@ -17,19 +15,19 @@ export default function PrivacyPolicyToPDF() {
           <View key={titleIndex} style={styles.section}>
             <View style={styles.titleRow}>
               <Text style={styles.titleIndex}>{titleIndex + 1}.</Text>
-              <Text style={styles.titleText}>{title}</Text>
+              <Text style={styles.titleText}>{t(title)}</Text>
             </View>
 
             {content.map((item, itemIndex) => (
               <View key={itemIndex}>
                 {item.type === "paragraph" && (
-                  <Text style={styles.paragraph}>{item.text}</Text>
+                  <Text style={styles.paragraph}>{t(item.text)}</Text>
                 )}
 
                 {item.type === "list" &&
-                  item.items?.map((listItem, listItemIndex) => (
+                  item.items.map((listItem, listItemIndex) => (
                     <Text key={listItemIndex} style={styles.listItem}>
-                      &bull; {listItem}
+                      &bull; {t(listItem)}
                     </Text>
                   ))}
               </View>

@@ -1,12 +1,10 @@
 import { Stack, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
-import { getOrderSteps } from "@/lib/data/marketing.data";
+import { orderSteps } from "@/lib/data/marketing.data";
 
 export default function OrderStepsDesktop() {
   const { t } = useTranslation();
-
-  const orderSteps = getOrderSteps(t);
 
   return (
     <Stack
@@ -27,11 +25,11 @@ export default function OrderStepsDesktop() {
           <step.icon color="primary" fontSize="large" />
 
           <Typography variant="h6" component="h5" sx={{ fontWeight: "700" }}>
-            {step.title}
+            {t(step.title)}
           </Typography>
 
           <Typography variant="body2" component="p">
-            {step.subtitle}
+            {t(step.subtitle)}
           </Typography>
         </Stack>
       ))}

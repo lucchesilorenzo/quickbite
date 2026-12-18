@@ -1,95 +1,303 @@
-import type { TFunction } from "i18next";
+export const termsOfService = [
+  {
+    title: "termsAndConditions.sections.0.title",
+    content: ["termsAndConditions.sections.0.content.0"],
+  },
+  {
+    title: "termsAndConditions.sections.1.title",
+    content: [
+      "termsAndConditions.sections.1.content.0",
+      "termsAndConditions.sections.1.content.1",
+      "termsAndConditions.sections.1.content.2",
+    ],
+  },
+  {
+    title: "termsAndConditions.sections.2.title",
+    content: [
+      "termsAndConditions.sections.2.content.0",
+      "termsAndConditions.sections.2.content.1",
+      "termsAndConditions.sections.2.content.2",
+      "termsAndConditions.sections.2.content.3",
+    ],
+  },
+  {
+    title: "termsAndConditions.sections.3.title",
+    content: [
+      "termsAndConditions.sections.3.content.0",
+      "termsAndConditions.sections.3.content.1",
+    ],
+  },
+  {
+    title: "termsAndConditions.sections.4.title",
+    content: [
+      "termsAndConditions.sections.4.content.0",
+      "termsAndConditions.sections.4.content.1",
+      "termsAndConditions.sections.4.content.2",
+    ],
+  },
+  {
+    title: "termsAndConditions.sections.5.title",
+    content: [
+      "termsAndConditions.sections.5.content.0",
+      "termsAndConditions.sections.5.content.1",
+      "termsAndConditions.sections.5.content.2",
+    ],
+  },
+  {
+    title: "termsAndConditions.sections.6.title",
+    content: ["termsAndConditions.sections.6.content.0"],
+  },
+  {
+    title: "termsAndConditions.sections.7.title",
+    content: [
+      "termsAndConditions.sections.7.content.0",
+      "termsAndConditions.sections.7.content.1",
+    ],
+  },
+  {
+    title: "termsAndConditions.sections.8.title",
+    content: [
+      "termsAndConditions.sections.8.content.0",
+      "termsAndConditions.sections.8.content.1",
+      "termsAndConditions.sections.8.content.2",
+    ],
+  },
+  {
+    title: "termsAndConditions.sections.9.title",
+    content: [
+      "termsAndConditions.sections.9.content.0",
+      "termsAndConditions.sections.9.content.1",
+    ],
+  },
+  {
+    title: "termsAndConditions.sections.10.title",
+    content: [
+      "termsAndConditions.sections.10.content.0",
+      "termsAndConditions.sections.10.content.1",
+    ],
+  },
+  {
+    title: "termsAndConditions.sections.11.title",
+    content: ["termsAndConditions.sections.11.content.0"],
+  },
+] as const;
 
-export type TermsSection = {
-  title: string;
-  content: string[];
-};
-
-const termsOfServiceContentCounts = [1, 3, 4, 2, 3, 3, 1, 2, 3, 2, 2, 1];
-
-export function getTermsOfService(t: TFunction): TermsSection[] {
-  return termsOfServiceContentCounts.map((contentCount, sectionIndex) => ({
-    title: t(`termsAndConditions.sections.${sectionIndex}.title`),
-    content: Array.from({ length: contentCount }, (_, contentIndex) =>
-      t(`termsAndConditions.sections.${sectionIndex}.content.${contentIndex}`),
-    ),
-  }));
-}
-
-export type PrivacyBlock =
-  | { type: "paragraph"; text: string }
-  | { type: "list"; items: string[] };
-
-export type PrivacySection = {
-  title: string;
-  content: PrivacyBlock[];
-};
-
-type PrivacyBlockSpec = { type: "paragraph" } | { type: "list"; count: number };
-
-const privacyPolicySpec: PrivacyBlockSpec[][] = [
-  [{ type: "paragraph" }],
-  [{ type: "paragraph" }],
-  [{ type: "paragraph" }, { type: "list", count: 4 }],
-  [{ type: "paragraph" }, { type: "list", count: 5 }],
-  [{ type: "paragraph" }, { type: "list", count: 4 }],
-  [{ type: "paragraph" }, { type: "list", count: 6 }],
-  [{ type: "paragraph" }, { type: "list", count: 7 }, { type: "paragraph" }],
-  [{ type: "paragraph" }],
-  [{ type: "paragraph" }, { type: "list", count: 5 }],
-  [{ type: "paragraph" }, { type: "paragraph" }],
-];
-
-export function getPrivacyPolicy(t: TFunction): PrivacySection[] {
-  return privacyPolicySpec.map((blockSpecs, sectionIndex) => ({
-    title: t(`privacyPolicy.sections.${sectionIndex}.title`),
-    content: blockSpecs.map((blockSpec, blockIndex) => {
-      const baseKey = `privacyPolicy.sections.${sectionIndex}.content.${blockIndex}`;
-
-      if (blockSpec.type === "paragraph") {
-        return { type: "paragraph", text: t(baseKey) } as const;
-      }
-
-      return {
+export const privacyPolicy = [
+  {
+    title: "privacyPolicy.sections.0.title",
+    content: [
+      {
+        type: "paragraph",
+        text: "privacyPolicy.sections.0.content.0",
+      },
+    ],
+  },
+  {
+    title: "privacyPolicy.sections.1.title",
+    content: [
+      {
+        type: "paragraph",
+        text: "privacyPolicy.sections.1.content.0",
+      },
+    ],
+  },
+  {
+    title: "privacyPolicy.sections.2.title",
+    content: [
+      {
+        type: "paragraph",
+        text: "privacyPolicy.sections.2.content.0",
+      },
+      {
         type: "list",
-        items: Array.from({ length: blockSpec.count }, (_, itemIndex) =>
-          t(`${baseKey}.${itemIndex}`),
-        ),
-      } as const;
-    }),
-  }));
-}
+        items: [
+          "privacyPolicy.sections.2.content.1.0",
+          "privacyPolicy.sections.2.content.1.1",
+          "privacyPolicy.sections.2.content.1.2",
+          "privacyPolicy.sections.2.content.1.3",
+        ],
+      },
+    ],
+  },
+  {
+    title: "privacyPolicy.sections.3.title",
+    content: [
+      {
+        type: "paragraph",
+        text: "privacyPolicy.sections.3.content.0",
+      },
+      {
+        type: "list",
+        items: [
+          "privacyPolicy.sections.3.content.1.0",
+          "privacyPolicy.sections.3.content.1.1",
+          "privacyPolicy.sections.3.content.1.2",
+          "privacyPolicy.sections.3.content.1.3",
+          "privacyPolicy.sections.3.content.1.4",
+        ],
+      },
+    ],
+  },
+  {
+    title: "privacyPolicy.sections.4.title",
+    content: [
+      {
+        type: "paragraph",
+        text: "privacyPolicy.sections.4.content.0",
+      },
+      {
+        type: "list",
+        items: [
+          "privacyPolicy.sections.4.content.1.0",
+          "privacyPolicy.sections.4.content.1.1",
+          "privacyPolicy.sections.4.content.1.2",
+          "privacyPolicy.sections.4.content.1.3",
+        ],
+      },
+    ],
+  },
+  {
+    title: "privacyPolicy.sections.5.title",
+    content: [
+      {
+        type: "paragraph",
+        text: "privacyPolicy.sections.5.content.0",
+      },
+      {
+        type: "list",
+        items: [
+          "privacyPolicy.sections.5.content.1.0",
+          "privacyPolicy.sections.5.content.1.1",
+          "privacyPolicy.sections.5.content.1.2",
+          "privacyPolicy.sections.5.content.1.3",
+          "privacyPolicy.sections.5.content.1.4",
+          "privacyPolicy.sections.5.content.1.5",
+        ],
+      },
+    ],
+  },
+  {
+    title: "privacyPolicy.sections.6.title",
+    content: [
+      {
+        type: "paragraph",
+        text: "privacyPolicy.sections.6.content.0",
+      },
+      {
+        type: "list",
+        items: [
+          "privacyPolicy.sections.6.content.1.0",
+          "privacyPolicy.sections.6.content.1.1",
+          "privacyPolicy.sections.6.content.1.2",
+          "privacyPolicy.sections.6.content.1.3",
+          "privacyPolicy.sections.6.content.1.4",
+          "privacyPolicy.sections.6.content.1.5",
+          "privacyPolicy.sections.6.content.1.6",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "privacyPolicy.sections.6.content.2",
+      },
+    ],
+  },
+  {
+    title: "privacyPolicy.sections.7.title",
+    content: [
+      {
+        type: "paragraph",
+        text: "privacyPolicy.sections.7.content.0",
+      },
+    ],
+  },
+  {
+    title: "privacyPolicy.sections.8.title",
+    content: [
+      {
+        type: "paragraph",
+        text: "privacyPolicy.sections.8.content.0",
+      },
+      {
+        type: "list",
+        items: [
+          "privacyPolicy.sections.8.content.1.0",
+          "privacyPolicy.sections.8.content.1.1",
+          "privacyPolicy.sections.8.content.1.2",
+          "privacyPolicy.sections.8.content.1.3",
+          "privacyPolicy.sections.8.content.1.4",
+        ],
+      },
+    ],
+  },
+  {
+    title: "privacyPolicy.sections.9.title",
+    content: [
+      {
+        type: "paragraph",
+        text: "privacyPolicy.sections.9.content.0",
+      },
+      {
+        type: "paragraph",
+        text: "privacyPolicy.sections.9.content.1",
+      },
+    ],
+  },
+] as const;
 
-export type RankingSection = {
-  title: string;
-  description: string;
-  points: string[];
-};
+export const rankingSections = [
+  {
+    title: "howWeRank.sections.0.title",
+    description: "howWeRank.sections.0.description",
+    points: [
+      "howWeRank.sections.0.points.0",
+      "howWeRank.sections.0.points.1",
+      "howWeRank.sections.0.points.2",
+    ],
+  },
+  {
+    title: "howWeRank.sections.1.title",
+    description: "howWeRank.sections.1.description",
+    points: [
+      "howWeRank.sections.1.points.0",
+      "howWeRank.sections.1.points.1",
+      "howWeRank.sections.1.points.2",
+      "howWeRank.sections.1.points.3",
+    ],
+  },
+  {
+    title: "howWeRank.sections.2.title",
+    description: "howWeRank.sections.2.description",
+    points: [
+      "howWeRank.sections.2.points.0",
+      "howWeRank.sections.2.points.1",
+      "howWeRank.sections.2.points.2",
+    ],
+  },
+  {
+    title: "howWeRank.sections.3.title",
+    description: "howWeRank.sections.3.description",
+    points: [
+      "howWeRank.sections.3.points.0",
+      "howWeRank.sections.3.points.1",
+      "howWeRank.sections.3.points.2",
+    ],
+  },
+] as const;
 
-const rankingPointsCount = [3, 4, 3, 3];
-
-export function getRankingSections(t: TFunction): RankingSection[] {
-  return rankingPointsCount.map((pointCount, sectionIndex) => ({
-    title: t(`howWeRank.sections.${sectionIndex}.title`),
-    description: t(`howWeRank.sections.${sectionIndex}.description`),
-    points: Array.from({ length: pointCount }, (_, pointIndex) =>
-      t(`howWeRank.sections.${sectionIndex}.points.${pointIndex}`),
-    ),
-  }));
-}
-
-export type ReviewSection = {
-  title: string;
-  content: string[];
-};
-
-const reviewSectionsContentCounts = [2, 1, 1];
-
-export function getHowDoILeaveAReviewSections(t: TFunction): ReviewSection[] {
-  return reviewSectionsContentCounts.map((contentCount, sectionIndex) => ({
-    title: t(`howDoILeaveAReview.sections.${sectionIndex}.title`),
-    content: Array.from({ length: contentCount }, (_, contentIndex) =>
-      t(`howDoILeaveAReview.sections.${sectionIndex}.content.${contentIndex}`),
-    ),
-  }));
-}
+export const howDoILeaveAReviewSections = [
+  {
+    title: "",
+    content: [
+      "howDoILeaveAReview.sections.0.content.0",
+      "howDoILeaveAReview.sections.0.content.1",
+    ],
+  },
+  {
+    title: "howDoILeaveAReview.sections.1.title",
+    content: ["howDoILeaveAReview.sections.1.content.0"],
+  },
+  {
+    title: "howDoILeaveAReview.sections.2.title",
+    content: ["howDoILeaveAReview.sections.2.content.0"],
+  },
+] as const;

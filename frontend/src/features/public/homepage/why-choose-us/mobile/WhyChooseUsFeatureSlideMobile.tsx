@@ -10,18 +10,21 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 type WhyChooseUsFeatureSlideMobileProps = {
   feature: {
     icon: SvgIconComponent;
     title: string;
-    details: string[];
+    details: readonly string[];
   };
 };
 
 export default function WhyChooseUsFeatureSlideMobile({
   feature,
 }: WhyChooseUsFeatureSlideMobileProps) {
+  const { t } = useTranslation();
+
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("lg"));
 
   return (
@@ -43,7 +46,7 @@ export default function WhyChooseUsFeatureSlideMobile({
             component="h5"
             sx={{ fontWeight: 700 }}
           >
-            {feature.title}
+            {t(feature.title)}
           </Typography>
         </Stack>
 
@@ -60,7 +63,7 @@ export default function WhyChooseUsFeatureSlideMobile({
                 <CheckIcon fontSize="small" />
               </ListItemIcon>
 
-              <ListItemText primary={detail} sx={{ m: 0 }} />
+              <ListItemText primary={t(detail)} sx={{ m: 0 }} />
             </ListItem>
           ))}
         </List>

@@ -84,7 +84,9 @@ export default function OrderReceiptToPDF({
 
         {/* Items */}
         <View style={styles.section}>
-          <Text style={styles.subtitle}>{t("common.items")}</Text>
+          <Text style={styles.subtitle}>
+            {t("common.itemCount", { count: order.order_items?.length ?? 0 })}
+          </Text>
 
           {(order.order_items ?? []).map((item) => (
             <View key={item.id} style={styles.itemRow}>
