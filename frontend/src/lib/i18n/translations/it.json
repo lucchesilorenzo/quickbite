@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "title": "Ordina dai tuoi ristoranti locali preferiti | QuickBite",
+    "description": "QuickBite ti permette di ordinare online dai tuoi ristoranti locali preferiti, con consegne rapide e senza complicazioni."
+  },
   "common": {
     "save": "Salva",
     "saving": "Salvataggio in corso...",
@@ -82,7 +86,7 @@
     "breadcrumb": "Percorso di navigazione",
     "loadingTabs": "Caricamento schede",
     "viewProfile": "Visualizza profilo",
-    "googleIcon": "Google icon",
+    "googleIcon": "Icona Google",
     "noResults": "Nessun risultato",
     "myAccount": "Il mio account",
     "serviceFeeDescription": "La commissione di servizio mira a migliorare la nostra offerta complessiva aumentando la scelta di partner e garantendo un supporto clienti costante.",
@@ -116,6 +120,7 @@
     "minutesShort": "min",
     "itemCount_one": "{{count}} articolo",
     "itemCount_other": "{{count}} articoli",
+    "itemCount_many": "{{count}} articoli",
     "days": {
       "monday": "Lunedì",
       "tuesday": "Martedì",
@@ -256,6 +261,7 @@
     "noMinOrder": "Nessun ordine minimo",
     "orderFrom_one": "Ordina da {{count}} ristorante",
     "orderFrom_other": "Ordina da {{count}} ristoranti",
+    "orderFrom_many": "Ordina da {{count}} ristoranti",
     "ourSearchResults": "I nostri risultati di ricerca",
     "searchResultsDescription": "I risultati di ricerca si basano su diversi fattori per offrirti la migliore esperienza. Vuoi sapere come funziona?",
     "findOutMore": "Scopri di più",
@@ -270,6 +276,7 @@
     },
     "places_one": "{{count}} locale",
     "places_other": "{{count}} locali",
+    "places_many": "{{count}} locali",
     "map": {
       "touch": "Usa due dita per spostare la mappa",
       "scroll": "Usa Ctrl + rotella per ingrandire la mappa",
@@ -310,12 +317,14 @@
     "unavailable": "Non disponibile",
     "outOfReviews_one": "su {{count}} recensione",
     "outOfReviews_other": "su {{count}} recensioni",
+    "outOfReviews_many": "su {{count}} recensioni",
     "offerButton": "{{rate}}% di sconto spendendo {{amount}} o più",
     "cartWithTotal": "Carrello ({{total}})",
     "searchIn": "Cerca in {{name}}",
     "cardOffer": "{{percent}}% di sconto - Ordine minimo {{amount}}",
     "itemsCount_one": "{{count}} articolo",
     "itemsCount_other": "{{count}} articoli",
+    "itemsCount_many": "{{count}} articoli",
     "calorieDisclaimer": "Un adulto ha bisogno di circa 2000 kcal (8400 kJ) al giorno."
   },
   "forgotPassword": {
@@ -358,6 +367,7 @@
       "paymentOptions": "Metodi di pagamento",
       "showItems_one": "Mostra {{count}} articolo",
       "showItems_other": "Mostra {{count}} articoli",
+      "showItems_many": "Mostra {{count}} articoli",
       "deliveryTime": "Tempo di consegna",
       "address": "Indirizzo",
       "personalInfo": "Informazioni personali",
@@ -514,8 +524,10 @@
       "dayOfMonth": "Giorno del mese",
       "deliveredOrders_one": "{{amount}} ({{count}} ordine consegnato)",
       "deliveredOrders_other": "{{amount}} ({{count}} ordini consegnati)",
+      "deliveredOrders_many": "{{amount}} ({{count}} ordini consegnati)",
       "rejectedOrders_one": "{{amount}} ({{count}} ordine rifiutato)",
-      "rejectedOrders_other": "{{amount}} ({{count}} ordini rifiutati)"
+      "rejectedOrders_other": "{{amount}} ({{count}} ordini rifiutati)",
+      "rejectedOrders_many": "{{amount}} ({{count}} ordini rifiutati)"
     },
     "notifications": {
       "noNotificationsYet": "Nessuna notifica ancora.",
@@ -654,7 +666,8 @@
       "orderNumber": "Ordine # {{code}}",
       "ratingsAndReviews": "Valutazioni e recensioni",
       "basedOnReviews_one": "Basato su {{count}} recensione",
-      "basedOnReviews_other": "Basato su {{count}} recensioni"
+      "basedOnReviews_other": "Basato su {{count}} recensioni",
+      "basedOnReviews_many": "Basato su {{count}} recensioni"
     },
     "staff": {
       "staff": "Staff",
@@ -690,7 +703,7 @@
       "statusPending": "In attesa",
       "statusAccepted": "Accettata",
       "statusRejected": "Rifiutata",
-      "ariaLabel": "Job applications table",
+      "ariaLabel": "Tabella delle candidature",
       "confirmJobApplication": "Conferma candidatura",
       "confirmJobApplicationDescription": "Sei sicuro di voler confermare questa candidatura?",
       "pageTitle": "Candidature",
@@ -851,6 +864,7 @@
       "oldest": "Più vecchi",
       "jobPost_one": "{{count}} offerta di lavoro",
       "jobPost_other": "{{count}} offerte di lavoro",
+      "jobPost_many": "{{count}} offerte di lavoro",
       "applyNow": "Candidati ora",
       "newJobPost": "Nuova offerta di lavoro",
       "salaryYear": "{{amount}} / anno",

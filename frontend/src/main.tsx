@@ -1,4 +1,4 @@
-import { StrictMode } from "react";
+import { StrictMode, useEffect } from "react";
 
 import "@fontsource/roboto/300.css";
 import "@fontsource/roboto/400.css";
@@ -38,9 +38,16 @@ const queryClient = new QueryClient();
 ignoreFocusVisibleWarning();
 
 function App() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const theme = createMuiTheme(i18n);
+
+  useEffect(() => {
+    document.title = t("meta.title");
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", t("meta.description"));
+  }, [t, i18n.resolvedLanguage]);
 
   return (
     <QueryClientProvider client={queryClient}>

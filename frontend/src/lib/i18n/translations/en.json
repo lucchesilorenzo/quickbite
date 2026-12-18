@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "title": "Order food from your favorite local restaurants | QuickBite",
+    "description": "QuickBite lets you order food online from your favorite local restaurants with fast delivery and no hassle."
+  },
   "common": {
     "save": "Save",
     "saving": "Saving...",
