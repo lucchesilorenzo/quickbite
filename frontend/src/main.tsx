@@ -19,6 +19,7 @@ import { useTranslation } from "react-i18next";
 import "react-leaflet-markercluster/styles";
 // @ts-ignore
 import "swiper/css/bundle";
+import * as z from "zod";
 
 import { Locale } from "./api/backend/models";
 import { languages } from "./lib/data/languages.data";
@@ -48,6 +49,19 @@ function App() {
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", t("meta.description"));
   }, [t, i18n.resolvedLanguage]);
+
+  useEffect(() => {
+    async function loadLocale() {
+      const language = i18n.resolvedLanguage ?? "en";
+      const locale = languages[language as Locale] ?? languages.en;
+
+      const { default: zodLocale } = await locale.zodLocale();
+
+      z.config(zodLocale());
+    }
+
+    loadLocale();
+  }, [i18n.resolvedLanguage]);
 
   return (
     <QueryClientProvider client={queryClient}>

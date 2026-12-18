@@ -20,6 +20,7 @@ export const languages: Record<
     dataGridLocale: typeof dataGridItIT;
     datePickersLocale: typeof datePickersItIT;
     dateFnsLocale: DateFnsLocale;
+    zodLocale: () => Promise<typeof import("zod/v4/locales/it.js")>;
   }
 > = {
   it: {
@@ -29,6 +30,7 @@ export const languages: Record<
     dataGridLocale: dataGridItIT,
     datePickersLocale: datePickersItIT,
     dateFnsLocale: it,
+    zodLocale: () => import("zod/v4/locales/it.js"),
   },
   en: {
     flag: "🇺🇸",
@@ -37,5 +39,6 @@ export const languages: Record<
     dataGridLocale: dataGridEnUS,
     datePickersLocale: datePickersEnUS,
     dateFnsLocale: enUS,
+    zodLocale: () => import("zod/v4/locales/en.js"),
   },
 };
