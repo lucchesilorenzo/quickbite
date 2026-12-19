@@ -13,14 +13,14 @@ import {
   GridSortModel,
 } from "@mui/x-data-grid";
 import { useNotifications } from "@toolpad/core/useNotifications";
-import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 
 import { useGetJobApplications } from "../../hooks/restaurants/job-applications/useGetJobApplications";
 import ConfirmJobApplicationDialog from "./ConfirmJobApplicationDialog";
 
-import env from "@/lib/env";
+import { getPartnerJobApplications } from "@/api/backend/endpoints";
+import api from "@/lib/api-client";
 
 export default function JobApplicationsTable() {
   const { t } = useTranslation();
@@ -56,16 +56,10 @@ export default function JobApplicationsTable() {
 
   async function downloadResume(jobApplicationId: string) {
     try {
-      const response = await axios.get<Blob>(
-        `${env.VITE_BACKEND_URL}/api/v1/partner/job-applications/${jobApplicationId}/resume`,
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("access_token")}`,
-            "Content-Type": "application/pdf",
-          },
-          responseType: "blob",
-        },
-      );
+      const response =
+        await getPartnerJobApplications(api).downloadJobApplicationResume(
+          jobApplicationId,
+        );
 
       const url = URL.createObjectURL(response.data);
 
