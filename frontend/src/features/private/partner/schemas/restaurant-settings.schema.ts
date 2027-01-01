@@ -1,6 +1,7 @@
 import { matchIsValidTel } from "mui-tel-input";
 import z from "zod";
 
+import { translatedStringSchema } from "@/components/common/TranslatedField/translated-string.schema";
 import { discountRates } from "@/features/private/partner/lib/data/offers.data";
 
 const restaurantSettingsFeesFormDeliverySectionSchema = z.object({
@@ -116,7 +117,10 @@ export const restaurantSettingsInfoFormSchema = z.object({
     .trim()
     .min(1, "validation.fillName")
     .max(50, "validation.nameTooLong"),
-  description: z.string().trim().max(200, "validation.descriptionTooLong"),
+  description: translatedStringSchema({
+    maxLength: 200,
+    maxLengthKey: "validation.descriptionTooLong",
+  }),
   street_address: z
     .string()
     .trim()

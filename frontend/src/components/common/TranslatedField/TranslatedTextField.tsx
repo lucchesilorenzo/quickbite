@@ -87,7 +87,11 @@ export default function TranslatedTextField({
   return (
     <Box>
       <Stack direction="row" sx={{ justifyContent: "flex-end" }}>
-        <LanguageSwitchPicker value={activeLocale} onChange={setActiveLocale} />
+        <LanguageSwitchPicker
+          value={activeLocale}
+          onChange={setActiveLocale}
+          disabled={readOnly}
+        />
       </Stack>
 
       <TextField

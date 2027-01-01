@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace App\Http\Requests\Api\V1\Private\Partner\Restaurant;
 
 use App\Rules\ValidPhoneNumber;
+use App\Traits\HasTranslatedFieldRules;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class UpdateInfoRequest extends FormRequest
 {
+    use HasTranslatedFieldRules;
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -28,7 +31,7 @@ class UpdateInfoRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'min:1', 'max:50'],
-            'description' => ['nullable', 'string', 'max:200'],
+            ...$this->translatedTextRules('description', maxLength: 200),
             'street_address' => ['required', 'string', 'min:1', 'max:50'],
             'building_number' => ['required', 'string', 'min:1', 'max:50'],
             'postcode' => ['required', 'string', 'min:1', 'max:50'],

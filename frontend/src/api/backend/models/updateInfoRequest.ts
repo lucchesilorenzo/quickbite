@@ -4,6 +4,7 @@
  * QuickBite
  * OpenAPI spec version: 0.0.1
  */
+import type { UpdateInfoRequestDescription } from "./updateInfoRequestDescription";
 
 export interface UpdateInfoRequest {
   /**
@@ -11,11 +12,7 @@ export interface UpdateInfoRequest {
    * @maxLength 50
    */
   name: string;
-  /**
-   * @maxLength 200
-   * @nullable
-   */
-  description?: string | null;
+  description?: UpdateInfoRequestDescription;
   /**
    * @minLength 1
    * @maxLength 50

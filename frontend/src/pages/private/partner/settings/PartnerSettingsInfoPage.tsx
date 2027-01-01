@@ -30,7 +30,7 @@ export default function PartnerSettingsInfoPage() {
     resolver: zodResolver(restaurantSettingsInfoFormSchema),
     defaultValues: {
       name: restaurantData.data.name || "",
-      description: restaurantData.data.description || "",
+      description: restaurantData.data.description_translations,
       street_address: restaurantData.data.street_address || "",
       building_number: restaurantData.data.building_number || "",
       postcode: restaurantData.data.postcode || "",

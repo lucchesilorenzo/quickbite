@@ -333,6 +333,7 @@ export * from "./updateDeliveryTimesRequest";
 export * from "./updateDeliveryTimesRequestDeliveryDaysItem";
 export * from "./updateFeesRequest";
 export * from "./updateInfoRequest";
+export * from "./updateInfoRequestDescription";
 export * from "./updateJobApplicationRequest";
 export * from "./updateJobApplicationStatus200";
 export * from "./updateJobApplicationStatus409";

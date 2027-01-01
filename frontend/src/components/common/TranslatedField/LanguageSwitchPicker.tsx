@@ -16,11 +16,13 @@ import { languages } from "@/lib/data/languages.data";
 type LanguageSwitchPickerProps = {
   value: Locale;
   onChange: (locale: Locale) => void;
+  disabled?: boolean;
 };
 
 export default function LanguageSwitchPicker({
   value,
   onChange,
+  disabled = false,
 }: LanguageSwitchPickerProps) {
   const { t } = useTranslation();
 
@@ -39,6 +41,7 @@ export default function LanguageSwitchPicker({
         aria-label={t("common.changeLanguage")}
         onClick={handleMenuClick}
         size="small"
+        disabled={disabled}
       >
         {languages[value].flag}
       </IconButton>

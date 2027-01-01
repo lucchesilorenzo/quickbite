@@ -127,11 +127,11 @@ export const getPartnerRestaurants = (
   ): Promise<AxiosResponse<UpdatePartnerRestaurantInfo200>> => {
     const formData = new FormData();
     formData.append(`name`, updateInfoRequest.name);
-    if (
-      updateInfoRequest.description !== undefined &&
-      updateInfoRequest.description !== null
-    ) {
-      formData.append(`description`, updateInfoRequest.description);
+    if (updateInfoRequest.description !== undefined) {
+      formData.append(
+        `description`,
+        JSON.stringify(updateInfoRequest.description),
+      );
     }
     formData.append(`street_address`, updateInfoRequest.street_address);
     formData.append(`building_number`, updateInfoRequest.building_number);

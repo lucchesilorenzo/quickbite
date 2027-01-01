@@ -120,6 +120,35 @@ class RestaurantService
                     'longitude' => $locationData['lon'],
                 ]);
 
+                $locales = array_unique(array_merge(
+                    array_keys($data['description'] ?? [])
+                ));
+
+                foreach ($locales as $locale) {
+                    $description = $data['description'][$locale] ?? null;
+
+                    $translation = $restaurant->translations()
+                        ->where('locale', $locale)
+                        ->first();
+
+                    if ($description === null) {
+                        $translation?->delete();
+
+                        continue;
+                    }
+
+                    if ($translation !== null) {
+                        $translation->update([
+                            'description' => $description,
+                        ]);
+                    } else {
+                        $restaurant->translations()->create([
+                            'locale' => $locale,
+                            'description' => $description,
+                        ]);
+                    }
+                }
+
                 $restaurant->categories()->sync($data['categories']);
 
                 return $this->loadRestaurantRelations($restaurant);

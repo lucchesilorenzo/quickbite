@@ -26,6 +26,7 @@ import { useTranslation } from "react-i18next";
 import PreviewImageDialog from "./PreviewImageDialog";
 
 import FormHelperTextError from "@/components/common/FormHelperTextError";
+import TranslatedTextField from "@/components/common/TranslatedField/TranslatedTextField";
 import VisuallyHiddenInput from "@/components/common/VisuallyHiddenInput";
 import { useCategoryFilters } from "@/contexts/CategoryFiltersProvider";
 
@@ -109,28 +110,18 @@ export default function InfoMainFormSection() {
       <Controller
         name="description"
         control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
+        render={({ field, fieldState }) => (
+          <TranslatedTextField
+            value={field.value}
+            onChange={field.onChange}
+            error={fieldState.error}
+            label={t("partner.settings.description")}
+            placeholder={t("partner.menu.enterDescription")}
             multiline
             minRows={3}
             maxRows={5}
+            readOnly={!editMode}
             variant="filled"
-            autoComplete="off"
-            label={t("partner.settings.description")}
-            error={!!errors.description}
-            helperText={
-              errors.description?.message && (
-                <FormHelperTextError message={errors.description.message} />
-              )
-            }
-            fullWidth
-            sx={{ minWidth: 150 }}
-            slotProps={{
-              input: {
-                readOnly: !editMode,
-              },
-            }}
           />
         )}
       />
@@ -204,12 +195,17 @@ export default function InfoMainFormSection() {
         render={({ field }) => (
           <Autocomplete
             multiple
-            value={allCategories?.filter((c) => field.value.includes(c.id))}
+            value={(allCategories ?? []).filter((c) =>
+              field.value.includes(c.id),
+            )}
             onChange={(_, value) => field.onChange(value.map((c) => c.id))}
             readOnly={!editMode}
             options={allCategories ?? []}
             getOptionLabel={(option) => option.name}
             slotProps={{
+              popupIndicator: {
+                sx: { display: editMode ? "block" : "none" },
+              },
               listbox: {
                 sx: {
                   maxHeight: 250,
