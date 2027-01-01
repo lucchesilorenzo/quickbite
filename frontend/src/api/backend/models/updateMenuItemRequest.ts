@@ -4,15 +4,12 @@
  * QuickBite
  * OpenAPI spec version: 0.0.1
  */
+import type { UpdateMenuItemRequestDescription } from "./updateMenuItemRequestDescription";
+import type { UpdateMenuItemRequestName } from "./updateMenuItemRequestName";
 
 export interface UpdateMenuItemRequest {
-  /** @maxLength 30 */
-  name: string;
-  /**
-   * @maxLength 200
-   * @nullable
-   */
-  description?: string | null;
+  name: UpdateMenuItemRequestName;
+  description?: UpdateMenuItemRequestDescription;
   /**
    * @minimum 0
    * @maximum 100

@@ -11,7 +11,9 @@ import {
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
+import { Locale } from "@/api/backend/models";
 import FormHelperTextError from "@/components/common/FormHelperTextError";
+import TranslatedTextField from "@/components/common/TranslatedField/TranslatedTextField";
 import VisuallyHiddenInput from "@/components/common/VisuallyHiddenInput";
 
 type AddMenuItemFormProps = {
@@ -38,8 +40,12 @@ export default function AddMenuItemForm({
   } = useForm({
     resolver: zodResolver(addMenuItemFormSchema),
     defaultValues: {
-      name: "",
-      description: "",
+      name: {
+        [Locale.EN]: "",
+      },
+      description: {
+        [Locale.EN]: "",
+      },
       price: "",
       image: null,
     },
@@ -47,7 +53,7 @@ export default function AddMenuItemForm({
 
   function onSubmit(data: TAddMenuItemFormSchema) {
     createMenuItem({
-      name: data.name,
+      name: { ...data.name, en: data.name.en ?? "" },
       description: data.description,
       price: Number(data.price),
       image: data.image ? data.image[0] : undefined,
@@ -74,20 +80,14 @@ export default function AddMenuItemForm({
       <Controller
         name="name"
         control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
+        render={({ field, fieldState }) => (
+          <TranslatedTextField
             required
+            value={field.value}
+            onChange={field.onChange}
+            error={fieldState.error}
             label={t("partner.menu.name")}
             placeholder={t("partner.menu.enterMenuItemName")}
-            error={!!errors.name}
-            helperText={
-              errors.name?.message && (
-                <FormHelperTextError message={errors.name.message} />
-              )
-            }
-            fullWidth
-            sx={{ minWidth: 150 }}
           />
         )}
       />
@@ -95,21 +95,15 @@ export default function AddMenuItemForm({
       <Controller
         name="description"
         control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            multiline
-            rows={4}
+        render={({ field, fieldState }) => (
+          <TranslatedTextField
+            value={field.value}
+            onChange={field.onChange}
+            error={fieldState.error}
             label={t("partner.menu.description")}
             placeholder={t("partner.menu.enterDescription")}
-            error={!!errors.description}
-            helperText={
-              errors.description?.message && (
-                <FormHelperTextError message={errors.description.message} />
-              )
-            }
-            fullWidth
-            sx={{ minWidth: 150 }}
+            multiline
+            minRows={4}
           />
         )}
       />
@@ -152,6 +146,7 @@ export default function AddMenuItemForm({
               startIcon={<CloudUploadIcon />}
             >
               {t("partner.menu.uploadImage")}
+
               <VisuallyHiddenInput
                 type="file"
                 accept="image/*"

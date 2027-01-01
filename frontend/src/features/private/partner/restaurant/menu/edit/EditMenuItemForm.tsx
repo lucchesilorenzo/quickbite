@@ -21,6 +21,7 @@ import { useTranslation } from "react-i18next";
 import { MenuItemResource } from "@/api/backend/models";
 import AntSwitch from "@/components/common/AntSwitch";
 import FormHelperTextError from "@/components/common/FormHelperTextError";
+import TranslatedTextField from "@/components/common/TranslatedField/TranslatedTextField";
 import VisuallyHiddenInput from "@/components/common/VisuallyHiddenInput";
 
 type EditMenuItemFormProps = {
@@ -48,8 +49,8 @@ export default function EditMenuItemForm({
   } = useForm({
     resolver: zodResolver(editMenuItemFormSchema),
     defaultValues: {
-      name: menuItem.name,
-      description: menuItem.description || "",
+      name: menuItem.name_translations,
+      description: menuItem.description_translations,
       price: menuItem.price,
       image: null,
       is_available: menuItem.is_available,
@@ -58,7 +59,7 @@ export default function EditMenuItemForm({
 
   function onSubmit(data: TEditMenuItemFormSchema) {
     updateMenuItem({
-      name: data.name,
+      name: { ...data.name, en: data.name.en ?? "" },
       description: data.description,
       price: Number(data.price),
       image: data.image ? data.image[0] : undefined,
@@ -86,20 +87,13 @@ export default function EditMenuItemForm({
       <Controller
         name="name"
         control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            required
+        render={({ field, fieldState }) => (
+          <TranslatedTextField
+            value={field.value}
+            onChange={field.onChange}
+            error={fieldState.error}
             label={t("partner.menu.name")}
             placeholder={t("partner.menu.enterMenuItemName")}
-            error={!!errors.name}
-            helperText={
-              errors.name?.message && (
-                <FormHelperTextError message={errors.name.message} />
-              )
-            }
-            fullWidth
-            sx={{ minWidth: 150 }}
           />
         )}
       />
@@ -107,21 +101,15 @@ export default function EditMenuItemForm({
       <Controller
         name="description"
         control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            multiline
-            rows={4}
+        render={({ field, fieldState }) => (
+          <TranslatedTextField
+            value={field.value}
+            onChange={field.onChange}
+            error={fieldState.error}
             label={t("partner.menu.description")}
             placeholder={t("partner.menu.enterDescription")}
-            error={!!errors.description}
-            helperText={
-              errors.description?.message && (
-                <FormHelperTextError message={errors.description.message} />
-              )
-            }
-            fullWidth
-            sx={{ minWidth: 150 }}
+            multiline
+            minRows={4}
           />
         )}
       />

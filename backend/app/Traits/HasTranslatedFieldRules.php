@@ -10,6 +10,25 @@ use App\Rules\ValidTranslations;
 trait HasTranslatedFieldRules
 {
     /**
+     * Decode JSON-encoded object fields sent inside multipart/form-data
+     * requests (e.g. translated fields serialized by the API client).
+     */
+    protected function prepareForValidation(): void
+    {
+        foreach ($this->request->all() as $key => $value) {
+            if (! is_string($value) || ! str_starts_with(mb_ltrim($value), '{')) {
+                continue;
+            }
+
+            $decoded = json_decode($value, true);
+
+            if (is_array($decoded)) {
+                $this->merge([$key => $decoded]);
+            }
+        }
+    }
+
+    /**
      * Generate the validation rules for a translated text field:
      * an object keyed by locale (e.g. `{ "en": "Pizza", "it": "Pizza IT" }`).
      *

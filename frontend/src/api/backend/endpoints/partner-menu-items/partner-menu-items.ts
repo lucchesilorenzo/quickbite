@@ -30,12 +30,12 @@ export const getPartnerMenuItems = (
     options?: AxiosRequestConfig,
   ): Promise<AxiosResponse<CreatePartnerMenuItem201>> => {
     const formData = new FormData();
-    formData.append(`name`, createMenuItemRequest.name);
-    if (
-      createMenuItemRequest.description !== undefined &&
-      createMenuItemRequest.description !== null
-    ) {
-      formData.append(`description`, createMenuItemRequest.description);
+    formData.append(`name`, JSON.stringify(createMenuItemRequest.name));
+    if (createMenuItemRequest.description !== undefined) {
+      formData.append(
+        `description`,
+        JSON.stringify(createMenuItemRequest.description),
+      );
     }
     formData.append(`price`, createMenuItemRequest.price.toString());
     if (createMenuItemRequest.image !== undefined) {
@@ -69,12 +69,12 @@ export const getPartnerMenuItems = (
     options?: AxiosRequestConfig,
   ): Promise<AxiosResponse<UpdatePartnerMenuItem200>> => {
     const formData = new FormData();
-    formData.append(`name`, updateMenuItemRequest.name);
-    if (
-      updateMenuItemRequest.description !== undefined &&
-      updateMenuItemRequest.description !== null
-    ) {
-      formData.append(`description`, updateMenuItemRequest.description);
+    formData.append(`name`, JSON.stringify(updateMenuItemRequest.name));
+    if (updateMenuItemRequest.description !== undefined) {
+      formData.append(
+        `description`,
+        JSON.stringify(updateMenuItemRequest.description),
+      );
     }
     formData.append(`price`, updateMenuItemRequest.price.toString());
     if (updateMenuItemRequest.image !== undefined) {

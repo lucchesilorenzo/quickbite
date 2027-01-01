@@ -33,11 +33,34 @@ class MenuItemService
             $menuItemOrder = $menuCategory->menuItems()->max('order');
             $data['order'] = $menuItemOrder === null ? 0 : $menuItemOrder + 1;
 
-            return MenuItem::query()->create([
-                ...$data,
-                'menu_category_id' => $menuCategory->id,
-                'order' => $data['order'],
-            ])->refresh();
+            return DB::transaction(function () use ($data, $menuCategory): MenuItem {
+                $menuItem = $menuCategory->menuItems()->create([
+                    'price' => $data['price'],
+                    'image' => $data['image'] ?? null,
+                    'order' => $data['order'],
+                ]);
+
+                $locales = array_unique(array_merge(
+                    array_keys($data['name'] ?? []),
+                    array_keys($data['description'] ?? [])
+                ));
+
+                foreach ($locales as $locale) {
+                    $name = $data['name'][$locale] ?? null;
+
+                    if ($name === null) {
+                        continue;
+                    }
+
+                    $menuItem->translations()->create([
+                        'locale' => $locale,
+                        'name' => $name,
+                        'description' => $data['description'][$locale] ?? null,
+                    ]);
+                }
+
+                return $menuItem->fresh();
+            });
         } catch (Throwable $throwable) {
             if ($imagePath !== null) {
                 $this->fileService->delete($imagePath, 'public');
@@ -60,7 +83,44 @@ class MenuItemService
                 $data['image'] = $newImagePath;
             }
 
-            $menuItem->update($data);
+            $menuItem = DB::transaction(function () use ($data, $menuItem): MenuItem {
+                $menuItem->update($data);
+
+                $locales = array_unique(array_merge(
+                    array_keys($data['name'] ?? []),
+                    array_keys($data['description'] ?? [])
+                ));
+
+                foreach ($locales as $locale) {
+                    $name = $data['name'][$locale] ?? null;
+                    $description = $data['description'][$locale] ?? null;
+
+                    $translation = $menuItem->translations()
+                        ->where('locale', $locale)
+                        ->first();
+
+                    if ($name === null) {
+                        $translation?->delete();
+
+                        continue;
+                    }
+
+                    if ($translation !== null) {
+                        $translation->update([
+                            'name' => $name,
+                            'description' => $description,
+                        ]);
+                    } else {
+                        $menuItem->translations()->create([
+                            'locale' => $locale,
+                            'name' => $name,
+                            'description' => $description,
+                        ]);
+                    }
+                }
+
+                return $menuItem->fresh();
+            });
 
             if ($newImagePath && $oldImagePath) {
                 $this->fileService->delete(

@@ -19,12 +19,16 @@ export const editMenuCategoryFormSchema = z.object({
   ...addMenuCategoryFormSchema.shape,
 });
 export const addMenuItemFormSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(1, "validation.fillMenuItemName")
-    .max(30, "validation.menuItemNameTooLong"),
-  description: z.string().trim().max(200, "validation.descriptionTooLong"),
+  name: translatedStringSchema({
+    required: true,
+    requiredKey: "validation.fillMenuItemName",
+    maxLength: 30,
+    maxLengthKey: "validation.menuItemNameTooLong",
+  }),
+  description: translatedStringSchema({
+    maxLength: 200,
+    maxLengthKey: "validation.descriptionTooLong",
+  }),
   price: z.coerce
     .number({
       error: (issue) =>
