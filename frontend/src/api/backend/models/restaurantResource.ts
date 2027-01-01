@@ -8,6 +8,7 @@ import type { CategoryResource } from "./categoryResource";
 import type { DeliveryDayResource } from "./deliveryDayResource";
 import type { MenuCategoryResource } from "./menuCategoryResource";
 import type { OfferResource } from "./offerResource";
+import type { RestaurantResourceDescriptionTranslations } from "./restaurantResourceDescriptionTranslations";
 import type { RestaurantResourcePivot } from "./restaurantResourcePivot";
 import type { ReviewResource } from "./reviewResource";
 
@@ -17,6 +18,7 @@ export interface RestaurantResource {
   slug: string;
   /** @nullable */
   description: string | null;
+  description_translations: RestaurantResourceDescriptionTranslations;
   street_address: string;
   building_number: string;
   postcode: string;

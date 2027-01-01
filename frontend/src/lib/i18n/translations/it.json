@@ -1306,7 +1306,8 @@
     "houseNumberPositive": "Il numero civico deve essere un numero positivo.",
     "orderNotesTooLong": "Le note dell'ordine sono troppo lunghe.",
     "selectDeliveryTime": "Seleziona un orario di consegna.",
-    "selectPaymentMethod": "Seleziona un metodo di pagamento."
+    "selectPaymentMethod": "Seleziona un metodo di pagamento.",
+    "defaultLanguageRequired": "La lingua predefinita ({{language}}) è obbligatoria."
   },
   "orderStatus": {
     "pending": "In attesa",

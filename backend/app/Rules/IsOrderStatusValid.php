@@ -34,7 +34,7 @@ class IsOrderStatusValid implements ValidationRule
             : OrderStatus::riderTransitions();
 
         if (! in_array($value, $statusTransitions[$this->order->status->value])) {
-            $fail('Status is not valid.');
+            $fail(__('messages.validation.rules.order_status_invalid'));
         }
     }
 }

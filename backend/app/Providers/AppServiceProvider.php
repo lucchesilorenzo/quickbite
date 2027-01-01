@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Enums\Locale;
 use App\Listeners\HandleStripeOrderPayments;
 use App\Models\User;
 use App\Scramble\InferExtensions\ThrowableMethodReturnTypeExtension;
@@ -13,12 +14,16 @@ use Dedoc\Scramble\OpenApiContext;
 use Dedoc\Scramble\Scramble;
 use Dedoc\Scramble\Support\EnumTransformer;
 use Dedoc\Scramble\Support\Generator\ClassBasedReference;
+use Dedoc\Scramble\Support\Generator\Combined\AllOf;
+use Dedoc\Scramble\Support\Generator\Combined\AnyOf;
 use Dedoc\Scramble\Support\Generator\OpenApi;
 use Dedoc\Scramble\Support\Generator\Response;
 use Dedoc\Scramble\Support\Generator\Schema;
 use Dedoc\Scramble\Support\Generator\SecurityScheme;
+use Dedoc\Scramble\Support\Generator\Types\ArrayType;
 use Dedoc\Scramble\Support\Generator\Types\ObjectType;
 use Dedoc\Scramble\Support\Generator\Types\StringType;
+use Dedoc\Scramble\Support\Generator\Types\Type;
 use Dedoc\Scramble\Support\Generator\Types\UnknownType;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -54,6 +59,7 @@ class AppServiceProvider extends ServiceProvider
                 );
 
                 $this->registerEnumSchemas($openApi, $context);
+                $this->localizeTranslationMaps($openApi);
                 $this->normalizeResponseSchemas($openApi);
             })
             ->withRuleTransformers([NumericInRule::class])
@@ -98,6 +104,73 @@ class AppServiceProvider extends ServiceProvider
 
             $openApi->components->addSchema($reference->fullName, Schema::fromType($schema));
         }
+    }
+
+    /**
+     * Expand every `*_translations` map into explicit per-locale properties,
+     * so clients get `{ en: string|null, it: string|null }` instead of a
+     * plain string map. Locales are read from the enum, so new ones are
+     * picked up automatically.
+     */
+    private function localizeTranslationMaps(OpenApi $openApi): void
+    {
+        foreach ($openApi->components->schemas as $schema) {
+            $this->localizeTranslationMapsInType($schema->type);
+        }
+    }
+
+    private function localizeTranslationMapsInType(Type $type): void
+    {
+        if ($type instanceof ObjectType) {
+            foreach ($type->properties as $key => $property) {
+                if (! $property instanceof Type) {
+                    continue;
+                }
+
+                if ($property instanceof ObjectType && $this->isTranslationMap($key, $property)) {
+                    $type->properties[$key] = $this->asTranslationMap($property);
+
+                    continue;
+                }
+
+                $this->localizeTranslationMapsInType($property);
+            }
+
+            if ($type->additionalProperties instanceof Type) {
+                $this->localizeTranslationMapsInType($type->additionalProperties);
+            }
+        } elseif ($type instanceof AnyOf || $type instanceof AllOf) {
+            foreach ($type->items as $item) {
+                $this->localizeTranslationMapsInType($item);
+            }
+        } elseif ($type instanceof ArrayType) {
+            $this->localizeTranslationMapsInType($type->items);
+        }
+    }
+
+    private function isTranslationMap(string $key, ObjectType $type): bool
+    {
+        return str_ends_with($key, '_translations')
+            && $type->properties === []
+            && $type->additionalProperties instanceof Type;
+    }
+
+    private function asTranslationMap(ObjectType $type): ObjectType
+    {
+        $map = new ObjectType;
+        $map->addProperties($type);
+        $map->mergeExtensionProperties($type->extensionProperties());
+
+        foreach (Locale::cases() as $locale) {
+            $map->addProperty($locale->value, $type->additionalProperties?->clone());
+        }
+
+        $map->setRequired(array_map(
+            fn (Locale $locale): string => $locale->value,
+            Locale::cases(),
+        ));
+
+        return $map;
     }
 
     /**

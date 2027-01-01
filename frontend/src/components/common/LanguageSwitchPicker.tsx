@@ -22,6 +22,7 @@ export default function LanguageSwitchPicker() {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
   const queryClient = useQueryClient();
+  const isMobile = useMediaQuery((theme) => theme.breakpoints.down("sm"));
 
   function handleMenuClick(e: React.MouseEvent<HTMLButtonElement>) {
     setAnchorEl(e.currentTarget);
@@ -38,8 +39,6 @@ export default function LanguageSwitchPicker() {
 
     queryClient.resetQueries();
   }
-
-  const isMobile = useMediaQuery((theme) => theme.breakpoints.down("sm"));
 
   return (
     <Box>

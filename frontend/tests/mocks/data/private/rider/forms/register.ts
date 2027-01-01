@@ -1,3 +1,4 @@
+import { Locale } from "@/api/backend/models";
 import { TRegisterFormSchema } from "@rider/schemas/auth.schema";
 
 export const registerForm: TRegisterFormSchema = {
@@ -13,7 +14,7 @@ export const registerForm: TRegisterFormSchema = {
   vehicle_type: "scooter",
   password: "JohnDoe1111!",
   password_confirmation: "JohnDoe1111!",
-  locale: "en",
+  locale: Locale.EN,
 };
 
 export const registerFormWithoutPasswordAndConfirmation: Omit<
@@ -30,5 +31,5 @@ export const registerFormWithoutPasswordAndConfirmation: Omit<
   city: "Roma",
   state: "Lazio",
   vehicle_type: "scooter",
-  locale: "en",
+  locale: Locale.EN,
 };

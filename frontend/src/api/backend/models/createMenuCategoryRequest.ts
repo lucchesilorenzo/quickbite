@@ -4,13 +4,10 @@
  * QuickBite
  * OpenAPI spec version: 0.0.1
  */
+import type { CreateMenuCategoryRequestDescription } from "./createMenuCategoryRequestDescription";
+import type { CreateMenuCategoryRequestName } from "./createMenuCategoryRequestName";
 
 export interface CreateMenuCategoryRequest {
-  /** @maxLength 30 */
-  name: string;
-  /**
-   * @maxLength 200
-   * @nullable
-   */
-  description?: string | null;
+  name: CreateMenuCategoryRequestName;
+  description?: CreateMenuCategoryRequestDescription;
 }

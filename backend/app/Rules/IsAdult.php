@@ -26,13 +26,13 @@ class IsAdult implements ValidationRule
         try {
             $dob = Carbon::parse($value);
         } catch (Exception) {
-            $fail('The :attribute must be a valid date.');
+            $fail(__('messages.validation.rules.valid_date'));
 
             return;
         }
 
         if ($dob->diffInYears(Carbon::now()) < $this->minAge) {
-            $fail("You must be at least {$this->minAge} years old.");
+            $fail(__('messages.validation.rules.min_age', ['min_age' => $this->minAge]));
         }
     }
 }

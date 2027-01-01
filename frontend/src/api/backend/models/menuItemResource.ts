@@ -4,13 +4,17 @@
  * QuickBite
  * OpenAPI spec version: 0.0.1
  */
+import type { MenuItemResourceDescriptionTranslations } from "./menuItemResourceDescriptionTranslations";
+import type { MenuItemResourceNameTranslations } from "./menuItemResourceNameTranslations";
 
 export interface MenuItemResource {
   id: string;
   menu_category_id: string;
   name: string;
+  name_translations: MenuItemResourceNameTranslations;
   /** @nullable */
   description: string | null;
+  description_translations: MenuItemResourceDescriptionTranslations;
   price: number;
   /** @nullable */
   image: string | null;

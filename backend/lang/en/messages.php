@@ -16,6 +16,18 @@ return [
     ],
     'validation' => [
         'duplicate_order_values' => 'Duplicate order values were detected.',
+        'rules' => [
+            'valid_date' => 'The :attribute must be a valid date.',
+            'min_age' => 'You must be at least :min_age years old.',
+            'order_status_invalid' => 'The status transition is not allowed.',
+            'min_discount_amount' => 'The :attribute must be less than :min_amount.',
+            'phone_country_code' => 'The country code of the phone number is not :country_code.',
+            'phone_invalid' => 'The phone number is not valid.',
+            'phone_unparseable' => 'The phone number could not be parsed.',
+            'translations_object' => 'The :attribute must be an object keyed by locale.',
+            'translations_locale_unsupported' => 'The selected locale is not supported.',
+            'delivery_end_after_start' => 'The end time must be after the start time.',
+        ],
     ],
     'time_at' => 'at',
     'auth' => [

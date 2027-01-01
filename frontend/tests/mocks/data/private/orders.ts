@@ -1,4 +1,4 @@
-import { OrderItemResource, OrderResource } from "@/api/backend/models";
+import { Locale, OrderItemResource, OrderResource } from "@/api/backend/models";
 
 export const orderItem: OrderItemResource = {
   id: "019a30a7-d967-7187-9ba9-76caf801f7cb",
@@ -46,6 +46,10 @@ export const order: OrderResource = {
     name: "Crooks Inc",
     slug: "crooks-inc-a01c3a1f-5f95-45e7-8cc8-4c7bcda56d46",
     description: "Qui dolores aut enim harum mollitia.",
+    description_translations: {
+      en: "Qui dolores aut enim harum mollitia.",
+      it: null,
+    },
     street_address: "Via Santa Maria",
     building_number: "2",
     postcode: "56126",
@@ -100,7 +104,7 @@ export const order: OrderResource = {
           vehicle_type: null,
           drivers_license: null,
           has_password: true,
-          locale: "en",
+          locale: Locale.EN,
           stripe_id: null,
           pm_type: null,
           pm_last_four: null,

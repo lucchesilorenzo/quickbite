@@ -8,6 +8,7 @@ import { BrowserRouter } from "react-router-dom";
 
 import RegisterWizard from "./RegisterWizard";
 
+import { Locale } from "@/api/backend/models";
 import env from "@/lib/env";
 
 vi.mock("../mobile/MobileStepper", () => ({
@@ -241,7 +242,7 @@ describe("RegisterWizard (integration)", () => {
       postcode: "",
       city: "",
       state: "",
-      locale: "en",
+      locale: Locale.EN,
     };
     const { user, nextButton } = renderComponent();
 

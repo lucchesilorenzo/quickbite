@@ -30,16 +30,16 @@ class ValidPhoneNumber implements ValidationRule
             $phoneNumberCountryCode = $phoneNumberUtil->getRegionCodeForNumber($phoneNumber);
 
             if ($phoneNumberCountryCode !== $this->countryCode) {
-                $fail("The country code of the phone number is not {$this->countryCode}");
+                $fail(__('messages.validation.rules.phone_country_code', ['country_code' => $this->countryCode]));
 
                 return;
             }
 
             if (! $phoneNumberUtil->isValidNumber($phoneNumber)) {
-                $fail('The phone number is not valid.');
+                $fail(__('messages.validation.rules.phone_invalid'));
             }
         } catch (Throwable) {
-            $fail('The phone number could not be parsed.');
+            $fail(__('messages.validation.rules.phone_unparseable'));
         }
     }
 }

@@ -1,18 +1,23 @@
 import z from "zod";
 
+import { translatedStringSchema } from "@/components/common/TranslatedField/translated-string.schema";
+
 export const addMenuCategoryFormSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(1, "validation.fillMenuCategoryName")
-    .max(30, "validation.menuCategoryNameTooLong"),
-  description: z.string().trim().max(200, "validation.descriptionTooLong"),
+  name: translatedStringSchema({
+    required: true,
+    requiredKey: "validation.fillMenuCategoryName",
+    maxLength: 30,
+    maxLengthKey: "validation.menuCategoryNameTooLong",
+  }),
+  description: translatedStringSchema({
+    maxLength: 200,
+    maxLengthKey: "validation.descriptionTooLong",
+  }),
 });
 
 export const editMenuCategoryFormSchema = z.object({
   ...addMenuCategoryFormSchema.shape,
 });
-
 export const addMenuItemFormSchema = z.object({
   name: z
     .string()

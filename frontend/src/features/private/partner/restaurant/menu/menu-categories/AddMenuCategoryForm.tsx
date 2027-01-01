@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, Stack, TextField } from "@mui/material";
+import { Button, Stack } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useCreateMenuCategory } from "@partner/hooks/restaurants/menu/categories/useCreateMenuCategory";
 import {
@@ -9,7 +9,8 @@ import {
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import FormHelperTextError from "@/components/common/FormHelperTextError";
+import { Locale } from "@/api/backend/models";
+import TranslatedTextField from "@/components/common/TranslatedField/TranslatedTextField";
 
 type AddMenuCategoryFormProps = {
   setOpenAddMenuCategoryDialog: React.Dispatch<React.SetStateAction<boolean>>;
@@ -30,17 +31,24 @@ export default function AddMenuCategoryForm({
   const {
     handleSubmit,
     control,
-    formState: { isSubmitting, errors },
+    formState: { isSubmitting },
   } = useForm({
     resolver: zodResolver(addMenuCategoryFormSchema),
     defaultValues: {
-      name: "",
-      description: "",
+      name: {
+        [Locale.EN]: "",
+      },
+      description: {
+        [Locale.EN]: "",
+      },
     },
   });
 
   function onSubmit(data: TAddMenuCategoryFormSchema) {
-    createMenuCategory(data);
+    createMenuCategory({
+      ...data,
+      name: { ...data.name, en: data.name.en ?? "" },
+    });
   }
 
   return (
@@ -54,20 +62,14 @@ export default function AddMenuCategoryForm({
       <Controller
         name="name"
         control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
+        render={({ field, fieldState }) => (
+          <TranslatedTextField
             required
+            value={field.value}
+            onChange={field.onChange}
+            error={fieldState.error}
             label={t("partner.menu.name")}
             placeholder={t("partner.menu.enterMenuCategoryName")}
-            error={!!errors.name}
-            helperText={
-              errors.name?.message && (
-                <FormHelperTextError message={errors.name.message} />
-              )
-            }
-            fullWidth
-            sx={{ minWidth: 150 }}
           />
         )}
       />
@@ -75,21 +77,15 @@ export default function AddMenuCategoryForm({
       <Controller
         name="description"
         control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            multiline
-            minRows={3}
+        render={({ field, fieldState }) => (
+          <TranslatedTextField
+            value={field.value}
+            onChange={field.onChange}
+            error={fieldState.error}
             label={t("partner.menu.description")}
             placeholder={t("partner.menu.enterDescription")}
-            error={!!errors.description}
-            helperText={
-              errors.description?.message && (
-                <FormHelperTextError message={errors.description.message} />
-              )
-            }
-            fullWidth
-            sx={{ minWidth: 150 }}
+            multiline
+            minRows={3}
           />
         )}
       />

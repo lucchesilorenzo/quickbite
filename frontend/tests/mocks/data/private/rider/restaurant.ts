@@ -6,6 +6,7 @@ export const restaurantWithPivot: RestaurantResource = {
   name: "Test",
   slug: "test-a112c708-eac1-46e8-a20b-d1ec0757ec9e",
   description: null,
+  description_translations: { en: null, it: null },
   street_address: "Via Roma",
   building_number: "1",
   postcode: "00100",

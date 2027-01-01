@@ -1296,7 +1296,8 @@
     "houseNumberPositive": "House number must be a positive number.",
     "orderNotesTooLong": "Order notes is too long.",
     "selectDeliveryTime": "Please select a delivery time.",
-    "selectPaymentMethod": "Please select a payment method."
+    "selectPaymentMethod": "Please select a payment method.",
+    "defaultLanguageRequired": "The default language ({{language}}) is required."
   },
   "orderStatus": {
     "pending": "Pending",

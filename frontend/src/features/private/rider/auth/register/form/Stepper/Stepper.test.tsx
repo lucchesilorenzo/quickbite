@@ -5,6 +5,7 @@ import FormWrapper from "@tests/FormWrapper";
 
 import Stepper from "./Stepper";
 
+import { Locale } from "@/api/backend/models";
 import { steps } from "@/features/private/rider/lib/data/register-wizard/steps.data";
 import i18n from "@/lib/i18n";
 
@@ -153,7 +154,7 @@ describe("Stepper", () => {
       vehicle_type: "scooter",
       password: "JohnDoe1111!",
       password_confirmation: "JohnDoe1111!",
-      locale: "en",
+      locale: Locale.EN,
     });
 
     await user.click(getSubmitButton()!);

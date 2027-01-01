@@ -34,6 +34,7 @@ export const jobPostsWithRestaurant: JobPostResource[] = [
       name: "Test",
       slug: "test-a09f6d0e-a7dc-4f8a-abbd-0399438c8a8b",
       description: "Test",
+      description_translations: { en: "Test", it: null },
       street_address: "Via Roma",
       building_number: "1",
       postcode: "00100",

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Api\V1;
 
+use App\Enums\Locale;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -23,6 +24,13 @@ class CategoryResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
+            /** @var array<array-key, string|null> */
+            'name_translations' => collect(Locale::cases())
+                ->mapWithKeys(fn (Locale $locale) => [
+                    $locale->value => $this->translations
+                        ->firstWhere('locale', $locale)?->name,
+                ])
+                ->all(),
             'slug' => $this->slug,
             'image' => $this->image,
             'is_default' => $this->is_default,

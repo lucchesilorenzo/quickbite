@@ -4,10 +4,12 @@
  * QuickBite
  * OpenAPI spec version: 0.0.1
  */
+import type { CategoryResourceNameTranslations } from "./categoryResourceNameTranslations";
 
 export interface CategoryResource {
   id: string;
   name: string;
+  name_translations: CategoryResourceNameTranslations;
   slug: string;
   image: string;
   is_default: boolean;

@@ -56,7 +56,7 @@ class UpdateDeliveryTimesRequest extends FormRequest
                 $endTime = $day['end_time'] ?? null;
 
                 if ($startTime && $endTime && $startTime > $endTime) {
-                    $validator->errors()->add('delivery_days', 'End time must be after start time.');
+                    $validator->errors()->add('delivery_days', __('messages.validation.rules.delivery_end_after_start'));
                     break;
                 }
             }

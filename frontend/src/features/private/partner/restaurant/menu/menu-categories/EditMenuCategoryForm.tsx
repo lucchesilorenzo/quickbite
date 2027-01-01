@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, Stack, TextField } from "@mui/material";
+import { Button, Stack } from "@mui/material";
 import { useRestaurant } from "@partner/contexts/RestaurantProvider";
 import { useUpdateMenuCategory } from "@partner/hooks/restaurants/menu/categories/useUpdateMenuCategory";
 import {
@@ -10,7 +10,7 @@ import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { PartnerMenuCategoryResource } from "@/api/backend/models";
-import FormHelperTextError from "@/components/common/FormHelperTextError";
+import TranslatedTextField from "@/components/common/TranslatedField/TranslatedTextField";
 
 type EditMenuCategoryFormProps = {
   menuCategory: PartnerMenuCategoryResource;
@@ -34,17 +34,20 @@ export default function EditMenuCategoryForm({
   const {
     handleSubmit,
     control,
-    formState: { isSubmitting, errors },
-  } = useForm({
+    formState: { isSubmitting },
+  } = useForm<TEditMenuCategoryFormSchema>({
     resolver: zodResolver(editMenuCategoryFormSchema),
     defaultValues: {
-      name: menuCategory.name || "",
-      description: menuCategory.description || "",
+      name: menuCategory.name_translations,
+      description: menuCategory.description_translations,
     },
   });
 
   function onSubmit(data: TEditMenuCategoryFormSchema) {
-    updateMenuCategory(data);
+    updateMenuCategory({
+      ...data,
+      name: { ...data.name, en: data.name.en ?? "" },
+    });
   }
 
   return (
@@ -58,20 +61,13 @@ export default function EditMenuCategoryForm({
       <Controller
         name="name"
         control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            required
+        render={({ field, fieldState }) => (
+          <TranslatedTextField
+            value={field.value}
+            onChange={field.onChange}
+            error={fieldState.error}
             label={t("partner.menu.name")}
             placeholder={t("partner.menu.enterMenuCategoryName")}
-            error={!!errors.name}
-            helperText={
-              errors.name?.message && (
-                <FormHelperTextError message={errors.name.message} />
-              )
-            }
-            fullWidth
-            sx={{ minWidth: 150 }}
           />
         )}
       />
@@ -79,21 +75,15 @@ export default function EditMenuCategoryForm({
       <Controller
         name="description"
         control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            multiline
-            minRows={3}
+        render={({ field, fieldState }) => (
+          <TranslatedTextField
+            value={field.value}
+            onChange={field.onChange}
+            error={fieldState.error}
             label={t("partner.menu.description")}
             placeholder={t("partner.menu.enterDescription")}
-            error={!!errors.description}
-            helperText={
-              errors.description?.message && (
-                <FormHelperTextError message={errors.description.message} />
-              )
-            }
-            fullWidth
-            sx={{ minWidth: 150 }}
+            multiline
+            minRows={3}
           />
         )}
       />

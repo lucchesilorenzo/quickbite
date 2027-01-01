@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Api\V1;
 
+use App\Enums\Locale;
 use App\Models\Restaurant;
 use App\Models\RestaurantUser;
 use Illuminate\Http\Request;
@@ -30,6 +31,13 @@ class RestaurantResource extends JsonResource
             'name' => $this->name,
             'slug' => $this->slug,
             'description' => $this->description,
+            /** @var array<array-key, string|null> */
+            'description_translations' => collect(Locale::cases())
+                ->mapWithKeys(fn (Locale $locale) => [
+                    $locale->value => $this->translations
+                        ->firstWhere('locale', $locale)?->description,
+                ])
+                ->all(),
             'street_address' => $this->street_address,
             'building_number' => $this->building_number,
             'postcode' => $this->postcode,

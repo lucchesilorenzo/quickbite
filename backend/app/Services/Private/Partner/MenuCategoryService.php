@@ -25,10 +25,32 @@ class MenuCategoryService
 
         $data['order'] = $menuCategoryOrder === null ? 0 : $menuCategoryOrder + 1;
 
-        return $restaurant->menuCategories()->create([
-            ...$data,
-            'order' => $data['order'],
-        ]);
+        return DB::transaction(function () use ($restaurant, $data) {
+            $menuCategory = $restaurant->menuCategories()->create([
+                'order' => $data['order'],
+            ]);
+
+            $locales = array_unique(array_merge(
+                array_keys($data['name'] ?? []),
+                array_keys($data['description'] ?? [])
+            ));
+
+            foreach ($locales as $locale) {
+                $name = $data['name'][$locale] ?? null;
+
+                if ($name === null) {
+                    continue;
+                }
+
+                $menuCategory->translations()->create([
+                    'locale' => $locale,
+                    'name' => $name,
+                    'description' => $data['description'][$locale] ?? null,
+                ]);
+            }
+
+            return $menuCategory;
+        });
     }
 
     public function updateMenuCategoriesOrder(array $menuCategories): Collection
@@ -44,9 +66,42 @@ class MenuCategoryService
 
     public function updateMenuCategory(array $data, MenuCategory $menuCategory): MenuCategory
     {
-        $menuCategory->update($data);
+        return DB::transaction(function () use ($data, $menuCategory): MenuCategory {
+            $locales = array_unique(array_merge(
+                array_keys($data['name'] ?? []),
+                array_keys($data['description'] ?? [])
+            ));
 
-        return $menuCategory->fresh();
+            foreach ($locales as $locale) {
+                $name = $data['name'][$locale] ?? null;
+                $description = $data['description'][$locale] ?? null;
+
+                $translation = $menuCategory->translations()
+                    ->where('locale', $locale)
+                    ->first();
+
+                if ($name === null) {
+                    $translation?->delete();
+
+                    continue;
+                }
+
+                if ($translation !== null) {
+                    $translation->update([
+                        'name' => $name,
+                        'description' => $description,
+                    ]);
+                } else {
+                    $menuCategory->translations()->create([
+                        'locale' => $locale,
+                        'name' => $name,
+                        'description' => $description,
+                    ]);
+                }
+            }
+
+            return $menuCategory->fresh();
+        });
     }
 
     public function deleteMenuCategory(MenuCategory $menuCategory): void

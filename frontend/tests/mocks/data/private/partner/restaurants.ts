@@ -7,6 +7,10 @@ const restaurant = {
   name: "McLaughlin, Buckridge and Anderson",
   slug: "mclaughlin-buckridge-and-anderson-a0611650-d7f4-481f-ac39-de9c8d1073ed",
   description: "Adipisci nulla similique iure laudantium voluptatem ab.",
+  description_translations: {
+    en: "Adipisci nulla similique iure laudantium voluptatem ab.",
+    it: null,
+  },
   street_address: "Via Santa Maria",
   building_number: "2",
   postcode: "56126",

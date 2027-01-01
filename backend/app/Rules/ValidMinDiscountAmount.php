@@ -22,7 +22,7 @@ class ValidMinDiscountAmount implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if ($value < $this->minAmount) {
-            $fail("The :attribute must be less than {$this->minAmount}.");
+            $fail(__('messages.validation.rules.min_discount_amount', ['min_amount' => $this->minAmount]));
         }
     }
 }

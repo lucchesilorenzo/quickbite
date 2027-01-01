@@ -16,6 +16,18 @@ return [
     ],
     'validation' => [
         'duplicate_order_values' => 'Sono stati rilevati valori di ordinamento duplicati.',
+        'rules' => [
+            'valid_date' => 'Il campo :attribute deve essere una data valida.',
+            'min_age' => 'Devi avere almeno :min_age anni.',
+            'order_status_invalid' => 'Il cambio di stato non è consentito.',
+            'min_discount_amount' => 'Il campo :attribute deve essere minore di :min_amount.',
+            'phone_country_code' => 'Il prefisso del numero di telefono non è :country_code.',
+            'phone_invalid' => 'Il numero di telefono non è valido.',
+            'phone_unparseable' => 'Impossibile analizzare il numero di telefono.',
+            'translations_object' => 'Il campo :attribute deve essere un oggetto con chiavi per lingua.',
+            'translations_locale_unsupported' => 'La lingua selezionata non è supportata.',
+            'delivery_end_after_start' => "L'orario di fine deve essere successivo a quello di inizio.",
+        ],
     ],
     'time_at' => 'alle',
     'auth' => [
